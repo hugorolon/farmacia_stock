@@ -119,7 +119,7 @@ public class PresupuestoPanel extends JFrame
 		this.configService = configService;
 		
 		setSize(921, 649);
-		setTitle("PRESUPUESTO - AGROVETERINARIA PROGRESO - RUC 6675712-6");
+		setTitle("PRESUPUESTO - FARMACIA SJN - RUC 6675712-6");
 		setLocationRelativeTo(null);
 		setResizable(false);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -1277,7 +1277,7 @@ public class PresupuestoPanel extends JFrame
 					if (pre != null) {
 						// updateStockProduct(v.getItems());
 						Notifications.showAlert("Presupuesto registrado con exito.!");
-						print = JOptionPane.showConfirmDialog(this, "IMPRIMIR", "AVISO - AGROPROGRESO",
+						print = JOptionPane.showConfirmDialog(this, "IMPRIMIR", "AVISO - FARMACIA SJN",
 								JOptionPane.OK_CANCEL_OPTION);
 					}
 					if (print == 0)

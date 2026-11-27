@@ -215,7 +215,7 @@ public class CompraLocalPanel extends JFrame
 		this.productoController = productoController;
 
 		setSize(1024, 650);
-		setTitle("REGISTRO DE COMPRAS - AGROVETERINARIA PROGRESO - RUC 6675712-6");
+		setTitle("REGISTRO DE COMPRAS - FARMACIA SJN - RUC 6675712-6");
 
 		initComponents();
 		Util.setupScreen(this);
@@ -1465,7 +1465,7 @@ public class CompraLocalPanel extends JFrame
 
 	
 	private void anular() {
-		Integer respuesta = JOptionPane.showConfirmDialog(this, "CONFIRMAR", "AVISO - AGROPROGRESO",
+		Integer respuesta = JOptionPane.showConfirmDialog(this, "CONFIRMAR", "AVISO - FARMACIA SJN",
 				JOptionPane.OK_CANCEL_OPTION);
 		if (respuesta == 0) {
 			if (!compraSeleccionado.getSituacion().equalsIgnoreCase("ANULADO")) {

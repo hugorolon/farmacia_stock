@@ -258,7 +258,7 @@ public class VentaPanel extends JFrame
 		this.productoController = productoController;
 
 		setSize(1017, 700);
-		setTitle("REGISTRO DE VENTAS - AGROVETERINARIA PROGRESO - RUC 6675712-6");
+		setTitle("REGISTRO DE VENTAS - FARMACIA SJN - RUC 6675712-6");
 
 		initComponents();
 		Util.setupScreen(this);
@@ -2058,13 +2058,9 @@ public class VentaPanel extends JFrame
 	public void getEntity(VentaDTO v) {
 		try {
 			if (v != null) {
-				btnGuardar.setVisible(false);
-				btnReimpresion.setVisible(true);
-				btnAdd.setEnabled(false);
-				btnRemove.setEnabled(false);
-				setVenta(v);
-				tbProductos.disable();
-				tfCondicionPago.setEnabled(false);
+				// Los dialogos de busqueda reciben un resumen (sin cliente, deposito, items...):
+				// se recupera la venta completa por id.
+				findVenta(String.valueOf(v.getId()));
 			} else {
 				Notifications.showAlert("Hubo problemas con el Producto, intente nuevamente!");
 			}
@@ -2141,7 +2137,8 @@ public class VentaPanel extends JFrame
 			itemTableModel.addEntities(listaDetalles);
 			setVentaSeleccionado(v);
 		} catch (Exception e) {
-			// TODO: handle exception
+			e.printStackTrace();
+			Notifications.showAlert("No se pudo cargar completamente la venta " + v.getId() + ": " + e);
 		}
 	}
 
@@ -2341,7 +2338,7 @@ public class VentaPanel extends JFrame
 private void save() {
 		Integer respuesta = JOptionPane.showConfirmDialog(this,
 				"CONFIRMAR SI ESTA SEGURO LA CONDICIÓN DE PAGO " + tfCondicionPago.getSelectedItem().toString(),
-				"AVISO - AGROPROGRESO", JOptionPane.OK_CANCEL_OPTION);
+				"AVISO - FARMACIA SJN", JOptionPane.OK_CANCEL_OPTION);
 		Integer print=null;
 		if (respuesta == 0) {
 			if (validateCabezera()) { // && validateItems(itemTableModel.getEntities())
@@ -2381,7 +2378,7 @@ private void save() {
 						VentaDTO v = ventaService.save(lanzCaja, venta, clienteNuevo, tfCondicionPago.getSelectedItem().toString());
 						tfVentaId.setText(v.getId()+"");
 							Notifications.showAlert("Venta registrado con exito.!");
-							print = JOptionPane.showConfirmDialog(this, "IMPRIMIR", "AVISO - AGROPROGRESO",
+							print = JOptionPane.showConfirmDialog(this, "IMPRIMIR", "AVISO - FARMACIA SJN",
 									JOptionPane.OK_CANCEL_OPTION);
 						} catch (Exception e) {
 							Notifications.showAlert("Ocurrió un error en Venta!, intente nuevamente");
@@ -2533,7 +2530,7 @@ private void save() {
 	}
 
 	private void anular() {
-		Integer respuesta = JOptionPane.showConfirmDialog(this, "CONFIRMAR", "AVISO - AGROPROGRESO",
+		Integer respuesta = JOptionPane.showConfirmDialog(this, "CONFIRMAR", "AVISO - FARMACIA SJN",
 				JOptionPane.OK_CANCEL_OPTION);
 		if (respuesta == 0) {
 			if (conf != null) {

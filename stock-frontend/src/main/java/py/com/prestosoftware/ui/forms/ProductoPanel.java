@@ -1409,7 +1409,7 @@ public class ProductoPanel extends JDialog implements MarcaInterfaz {
 				}
 			} else {
 				fileChooser = new JFileChooser();
-				imagenUrl = "C:\\eclipse\\AgroProgreso\\stock-datajal\\src\\img\\noImagen.jpg";
+				imagenUrl = "C:\\unicosoft-farmacia\\stock-frontend\\src\\img\\noImagen.jpg";
 				fileChooser.setSelectedFile(new File(imagenUrl));
 				if (fileChooser.getSelectedFile().exists()) {
 					zoom = new ImagenPanel(ImageIO.read(fileChooser.getSelectedFile()));

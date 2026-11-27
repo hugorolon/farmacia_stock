@@ -898,7 +898,8 @@ public class PDV extends JFrame implements ProductoInterfaz, VentaInterfaz {
 	@Override
 	public void getEntity(VentaDTO v) {
 		if (v != null) {
-			setVenta(v);
+			// el dialogo de busqueda entrega un resumen sin items: se recupera la venta completa
+			setVenta(ventaService.findById(v.getId()).orElse(v));
 		}
 	}
 

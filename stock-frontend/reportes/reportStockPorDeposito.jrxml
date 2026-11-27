@@ -187,7 +187,7 @@ VENTA 3]]></text>
 				<textElement>
 					<font size="7" isBold="true"/>
 				</textElement>
-				<text><![CDATA[AGROVETERINARIA  PROGRESO]]></text>
+				<text><![CDATA[FARMACIA SJN]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="0" y="11" width="116" height="14" uuid="d65a7d15-08af-4050-b2b5-954f7ceab2e2">
