@@ -14,7 +14,10 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
 	List<Usuario> findByUsuario(String name);
 
-	Optional<Usuario> findByUsuarioAndClave(String user, String pass);
+		Optional<Usuario> findByUsuarioAndClave(String user, String pass);
+
+	/** Login: el nombre de usuario sin distinguir mayusculas; la clave exacta. */
+	Optional<Usuario> findFirstByUsuarioIgnoreCaseAndClave(String user, String pass);
 	
 	@Query("SELECT coalesce(max(id), 0) FROM Usuario e")
 	Long getMaxId();

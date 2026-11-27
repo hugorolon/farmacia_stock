@@ -27,7 +27,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
 	Optional<Producto> findByReferencia(String referencia);
 	Optional<Producto> findByCodigoBarra(BigInteger codigoBarra);
 	//p.id = :filter OR
-	@Query(value = "SELECT * FROM productos p WHERE upper(p.descripcion) LIKE '%' || :filter || '%' OR upper(p.referencia) LIKE '%' || :filter || '%' ORDER BY p.id", nativeQuery = true)
+	@Query(value = "SELECT * FROM productos  WHERE upper(descripcion) LIKE CONCAT('%', :filter, '%') OR upper(referencia) LIKE CONCAT('%', :filter, '%') ORDER BY id", nativeQuery = true)
 	List<Producto> findProductsByFilter(String filter);
 	
 	@Query(value = "SELECT stock FROM producto_depositos WHERE deposito_id = ?1 AND producto_id = ?2 ORDER BY id DESC LIMIT 1", nativeQuery = true)

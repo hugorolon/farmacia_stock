@@ -119,7 +119,7 @@ public class ClientePanel extends JDialog {
     	getContentPane().setLayout(new MigLayout("", "[70px][8px][630.00px][12px][203.00px]", "[25px][125px][151.00px][33px][][]"));
            
            lblBuscador = new JLabel("Buscador:");
-           lblBuscador.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblBuscador.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            getContentPane().add(lblBuscador, "cell 0 0,grow");
            
            tfBuscador = new JTextField();
@@ -148,24 +148,24 @@ public class ClientePanel extends JDialog {
            tfBuscador.setColumns(10);
            
            btnBuscar = new JButton("Buscar");
-           btnBuscar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           btnBuscar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            getContentPane().add(btnBuscar, "cell 4 0,growx,aligny top");
            
            scrollPane = new JScrollPane();
            getContentPane().add(scrollPane, "cell 0 1 5 2,grow");
            
            tbCliente = new JTable(clientTableModel);
-           tbCliente.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tbCliente.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tbCliente.setDefaultRenderer(Object.class, new CellRendererOperaciones());
            scrollPane.setViewportView(tbCliente);
            JTabbedPane tabbedPane = new JTabbedPane();
-           tabbedPane.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tabbedPane.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            
            JPanel pnlDatosPersonal = new JPanel();
            tabbedPane.addTab("Datos Personales", null, pnlDatosPersonal, null);
            
            tfNombre = new JTextField();
-           tfNombre.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfNombre.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfNombre.setBounds(117, 38, 243, 30);
            tfNombre.addKeyListener(new KeyAdapter() {
            	@Override
@@ -181,11 +181,11 @@ public class ClientePanel extends JDialog {
            ((AbstractDocument) tfNombre.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
            
            JLabel lblRaznSocial = new JLabel("Razón Social:");
-           lblRaznSocial.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblRaznSocial.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            lblRaznSocial.setBounds(6, 72, 84, 30);
            
            tfRazonSocial = new JTextField();
-           tfRazonSocial.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfRazonSocial.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfRazonSocial.setBounds(117, 72, 243, 30);
            ((AbstractDocument) tfRazonSocial.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
            tfRazonSocial.addKeyListener(new KeyAdapter() {
@@ -199,7 +199,7 @@ public class ClientePanel extends JDialog {
            tfRazonSocial.setColumns(10);
            
            tfCiruc = new JTextField();
-           tfCiruc.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfCiruc.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfCiruc.setBounds(117, 136, 140, 30);
            tfCiruc.addKeyListener(new KeyAdapter() {
            	@Override
@@ -217,15 +217,15 @@ public class ClientePanel extends JDialog {
            tfCiruc.setColumns(10);
            
            JLabel lblCiRuc = new JLabel("C.I/RUC:");
-           lblCiRuc.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblCiRuc.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            lblCiRuc.setBounds(6, 136, 84, 30);
            
            JLabel lblCiudad = new JLabel("Ciudad:");
-           lblCiudad.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblCiudad.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            lblCiudad.setBounds(6, 204, 84, 30);
            
            cbCiudad = new JComboBox<>(ciudadComboBoxModel);
-           cbCiudad.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           cbCiudad.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            cbCiudad.setBounds(117, 204, 163, 30);
 //           cbCiudad.addKeyListener(new KeyAdapter() {
 //           	@Override
@@ -237,7 +237,7 @@ public class ClientePanel extends JDialog {
 //           });
            
            JLabel lblDvRuc = new JLabel("DV RUC");
-           lblDvRuc.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblDvRuc.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            lblDvRuc.setBounds(279, 136, 48, 30);
            
            tfDvRuc = new JTextField();
@@ -245,11 +245,11 @@ public class ClientePanel extends JDialog {
            tfDvRuc.setColumns(10);
            
            JLabel lblDireccin = new JLabel("Dirección:");
-           lblDireccin.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblDireccin.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            lblDireccin.setBounds(6, 170, 84, 30);
            
            tfDireccion = new JTextField();
-           tfDireccion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfDireccion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfDireccion.setBounds(117, 170, 254, 30);
            ((AbstractDocument) tfDireccion.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
            tfDireccion.addKeyListener(new KeyAdapter() {
@@ -263,12 +263,12 @@ public class ClientePanel extends JDialog {
            tfDireccion.setColumns(10);
            
            tfId = new JTextField();
-           tfId.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfId.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfId.setBounds(117, 4, 163, 30);
            tfId.setEditable(false);
            
            lblCodigo = new JLabel("Codigo:");
-           lblCodigo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblCodigo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            lblCodigo.setBounds(6, 4, 84, 30);
            pnlDatosPersonal.setLayout(null);
            pnlDatosPersonal.add(lblCodigo);
@@ -286,44 +286,44 @@ public class ClientePanel extends JDialog {
            pnlDatosPersonal.add(tfDireccion);
            
            lblNombre = new JLabel("Nombre:");
-           lblNombre.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblNombre.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            lblNombre.setBounds(6, 38, 60, 30);
            pnlDatosPersonal.add(lblNombre);
            
            lblOblig = new JLabel("*");
            lblOblig.setVerticalAlignment(SwingConstants.BOTTOM);
            lblOblig.setHorizontalAlignment(SwingConstants.CENTER);
-           lblOblig.setFont(new Font("Dialog", Font.BOLD, 20));
-           lblOblig.setForeground(Color.RED);
+           lblOblig.setFont(new Font("Segoe UI", Font.BOLD, 20));
+           lblOblig.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
            lblOblig.setBounds(98, 38, 18, 30);
            pnlDatosPersonal.add(lblOblig);
            
            label_5 = new JLabel("*");
            label_5.setVerticalAlignment(SwingConstants.BOTTOM);
            label_5.setHorizontalAlignment(SwingConstants.CENTER);
-           label_5.setForeground(Color.RED);
-           label_5.setFont(new Font("Dialog", Font.BOLD, 20));
+           label_5.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+           label_5.setFont(new Font("Segoe UI", Font.BOLD, 20));
            label_5.setBounds(98, 72, 18, 30);
            pnlDatosPersonal.add(label_5);
            
            label_8 = new JLabel("*");
            label_8.setVerticalAlignment(SwingConstants.BOTTOM);
            label_8.setHorizontalAlignment(SwingConstants.CENTER);
-           label_8.setForeground(Color.RED);
-           label_8.setFont(new Font("Dialog", Font.BOLD, 20));
+           label_8.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+           label_8.setFont(new Font("Segoe UI", Font.BOLD, 20));
            label_8.setBounds(98, 136, 18, 30);
            pnlDatosPersonal.add(label_8);
            
            label_10 = new JLabel("*");
            label_10.setVerticalAlignment(SwingConstants.BOTTOM);
            label_10.setHorizontalAlignment(SwingConstants.CENTER);
-           label_10.setForeground(Color.RED);
-           label_10.setFont(new Font("Dialog", Font.BOLD, 20));
+           label_10.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+           label_10.setFont(new Font("Segoe UI", Font.BOLD, 20));
            label_10.setBounds(98, 170, 18, 30);
            pnlDatosPersonal.add(label_10);
            
            btnNuevo = new JButton("Nuevo");
-           btnNuevo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           btnNuevo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            btnNuevo.setBounds(867, 9, 117, 21);
            pnlDatosPersonal.add(btnNuevo);
            
@@ -331,10 +331,10 @@ public class ClientePanel extends JDialog {
            tabbedPane.addTab("Créditos", null, pnlCredito, "");
            
            JLabel lblTieneCredito = new JLabel("Tiene Crédito:");
-           lblTieneCredito.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblTieneCredito.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            
            chTieneCredito = new JCheckBox();
-           chTieneCredito.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           chTieneCredito.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            chTieneCredito.addItemListener(new ItemListener() {
            	public void itemStateChanged(ItemEvent e) {
            		if (e.getStateChange() == ItemEvent.SELECTED) {
@@ -363,13 +363,13 @@ public class ClientePanel extends JDialog {
            });
            
            JLabel lblLimiteCredito = new JLabel("Limite Crédito:");
-           lblLimiteCredito.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblLimiteCredito.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            
            JLabel lblDiaCredito = new JLabel("Día Crédito:");
-           lblDiaCredito.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblDiaCredito.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            
            tfLimiteCredito = new JFormattedTextField();
-           tfLimiteCredito.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfLimiteCredito.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfLimiteCredito.setEditable( false );
            tfLimiteCredito.addKeyListener(new KeyAdapter() {
            	@Override
@@ -386,7 +386,7 @@ public class ClientePanel extends JDialog {
            tfLimiteCredito.setColumns(10);
            
            tfDiaCredito = new JFormattedTextField();
-           tfDiaCredito.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfDiaCredito.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfDiaCredito.setEditable(false );
            tfDiaCredito.addKeyListener(new KeyAdapter() {
            	@Override
@@ -403,23 +403,23 @@ public class ClientePanel extends JDialog {
            tfDiaCredito.setColumns(10);
            
            JLabel lblCreditoSaldo = new JLabel("Crédito Saldo:");
-           lblCreditoSaldo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblCreditoSaldo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            
            tfCreditoSaldo = new JFormattedTextField();
-           tfCreditoSaldo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfCreditoSaldo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfCreditoSaldo.setEditable(false);
            tfCreditoSaldo.setColumns(10);
            
            JLabel lblCreditoDisponible = new JLabel("Crédito Disponible:");
-           lblCreditoDisponible.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblCreditoDisponible.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            
            tfCreditoDisponible = new JFormattedTextField();
-           tfCreditoDisponible.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfCreditoDisponible.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfCreditoDisponible.setEditable(false);
            tfCreditoDisponible.setColumns(10);
            
            tfPlazo = new JFormattedTextField();
-           tfPlazo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfPlazo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfPlazo.setText("0");
            tfPlazo.setEditable(false);
            tfPlazo.addKeyListener(new KeyAdapter() {
@@ -438,7 +438,7 @@ public class ClientePanel extends JDialog {
            tfPlazo.setColumns(10);
            
            JLabel lblPlazo = new JLabel("Cond. Pago");
-           lblPlazo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           lblPlazo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            GroupLayout gl_pnlCredito = new GroupLayout(pnlCredito);
            gl_pnlCredito.setHorizontalGroup(
            	gl_pnlCredito.createParallelGroup(Alignment.LEADING)
@@ -516,11 +516,11 @@ public class ClientePanel extends JDialog {
            tabbedPane.addTab("Contacto", null, pnlContacto, null);
            
            label = new JLabel("Email:");
-           label.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           label.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            label.setBounds(6, 4, 79, 30);
            
            tfEmail = new JTextField();
-           tfEmail.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfEmail.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfEmail.setBounds(84, 4, 226, 30);
            tfEmail.setColumns(10);
            tfEmail.addKeyListener(new KeyAdapter() {
@@ -533,11 +533,11 @@ public class ClientePanel extends JDialog {
            });
            
            label_1 = new JLabel("Web:");
-           label_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           label_1.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            label_1.setBounds(6, 38, 79, 30);
            
            tfWeb = new JTextField();
-           tfWeb.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           tfWeb.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            tfWeb.setBounds(84, 38, 226, 30);
            tfWeb.addKeyListener(new KeyAdapter() {
            	@Override
@@ -551,19 +551,19 @@ public class ClientePanel extends JDialog {
               tfWeb.setColumns(10);
               
               label_2 = new JLabel("Fax:");
-              label_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+              label_2.setFont(new Font("Segoe UI", Font.PLAIN, 14));
               label_2.setBounds(6, 208, 79, 30);
               
               label_3 = new JLabel("Célular:");
-              label_3.setFont(new Font("Tahoma", Font.PLAIN, 14));
+              label_3.setFont(new Font("Segoe UI", Font.PLAIN, 14));
               label_3.setBounds(6, 139, 79, 30);
               
               label_4 = new JLabel("Teléfono:");
-              label_4.setFont(new Font("Tahoma", Font.PLAIN, 14));
+              label_4.setFont(new Font("Segoe UI", Font.PLAIN, 14));
               label_4.setBounds(6, 105, 79, 30);
               
               tfTelefono = new JTextField();
-              tfTelefono.setFont(new Font("Tahoma", Font.PLAIN, 14));
+              tfTelefono.setFont(new Font("Segoe UI", Font.PLAIN, 14));
               tfTelefono.setBounds(84, 105, 163, 30);
               tfTelefono.addKeyListener(new KeyAdapter() {
               	@Override
@@ -580,7 +580,7 @@ public class ClientePanel extends JDialog {
               tfTelefono.setColumns(10);
               
               tfCelular = new JTextField();
-              tfCelular.setFont(new Font("Tahoma", Font.PLAIN, 14));
+              tfCelular.setFont(new Font("Segoe UI", Font.PLAIN, 14));
               tfCelular.setBounds(84, 139, 163, 30);
               tfCelular.addKeyListener(new KeyAdapter() {
               	@Override
@@ -597,7 +597,7 @@ public class ClientePanel extends JDialog {
               tfCelular.setColumns(10);
               
               tfFax = new JTextField();
-              tfFax.setFont(new Font("Tahoma", Font.PLAIN, 14));
+              tfFax.setFont(new Font("Segoe UI", Font.PLAIN, 14));
               tfFax.setBounds(84, 208, 163, 30);
               tfFax.addKeyListener(new KeyAdapter() {
               	@Override
@@ -614,11 +614,11 @@ public class ClientePanel extends JDialog {
               tfFax.setColumns(10);
               
               label_6 = new JLabel("Contacto:");
-              label_6.setFont(new Font("Tahoma", Font.PLAIN, 14));
+              label_6.setFont(new Font("Segoe UI", Font.PLAIN, 14));
               label_6.setBounds(6, 72, 79, 30);
               
               tfContacto = new JTextField();
-              tfContacto.setFont(new Font("Tahoma", Font.PLAIN, 14));
+              tfContacto.setFont(new Font("Segoe UI", Font.PLAIN, 14));
               tfContacto.setBounds(84, 72, 226, 30);
               tfContacto.addKeyListener(new KeyAdapter() {
               	@Override
@@ -644,12 +644,12 @@ public class ClientePanel extends JDialog {
               pnlContacto.add(tfContacto);
               
               JLabel lblClular = new JLabel("Célular 2:");
-              lblClular.setFont(new Font("Tahoma", Font.PLAIN, 14));
+              lblClular.setFont(new Font("Segoe UI", Font.PLAIN, 14));
               lblClular.setBounds(6, 175, 79, 30);
               pnlContacto.add(lblClular);
               
               tfcelular2 = new JTextField();
-              tfcelular2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+              tfcelular2.setFont(new Font("Segoe UI", Font.PLAIN, 14));
               tfcelular2.setColumns(10);
               tfcelular2.setBounds(84, 175, 163, 30);
               pnlContacto.add(tfcelular2);
@@ -663,15 +663,15 @@ public class ClientePanel extends JDialog {
            		
            	}
            });
-           btnGuardar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           btnGuardar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            panel.add(btnGuardar);
            
            btnCancelar = new JButton("Cancelar");
-           btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           btnCancelar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            panel.add(btnCancelar);
            
            btnCerrar = new JButton("Cerrar");
-           btnCerrar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+           btnCerrar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
            panel.add(btnCerrar);
     }
     

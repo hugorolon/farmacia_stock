@@ -15,6 +15,7 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.TableRowSorter;
 
+import org.springframework.web.client.RestClientResponseException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import jakarta.annotation.PostConstruct;
@@ -462,7 +463,18 @@ public class ProductoController extends AbstractFrameController {
             ValidationError validationError = errors.get();
             Notifications.showFormValidationAlert(validationError.getMessage());
         } else {
-        	product = productService.save(product);
+        	try {
+        		// producto existente: solo los datos de la ficha (no pisa stock de otros depositos, costo promedio...)
+        		boolean existe = product.getId() != null && productService.findById(product.getId()).isPresent();
+        		product = existe ? productService.updateFicha(product.getId(), product) : productService.save(product);
+        	} catch (RestClientResponseException ex) {
+        		String response = ex.getResponseBodyAsString();
+        		Notifications.showAlert("No se pudo guardar el producto. " +
+        				(response == null || response.trim().isEmpty()
+        						? ex.getStatusText()
+        						: response));
+        		return;
+        	}
         	List<LoteDTO> lotes= productoPanel.getLotesAgregados();
         	List<LoteDTO> lotesRemovidos= productoPanel.getLotesEliminados();
         	for (Iterator iteRemovido = lotesRemovidos.iterator(); iteRemovido.hasNext();) {
@@ -470,13 +482,14 @@ public class ProductoController extends AbstractFrameController {
 				if(lotesRemovido.getId()!=null)
 					loteService.remove(lotesRemovido);
 			}
-        	
+
         	for (Iterator iterator = lotes.iterator(); iterator.hasNext();) {
 				LoteDTO lotes2 = (LoteDTO) iterator.next();
 				lotes2.setIdProducto(product.getId());
 				//if(lotes2.getId()==null)
 				loteService.save(lotes2);
 			}
+			Notifications.showAlert("Producto guardado con éxito!");
             if(origen.equalsIgnoreCase("MENU")) {
             	loadProducts();
             	

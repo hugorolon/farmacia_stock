@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Toma de inventario: planilla para contar (CONTADO en blanco) o informe con lo contado y las diferencias.
+     Datos: JRMapCollectionDataSource armado por TomaInventarioPanel (no consulta la base). -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="tomaInventario" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5b0a7a5e-2f3c-4a51-9d0e-7c1f3a9b2d41">
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<style name="base" isDefault="true" fontName="SansSerif" fontSize="9"/>
+	<style name="celda" style="base">
+		<box leftPadding="3" rightPadding="3">
+			<bottomPen lineWidth="0.25" lineColor="#BBBBBB"/>
+		</box>
+	</style>
+	<style name="cabecera" style="base" mode="Opaque" backcolor="#E6E6E6" isBold="true">
+		<box leftPadding="3" rightPadding="3">
+			<topPen lineWidth="0.75"/>
+			<bottomPen lineWidth="0.75"/>
+		</box>
+	</style>
+	<parameter name="TITULO" class="java.lang.String"/>
+	<parameter name="SUBTITULO" class="java.lang.String"/>
+	<parameter name="FILTRO" class="java.lang.String"/>
+	<parameter name="MOSTRAR_SISTEMA" class="java.lang.Boolean"/>
+	<parameter name="MOSTRAR_DIFERENCIA" class="java.lang.Boolean"/>
+	<parameter name="TOTALES" class="java.lang.String"/>
+	<parameter name="IMPRESO" class="java.lang.String"/>
+	<field name="codigo" class="java.lang.String"/>
+	<field name="producto" class="java.lang.String"/>
+	<field name="sistema" class="java.lang.String"/>
+	<field name="contado" class="java.lang.String"/>
+	<field name="diferencia" class="java.lang.String"/>
+	<field name="valor" class="java.lang.String"/>
+	<variable name="NRO" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[1]]></variableExpression>
+	</variable>
+	<pageHeader>
+		<band height="58" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="555" height="20" uuid="0f4c9b2a-1d6e-4c8b-9a51-2b7e3d6f8a01"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TITULO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="21" width="555" height="15" uuid="1a5d0c3b-2e7f-4d9c-8b62-3c8f4e7a9b02"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{SUBTITULO}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="37" width="420" height="14" uuid="2b6e1d4c-3f80-4ea1-9c73-4d9a5f8b0c03"/>
+				<textFieldExpression><![CDATA[$P{FILTRO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="420" y="37" width="135" height="14" uuid="3c7f2e5d-4091-4fb2-8d84-5e0b6a9c1d04"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Impreso: " + $P{IMPRESO}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="18" splitType="Stretch">
+			<!-- fondo continuo: las columnas ocultas no dejan huecos en la franja -->
+			<staticText>
+				<reportElement style="cabecera" x="0" y="0" width="555" height="18" uuid="ae1f07c2-3b4d-4e5f-8a6b-7c8d9e0f1a2b"/>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecera" x="0" y="0" width="28" height="18" uuid="4d803f6e-51a2-40c3-9e95-6f1c7b0d2e05"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[#]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecera" x="28" y="0" width="50" height="18" uuid="5e9140a7-62b3-41d4-8fa6-7a2d8c1e3f06"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[COD.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecera" x="78" y="0" width="222" height="18" uuid="6fa251b8-73c4-42e5-90b7-8b3e9d2f4a07"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[PRODUCTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecera" x="300" y="0" width="60" height="18" uuid="7ab362c9-84d5-43f6-81c8-9c4fae305b08">
+					<printWhenExpression><![CDATA[$P{MOSTRAR_SISTEMA}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[SISTEMA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecera" x="360" y="0" width="70" height="18" uuid="8bc473da-95e6-44a7-92c9-ad50bf416c09"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[CONTADO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecera" x="430" y="0" width="55" height="18" uuid="9cd584eb-a6f7-45b8-a3d9-be61c0527d10">
+					<printWhenExpression><![CDATA[$P{MOSTRAR_DIFERENCIA}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[DIFER.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="cabecera" x="485" y="0" width="70" height="18" uuid="ade695fc-b708-46c9-b4ea-cf72d1638e11">
+					<printWhenExpression><![CDATA[$P{MOSTRAR_DIFERENCIA}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[VALOR DIF.]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Prevent">
+			<textField>
+				<reportElement style="celda" x="0" y="0" width="28" height="20" forecolor="#777777" uuid="bef7a60d-c819-47da-85fb-d0a3e2749f12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{NRO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="celda" x="28" y="0" width="50" height="20" uuid="cf08b71e-d92a-48eb-96fd-e1b4f385a013"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{codigo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="78" y="0" width="222" height="20" uuid="d019c82f-ea3b-49fc-a7fe-f2c5a6961b14"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{producto}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="300" y="0" width="60" height="20" uuid="e12ad930-fb4c-40ad-b8f6-03d6b7a72c15">
+					<printWhenExpression><![CDATA[$P{MOSTRAR_SISTEMA}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{sistema}]]></textFieldExpression>
+			</textField>
+			<!-- recuadro para anotar a mano (o la cantidad contada) -->
+			<textField isBlankWhenNull="true">
+				<reportElement x="364" y="2" width="62" height="16" uuid="f23bea41-0c5d-4ebe-a9d0-14e7b8c83d16"/>
+				<box rightPadding="3">
+					<pen lineWidth="0.75" lineColor="#444444"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{contado}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="430" y="0" width="55" height="20" uuid="0434cf52-1d6e-4fcf-b0ab-25f8c9d94e17">
+					<printWhenExpression><![CDATA[$P{MOSTRAR_DIFERENCIA}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{diferencia}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="celda" x="485" y="0" width="70" height="20" uuid="1545d063-2e7f-40d0-81bc-36a9dae05f18">
+					<printWhenExpression><![CDATA[$P{MOSTRAR_DIFERENCIA}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{valor}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="16" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="2" width="455" height="14" uuid="2656f174-3f80-41e1-92cd-47a9ebfa6f19"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{SUBTITULO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="455" y="2" width="70" height="14" uuid="3767a285-4091-42f2-a3de-58a0ebf7b11a"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pagina " + $V{PAGE_NUMBER} + " de "]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="525" y="2" width="30" height="14" uuid="4878b396-51a2-43a3-b4ef-69b1f8c8d21b"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="86" splitType="Prevent">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" x="0" y="6" width="555" height="16" uuid="5989c4a7-62b3-44b4-b5ef-7a1d9e9fe31c"/>
+				<box topPadding="2">
+					<topPen lineWidth="0.75"/>
+				</box>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TOTALES}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="56" width="170" height="28" uuid="6a9ad5b8-73c4-45c5-86f0-8b2eaf0af41d"/>
+				<box topPadding="2">
+					<topPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Contado por (firma y aclaracion)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="192" y="56" width="170" height="28" uuid="7babe6c9-84d5-46d6-97a1-9c3fb01b051e"/>
+				<box topPadding="2">
+					<topPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Revisado por (firma y aclaracion)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="385" y="56" width="170" height="28" uuid="8cbcf7da-95e6-47e7-88b2-ad40c12c261f"/>
+				<box topPadding="2">
+					<topPen lineWidth="0.75"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Fecha y hora del conteo]]></text>
+			</staticText>
+		</band>
+	</summary>
+	<noData>
+		<band height="30">
+			<staticText>
+				<reportElement x="0" y="5" width="555" height="20" uuid="9dc0d8eb-a6f7-48f8-99b2-be51d13d3020"/>
+				<text><![CDATA[No hay productos para imprimir con el filtro actual.]]></text>
+			</staticText>
+		</band>
+	</noData>
+</jasperReport>

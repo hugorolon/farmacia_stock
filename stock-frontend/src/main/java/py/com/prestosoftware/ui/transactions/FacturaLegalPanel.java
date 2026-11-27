@@ -169,7 +169,7 @@ public class FacturaLegalPanel extends JFrame
 
 		getContentPane().setLayout(null);
 		JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
-		tabbedPane.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tabbedPane.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tabbedPane.setBounds(12, 106, 1043, 373);
 		getContentPane().add(tabbedPane);
 
@@ -178,22 +178,22 @@ public class FacturaLegalPanel extends JFrame
 		pnlProducto.setLayout(null);
 
 		JLabel lblCodigo = new JLabel("COD");
-		lblCodigo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCodigo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCodigo.setBounds(6, 10, 35, 30);
 		pnlProducto.add(lblCodigo);
 
 		JLabel lblDescripcion = new JLabel("DESCRIPCIÓN");
-		lblDescripcion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDescripcion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDescripcion.setBounds(143, 10, 180, 30);
 		pnlProducto.add(lblDescripcion);
 
 		JLabel lblSubtotal = new JLabel("TOTAL");
-		lblSubtotal.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblSubtotal.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblSubtotal.setBounds(708, 10, 76, 30);
 		pnlProducto.add(lblSubtotal);
 
 		JLabel lblPrecio = new JLabel("PRECIO");
-		lblPrecio.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPrecio.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblPrecio.setBounds(582, 10, 100, 30);
 		pnlProducto.add(lblPrecio);
 
@@ -325,7 +325,7 @@ public class FacturaLegalPanel extends JFrame
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnRemove.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnRemove.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnRemove.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -354,7 +354,7 @@ public class FacturaLegalPanel extends JFrame
 				return false;
 			}
 		};
-		tbProductos.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tbProductos.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		Util.ocultarColumna(tbProductos, 5);
 		Util.ocultarColumna(tbProductos, 6);
 		Util.ocultarColumna(tbProductos, 7);
@@ -447,7 +447,7 @@ public class FacturaLegalPanel extends JFrame
 		pnlProducto.add(tfCantidad);
 
 		JLabel lblCantidad = new JLabel("CANT.");
-		lblCantidad.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCantidad.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCantidad.setBounds(77, 10, 86, 30);
 		pnlProducto.add(lblCantidad);
 
@@ -455,8 +455,8 @@ public class FacturaLegalPanel extends JFrame
 		label_5.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_5.setToolTipText("Campos obligatorios");
 		label_5.setHorizontalAlignment(SwingConstants.CENTER);
-		label_5.setForeground(Color.RED);
-		label_5.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_5.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_5.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label_5.setBounds(40, 10, 14, 30);
 		pnlProducto.add(label_5);
 
@@ -473,7 +473,7 @@ public class FacturaLegalPanel extends JFrame
 		pnlCliente.setLayout(null);
 
 		JLabel lblClienteID = new JLabel("CLIENTE:");
-		lblClienteID.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblClienteID.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblClienteID.setBounds(253, 6, 79, 30);
 		pnlCliente.add(lblClienteID);
 
@@ -482,7 +482,7 @@ public class FacturaLegalPanel extends JFrame
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnAdd.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnAdd.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnAdd.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -503,7 +503,7 @@ public class FacturaLegalPanel extends JFrame
 		pnlProducto.add(btnAdd);
 		
 		JLabel lblStock = new JLabel("STOCK");
-		lblStock.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblStock.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblStock.setBounds(840, 10, 45, 30);
 		pnlProducto.add(lblStock);
 		
@@ -519,7 +519,7 @@ public class FacturaLegalPanel extends JFrame
 		pnlProducto.add(lblDescripcionFiscal);
 
 		tfClienteID = new JTextField();
-		tfClienteID.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfClienteID.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfClienteID.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -557,7 +557,7 @@ public class FacturaLegalPanel extends JFrame
 		tfClienteID.setColumns(10);
 
 		tfClienteNombre = new JTextField();
-		tfClienteNombre.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfClienteNombre.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfClienteNombre.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -578,12 +578,12 @@ public class FacturaLegalPanel extends JFrame
 		tfClienteNombre.setColumns(10);
 
 		lblRuc = new JLabel("RUC:");
-		lblRuc.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblRuc.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblRuc.setBounds(0, 42, 42, 30);
 		pnlCliente.add(lblRuc);
 
 		tfClienteRuc = new JTextField();
-		tfClienteRuc.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfClienteRuc.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		((AbstractDocument) tfClienteRuc.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
 		tfClienteRuc.addFocusListener(new FocusAdapter() {
 			@Override
@@ -609,12 +609,12 @@ public class FacturaLegalPanel extends JFrame
 		pnlCliente.add(tfClienteRuc);
 
 		lblDireccion = new JLabel("DIR:");
-		lblDireccion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDireccion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDireccion.setBounds(731, 6, 45, 30);
 		pnlCliente.add(lblDireccion);
 
 		tfClienteDireccion = new JTextField();
-		tfClienteDireccion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfClienteDireccion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		((AbstractDocument) tfClienteDireccion.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
 		tfClienteDireccion.addFocusListener(new FocusAdapter() {
 			@Override
@@ -636,12 +636,12 @@ public class FacturaLegalPanel extends JFrame
 		pnlCliente.add(tfClienteDireccion);
 
 		lblBuscadorDeVentas = new JLabel("NOTA:");
-		lblBuscadorDeVentas.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblBuscadorDeVentas.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblBuscadorDeVentas.setBounds(0, 6, 42, 30);
 		pnlCliente.add(lblBuscadorDeVentas);
 
 		tfVentaId = new JTextField();
-		tfVentaId.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfVentaId.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfVentaId.setEditable(true);
 		tfVentaId.setBounds(43, 6, 67, 30);
 		pnlCliente.add(tfVentaId);
@@ -666,7 +666,7 @@ public class FacturaLegalPanel extends JFrame
 		tfVentaId.setColumns(10);
 
 		btnVer = new JButton("VER");
-		btnVer.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnVer.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnVer.setBounds(203, 6, 27, 30);
 		pnlCliente.add(btnVer);
 		btnVer.addKeyListener(new KeyAdapter() {
@@ -686,14 +686,14 @@ public class FacturaLegalPanel extends JFrame
 		label = new JLabel("*");
 		label.setVerticalAlignment(SwingConstants.BOTTOM);
 		label.setHorizontalAlignment(SwingConstants.CENTER);
-		label.setFont(new Font("Dialog", Font.BOLD, 20));
+		label.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label.setToolTipText("Campos obligatorios");
-		label.setForeground(Color.RED);
+		label.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		label.setBounds(378, 6, 14, 30);
 		pnlCliente.add(label);
 
 		tfDvRuc = new JTextField();
-		tfDvRuc.setFont(new Font("Tahoma", Font.ITALIC, 14));
+		tfDvRuc.setFont(new Font("Segoe UI", Font.ITALIC, 14));
 		tfDvRuc.setEnabled(false);
 		tfDvRuc.setBounds(203, 42, 27, 30);
 		pnlCliente.add(tfDvRuc);
@@ -705,12 +705,12 @@ public class FacturaLegalPanel extends JFrame
 				showDialog(CLIENTE_ADD_CODE);
 			}
 		});
-		btnAddProveedor.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnAddProveedor.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnAddProveedor.setBounds(318, 6, 58, 30);
 		pnlCliente.add(btnAddProveedor);
 
 		lblSituacion = new JLabel("Situación");
-		lblSituacion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblSituacion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblSituacion.setBounds(118, 10, 85, 20);
 		pnlCliente.add(lblSituacion);
 
@@ -719,7 +719,7 @@ public class FacturaLegalPanel extends JFrame
 		getContentPane().add(pnlBotonera);
 
 		btnGuardar = new JButton("Guardar");
-		btnGuardar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnGuardar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnGuardar.setMnemonic('G');
 		btnGuardar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -740,7 +740,7 @@ public class FacturaLegalPanel extends JFrame
 		pnlBotonera.add(btnGuardar);
 
 		btnReimpresion = new JButton("Re Impresión");
-		btnReimpresion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnReimpresion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnReimpresion.setMnemonic('R');
 		btnReimpresion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -751,7 +751,7 @@ public class FacturaLegalPanel extends JFrame
 		pnlBotonera.add(btnReimpresion);
 
 		btnCancelar = new JButton("Cancelar");
-		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCancelar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnCancelar.setMnemonic('C');
 		btnCancelar.addKeyListener(new KeyAdapter() {
 			@Override
@@ -769,7 +769,7 @@ public class FacturaLegalPanel extends JFrame
 		pnlBotonera.add(btnCancelar);
 
 		btnCerrar = new JButton("Cerrar");
-		btnCerrar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCerrar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnCerrar.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -793,13 +793,13 @@ public class FacturaLegalPanel extends JFrame
 		pnlTotales.setLayout(null);
 
 		JLabel lblCantItem = new JLabel("Cant. Item:");
-		lblCantItem.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCantItem.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCantItem.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblCantItem.setBounds(0, 12, 74, 30);
 		pnlTotales.add(lblCantItem);
 
 		tfTotalItems = new JTextField();
-		tfTotalItems.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfTotalItems.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfTotalItems.setBounds(105, 12, 121, 30);
 		pnlTotales.add(tfTotalItems);
 		tfTotalItems.setEditable(false);
@@ -817,7 +817,7 @@ public class FacturaLegalPanel extends JFrame
 //		tfSubtotal.setColumns(10);
 
 		JLabel lblTotal = new JLabel("Total:");
-		lblTotal.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblTotal.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblTotal.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblTotal.setBounds(639, 12, 51, 30);
 		pnlTotales.add(lblTotal);
@@ -826,13 +826,13 @@ public class FacturaLegalPanel extends JFrame
 		tfTotal.setBounds(701, 12, 130, 30);
 		pnlTotales.add(tfTotal);
 		tfTotal.setEditable(false);
-		tfTotal.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		tfTotal.setForeground(Color.RED);
+		tfTotal.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		tfTotal.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		tfTotal.setColumns(10);
 		
 		JLabel lblCondicin = new JLabel("Cond. Pag:");
 		lblCondicin.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblCondicin.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCondicin.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCondicin.setBounds(0, 52, 84, 30);
 		pnlTotales.add(lblCondicin);
 		
@@ -840,14 +840,14 @@ public class FacturaLegalPanel extends JFrame
 		label_2.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_2.setToolTipText("Campos obligatorios");
 		label_2.setHorizontalAlignment(SwingConstants.CENTER);
-		label_2.setForeground(Color.RED);
-		label_2.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_2.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_2.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label_2.setBounds(87, 52, 14, 30);
 		pnlTotales.add(label_2);
 		
 		tfCondicionPago = new JComboBox<String>();
 		tfCondicionPago.setModel(new DefaultComboBoxModel(new String[] {"Contado", "30 días"}));
-		tfCondicionPago.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfCondicionPago.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfCondicionPago.setBounds(105, 52, 121, 30);
 		pnlTotales.add(tfCondicionPago);
 
@@ -857,13 +857,13 @@ public class FacturaLegalPanel extends JFrame
 		label_4.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_4.setHorizontalAlignment(SwingConstants.CENTER);
 		label_4.setToolTipText("Campos obligatorios");
-		label_4.setForeground(Color.RED);
-		label_4.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_4.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_4.setFont(new Font("Segoe UI", Font.BOLD, 20));
 
 		lblCamposObligatorios = new JLabel("Campos Obligatorios");
 		lblCamposObligatorios.setBounds(669, 52, 299, 25);
 		pnlTotales.add(lblCamposObligatorios);
-		lblCamposObligatorios.setFont(new Font("Dialog", Font.BOLD, 20));
+		lblCamposObligatorios.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		// vistaDescuentoTotal();
 	}
 
@@ -1468,8 +1468,17 @@ public class FacturaLegalPanel extends JFrame
 				setCliente(cliente.get());
 			} else {
 				Notifications.showAlert("Cliente no registrado, al confirmar la venta estará registrado!");
-				Optional<ClientePaisDTO> clientePais = Optional.of(clientePaisApiClient.findByRuc(ciRuc));
-				setClienteSET(clientePais);
+				ClientePaisDTO padron = clientePaisApiClient.findByRuc(ciRuc);
+				if (padron != null) {
+					setClienteSET(Optional.of(padron));
+					String aviso = ClientePaisApiClient.avisoEstado(padron);
+					if (aviso != null) {
+						Notifications.showAlert(aviso);
+					}
+				} else {
+					Notifications.showAlert("El RUC/CI " + ciRuc + " no figura en el padron de la DNIT. Cargue los datos del cliente.");
+					tfClienteID.requestFocus();
+				}
 			}
 		} catch (Exception e) {
 			Notifications.showAlert("Problemas en la busqueda, intente nuevamente!");

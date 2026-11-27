@@ -1,5 +1,6 @@
 package py.com.prestosoftware.controllers;
 
+import java.util.Map;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -29,6 +30,23 @@ public class UsuarioController {
     public UsuarioController(UsuarioService service, UsuarioRepository repository) {
         this.service = service;
         this.repository = repository;
+    }
+
+        /**
+     * Valida usuario y clave: {usuario, clave}. 200 con el usuario, o 401 si no coincide o esta inactivo.
+     * Antes el cliente llamaba GET /api/usuarios?usuario=..&clave=.., que ignora los parametros y devuelve
+     * todos los usuarios: se entraba con cualquier clave y siempre como el primer usuario.
+     */
+    @PostMapping("/login")
+    public Usuario login(@RequestBody Map<String, String> body) {
+        String usuario = body.get("usuario") == null ? "" : body.get("usuario").trim();
+        String clave = body.get("clave") == null ? "" : body.get("clave");
+        Usuario u = usuario.isEmpty() ? null
+                : repository.findFirstByUsuarioIgnoreCaseAndClave(usuario, clave).orElse(null);
+        if (u == null || u.getActivo() != 1) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario o clave incorrectos");
+        }
+        return u;
     }
 
     @GetMapping

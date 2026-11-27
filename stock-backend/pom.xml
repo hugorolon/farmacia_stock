@@ -45,7 +45,7 @@
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
-			<scope>runtime</scope>
+			<!-- compile: PadronRucService usa la API de COPY del driver -->
 		</dependency>
 
 		<dependency>

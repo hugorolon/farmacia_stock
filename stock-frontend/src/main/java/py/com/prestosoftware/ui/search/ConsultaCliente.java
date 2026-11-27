@@ -74,11 +74,11 @@ public class ConsultaCliente extends JDialog {
 
 		JLabel lblBuscador = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.search.messages") //$NON-NLS-1$
 				.getString("ClienteDialog.lblBuscador.text")); //$NON-NLS-1$
-		lblBuscador.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblBuscador.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		pnlBuscador.add(lblBuscador);
 
 		tfBuscador = new JTextField();
-		tfBuscador.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfBuscador.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfBuscador.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyReleased(KeyEvent e) {
@@ -96,7 +96,7 @@ public class ConsultaCliente extends JDialog {
 
 		btnBuscar = new JButton(ResourceBundle.getBundle("py.com.prestosoftware.ui.search.messages") //$NON-NLS-1$
 				.getString("ClienteDialog.btnBuscar.text")); //$NON-NLS-1$
-		btnBuscar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnBuscar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				getClientes(tfBuscador.getText().isEmpty() ? "" : tfBuscador.getText());
@@ -118,14 +118,14 @@ public class ConsultaCliente extends JDialog {
 				getClientes("");
 			}
 		});
-		btnActualizarLista.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnActualizarLista.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		pnlBuscador.add(btnActualizarLista);
 
 		scrollPane = new JScrollPane();
 		getContentPane().add(scrollPane, BorderLayout.CENTER);
 
 		table = new JTable(tableModel);
-		table.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		table.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		ListSelectionModel cellSelectionModel = table.getSelectionModel();
 		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		table.setDefaultRenderer(Object.class, new CellRendererOperaciones());
@@ -160,7 +160,7 @@ public class ConsultaCliente extends JDialog {
 
 		btnAceptar = new JButton(ResourceBundle.getBundle("py.com.prestosoftware.ui.search.messages") //$NON-NLS-1$
 				.getString("ClienteDialog.btnAceptar.text")); //$NON-NLS-1$
-		btnAceptar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnAceptar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnAceptar.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -178,7 +178,7 @@ public class ConsultaCliente extends JDialog {
 
 		btnCancelar = new JButton(ResourceBundle.getBundle("py.com.prestosoftware.ui.search.messages") //$NON-NLS-1$
 				.getString("ClienteDialog.btnCancelar.text")); //$NON-NLS-1$
-		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCancelar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnCancelar.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {

@@ -78,6 +78,15 @@ public class ProductoApiClient {
         return restTemplate.postForObject(apiUrl, entity, ProductoDTO.class);
     }
 
+        /**
+     * Guarda solo los datos de la ficha del producto (descripcion, precios, clasificacion, stock minimo...)
+     * sobre el producto guardado; el stock por deposito y los demas campos no se tocan.
+     */
+    public ProductoDTO updateFicha(Long id, ProductoDTO ficha) {
+        return restTemplate.exchange(apiUrl + "/" + id + "/ficha",
+                org.springframework.http.HttpMethod.PUT, new org.springframework.http.HttpEntity<>(ficha), ProductoDTO.class).getBody();
+    }
+
     public ProductoDTO update(Long id, ProductoDTO entity) {
         entity.setId(id);
         return restTemplate.exchange(apiUrl + "/" + id,
@@ -100,4 +109,31 @@ public class ProductoApiClient {
     public java.util.Optional<ProductoDTO> findByReferencia(String referencia) { return findAll().stream().filter(x -> referencia.equals(x.getReferencia())).findFirst(); }
     public ProductoDTO findProductByFilter(String filter) { return findByFilter(filter).orElse(null); }
     public ProductoDTO getStockDepositoByProductoId(Long productoId) { return findById(productoId).orElse(null); }
+
+    /**
+     * Kardex del producto. desde/hasta en yyyy-MM-dd (null = sin limite); deposito 0 = todos.
+     * Devuelve saldoInicial, entradas, salidas, saldoFinal, saldoCalculado, stockActual, diferencia y movimientos.
+     */
+    @SuppressWarnings("unchecked")
+    public java.util.Map<String, Object> getKardex(Long productoId, String desde, String hasta, long deposito) {
+        org.springframework.web.util.UriComponentsBuilder b = org.springframework.web.util.UriComponentsBuilder
+                .fromHttpUrl(apiUrl + "/" + productoId + "/kardex").queryParam("deposito", deposito);
+        if (desde != null) b.queryParam("desde", desde);
+        if (hasta != null) b.queryParam("hasta", hasta);
+        return restTemplate.getForObject(b.build().encode().toUri(), java.util.Map.class);
+    }
+
+    /**
+     * Productos a reponer con la cantidad sugerida (deposito 0 = todos).
+     * Cada fila: productoId, descripcion, stock, stockMinimo, vendido, promedioDiario, coberturaDias,
+     * sugerido, motivo, proveedorId, proveedor, costo, ultimaCompra.
+     */
+    @SuppressWarnings("unchecked")
+    public java.util.List<java.util.Map<String, Object>> getReposicion(long deposito, int dias, int cobertura,
+            boolean soloBajoMinimo) {
+        java.util.Map<String, Object>[] rows = restTemplate.getForObject(apiUrl
+                + "/reposicion?deposito={d}&dias={n}&cobertura={c}&soloBajoMinimo={s}",
+                java.util.Map[].class, deposito, dias, cobertura, soloBajoMinimo);
+        return rows == null ? java.util.Collections.emptyList() : java.util.Arrays.asList(rows);
+    }
 }

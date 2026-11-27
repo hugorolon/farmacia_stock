@@ -6,6 +6,17 @@ import java.util.Date;
 public class ClientePaisDTO {
 	
 	private Long id;
+
+	/** Estado del RUC en el padron de la DNIT (ACTIVO, CANCELADO, SUSPENSION TEMPORAL...). */
+	private String estado;
+
+	public String getEstado() {
+		return estado;
+	}
+
+	public void setEstado(String estado) {
+		this.estado = estado;
+	}
 	
 	private String tipo;
 	

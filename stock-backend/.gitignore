@@ -26,3 +26,6 @@ src/main/resources/application.yml
 /dist/
 /nbdist/
 /.nb-gradle/
+
+# Licencia local (se emite con license-tool)
+licencia.lic

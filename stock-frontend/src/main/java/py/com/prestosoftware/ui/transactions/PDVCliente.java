@@ -123,7 +123,7 @@ public class PDVCliente extends JFrame implements ClienteInterfaz {
 				}
 			}
 		});
-		btnAceptar.setFont(new Font("Dialog", Font.BOLD, 14));
+		btnAceptar.setFont(new Font("Segoe UI", Font.BOLD, 14));
 		btnAceptar.setBounds(408, 316, 175, 50);
 		getContentPane().add(btnAceptar);
 
@@ -132,7 +132,7 @@ public class PDVCliente extends JFrame implements ClienteInterfaz {
 		getContentPane().add(lblTotal);
 
 		txtTftotal = new JLabel();
-		txtTftotal.setForeground(Color.RED);
+		txtTftotal.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		txtTftotal.setFont(new Font("Verdana", Font.BOLD, 16));
 		txtTftotal.setBounds(78, 8, 152, 30);
 		getContentPane().add(txtTftotal);
@@ -151,7 +151,7 @@ public class PDVCliente extends JFrame implements ClienteInterfaz {
 				dispose();
 			}
 		});
-		btnCancelar.setFont(new Font("Dialog", Font.BOLD, 14));
+		btnCancelar.setFont(new Font("Segoe UI", Font.BOLD, 14));
 		btnCancelar.setBounds(584, 316, 175, 50);
 		getContentPane().add(btnCancelar);
 
@@ -862,7 +862,7 @@ public class PDVCliente extends JFrame implements ClienteInterfaz {
 		pnlPago.add(txtFaltante);
 
 		txtAPagar = new JLabel();
-		txtAPagar.setForeground(Color.RED);
+		txtAPagar.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		txtAPagar.setText("A PAGAR");
 		txtAPagar.setHorizontalAlignment(SwingConstants.CENTER);
 		txtAPagar.setFont(new Font("Verdana", Font.BOLD, 16));
@@ -875,7 +875,7 @@ public class PDVCliente extends JFrame implements ClienteInterfaz {
 
 		tfTicketNro = new JLabel();
 		tfTicketNro.setFont(new Font("Verdana", Font.BOLD, 16));
-		tfTicketNro.setForeground(Color.RED);
+		tfTicketNro.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		tfTicketNro.setBounds(343, 8, 152, 30);
 		getContentPane().add(tfTicketNro);
 
@@ -884,7 +884,7 @@ public class PDVCliente extends JFrame implements ClienteInterfaz {
 		getContentPane().add(lblCaja);
 
 		tfCajaId = new JLabel();
-		tfCajaId.setForeground(Color.RED);
+		tfCajaId.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		tfCajaId.setFont(new Font("Verdana", Font.BOLD, 16));
 		tfCajaId.setBounds(607, 8, 152, 30);
 		getContentPane().add(tfCajaId);

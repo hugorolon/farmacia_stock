@@ -69,6 +69,20 @@ public class VentaController {
         return detalles;
     }
 
+    /** Ultimas compras del producto hechas por el cliente, mas recientes primero (excluye anuladas). */
+    @GetMapping("/cliente/{clienteId}/producto/{productoId}")
+    public List<Object[]> getUltimasComprasCliente(@PathVariable Long clienteId, @PathVariable Long productoId,
+            @RequestParam(value = "limite", defaultValue = "10") int limite) {
+        return service.getUltimasComprasCliente(clienteId, productoId, Math.max(1, Math.min(limite, 100)));
+    }
+
+    /** Ultimas compras del cliente, todos los productos, mas recientes primero (excluye anuladas). */
+    @GetMapping("/cliente/{clienteId}/ultimas")
+    public List<Object[]> getUltimasComprasCliente(@PathVariable Long clienteId,
+            @RequestParam(value = "limite", defaultValue = "20") int limite) {
+        return service.getUltimasComprasCliente(clienteId, Math.max(1, Math.min(limite, 100)));
+    }
+
     @GetMapping("/count")
     public long count() {
         return repository.getMaxId();

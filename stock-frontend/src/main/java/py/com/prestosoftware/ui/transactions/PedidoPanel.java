@@ -258,7 +258,7 @@ public class PedidoPanel extends JDialog implements ProveedorInterfaz, ProductoI
         tfTotal = new JTextField();
         tfTotal.setEditable(false);
         tfTotal.setFont(new Font("Arial", Font.BOLD, 16));
-        tfTotal.setForeground(Color.RED);
+        tfTotal.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
         tfTotal.setColumns(10);
         tfTotal.setBounds(91, 478, 173, 30);
         getContentPane().add(tfTotal);

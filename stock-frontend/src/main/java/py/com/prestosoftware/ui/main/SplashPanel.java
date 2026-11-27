@@ -53,7 +53,7 @@ public class SplashPanel extends JFrame{
 		if (jProgressBar == null) {
 			jProgressBar = new JProgressBar();
 			jProgressBar.setBounds(new Rectangle(2, 269, 503, 27));
-			jProgressBar.setFont(new Font("Tahoma", Font.BOLD, 12));
+			jProgressBar.setFont(new Font("Segoe UI", Font.BOLD, 12));
 	        jProgressBar.setForeground(new java.awt.Color(102, 189, 255));
 			jProgressBar.setDoubleBuffered(true);
 	        jProgressBar.setStringPainted(true);

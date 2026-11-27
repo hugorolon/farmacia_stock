@@ -229,25 +229,25 @@ public class PDV extends JFrame implements ProductoInterfaz, VentaInterfaz {
 		lblCodigo.setBounds(12, 10, 120, 16);
 		panel.add(lblCodigo);
 		lblCodigo.setFont(new Font("Verdana", Font.BOLD, 14));
-		lblCodigo.setForeground(Color.RED);
+		lblCodigo.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 
 		JLabel lblDescripcion = new JLabel("DESCRIPCIÓN");
 		lblDescripcion.setBounds(144, 10, 170, 16);
 		panel.add(lblDescripcion);
 		lblDescripcion.setFont(new Font("Verdana", Font.BOLD, 14));
-		lblDescripcion.setForeground(Color.RED);
+		lblDescripcion.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 
 		JLabel lblPrecio = new JLabel("PRECIO UNIT.");
 		lblPrecio.setBounds(351, 10, 124, 16);
 		panel.add(lblPrecio);
 		lblPrecio.setFont(new Font("Verdana", Font.BOLD, 14));
-		lblPrecio.setForeground(Color.RED);
+		lblPrecio.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 
 		JLabel lblCantidad = new JLabel("CANTIDAD");
 		lblCantidad.setBounds(478, 10, 124, 16);
 		panel.add(lblCantidad);
 		lblCantidad.setFont(new Font("Verdana", Font.BOLD, 14));
-		lblCantidad.setForeground(Color.RED);
+		lblCantidad.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 
 		tfProductoID = new JTextField();
 		tfProductoID.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -412,7 +412,7 @@ public class PDV extends JFrame implements ProductoInterfaz, VentaInterfaz {
 		btnRemove = new JButton("Quitar [F3]");
 		btnRemove.setBounds(602, 38, 124, 30);
 		panel.add(btnRemove);
-		btnRemove.setFont(new Font("Dialog", Font.BOLD, 14));
+		btnRemove.setFont(new Font("Segoe UI", Font.BOLD, 14));
 
 		JScrollPane scrollProducto = new JScrollPane();
 		scrollProducto.setBounds(12, 71, 714, 487);
@@ -472,8 +472,8 @@ public class PDV extends JFrame implements ProductoInterfaz, VentaInterfaz {
 		lblTotalGs.setBounds(73, 6, 156, 28);
 		panel_1.add(lblTotalGs);
 		lblTotalGs.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblTotalGs.setFont(new Font("Dialog", Font.BOLD, 14));
-		lblTotalGs.setForeground(Color.RED);
+		lblTotalGs.setFont(new Font("Segoe UI", Font.BOLD, 14));
+		lblTotalGs.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 
 		label_6 = new JLabel();
 		label_6.setBounds(12, 40, 38, 28);
@@ -486,8 +486,8 @@ public class PDV extends JFrame implements ProductoInterfaz, VentaInterfaz {
 		lblTotalUs.setBounds(73, 40, 156, 28);
 		panel_1.add(lblTotalUs);
 		lblTotalUs.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblTotalUs.setForeground(Color.RED);
-		lblTotalUs.setFont(new Font("Dialog", Font.BOLD, 14));
+		lblTotalUs.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		lblTotalUs.setFont(new Font("Segoe UI", Font.BOLD, 14));
 
 		label_7 = new JLabel();
 		label_7.setBounds(12, 74, 38, 28);
@@ -500,8 +500,8 @@ public class PDV extends JFrame implements ProductoInterfaz, VentaInterfaz {
 		lblTotalRs.setBounds(73, 74, 156, 28);
 		panel_1.add(lblTotalRs);
 		lblTotalRs.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblTotalRs.setForeground(Color.RED);
-		lblTotalRs.setFont(new Font("Dialog", Font.BOLD, 14));
+		lblTotalRs.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		lblTotalRs.setFont(new Font("Segoe UI", Font.BOLD, 14));
 
 		label_8 = new JLabel();
 		label_8.setBounds(12, 108, 38, 28);
@@ -514,8 +514,8 @@ public class PDV extends JFrame implements ProductoInterfaz, VentaInterfaz {
 		lblTotalPs.setBounds(73, 108, 156, 28);
 		panel_1.add(lblTotalPs);
 		lblTotalPs.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblTotalPs.setForeground(Color.RED);
-		lblTotalPs.setFont(new Font("Dialog", Font.BOLD, 14));
+		lblTotalPs.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		lblTotalPs.setFont(new Font("Segoe UI", Font.BOLD, 14));
 
 		panel_3 = new JPanel();
 		panel_3.setBounds(751, 415, 246, 149);
@@ -531,10 +531,10 @@ public class PDV extends JFrame implements ProductoInterfaz, VentaInterfaz {
 		tfTotalItems.setFont(new Font("Verdana", Font.BOLD, 14));
 		tfTotalItems.setBounds(133, 5, 101, 23);
 		panel_3.add(tfTotalItems);
-		tfTotalItems.setForeground(Color.BLACK);
+		tfTotalItems.setForeground(py.com.prestosoftware.ui.helpers.Tema.texto());
 
 		lblF_1 = new JLabel("F3");
-		lblF_1.setForeground(Color.BLUE);
+		lblF_1.setForeground(py.com.prestosoftware.ui.helpers.Tema.ENLACE);
 		lblF_1.setFont(new Font("Verdana", Font.BOLD, 14));
 		lblF_1.setBounds(12, 33, 34, 23);
 		panel_3.add(lblF_1);
@@ -550,7 +550,7 @@ public class PDV extends JFrame implements ProductoInterfaz, VentaInterfaz {
 		panel_3.add(lblBusca);
 
 		lblF_2 = new JLabel("F4");
-		lblF_2.setForeground(Color.BLUE);
+		lblF_2.setForeground(py.com.prestosoftware.ui.helpers.Tema.ENLACE);
 		lblF_2.setFont(new Font("Verdana", Font.BOLD, 14));
 		lblF_2.setBounds(12, 61, 34, 23);
 		panel_3.add(lblF_2);
@@ -561,7 +561,7 @@ public class PDV extends JFrame implements ProductoInterfaz, VentaInterfaz {
 		panel_3.add(lblF);
 
 		lblF_3 = new JLabel("F10");
-		lblF_3.setForeground(Color.BLUE);
+		lblF_3.setForeground(py.com.prestosoftware.ui.helpers.Tema.ENLACE);
 		lblF_3.setFont(new Font("Verdana", Font.BOLD, 14));
 		lblF_3.setBounds(12, 89, 34, 23);
 		panel_3.add(lblF_3);
@@ -573,7 +573,7 @@ public class PDV extends JFrame implements ProductoInterfaz, VentaInterfaz {
 
 		lblEsc = new JLabel("ESC");
 		lblEsc.setFont(new Font("Verdana", Font.BOLD, 14));
-		lblEsc.setForeground(Color.RED);
+		lblEsc.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		lblEsc.setBounds(12, 117, 34, 23);
 		panel_3.add(lblEsc);
 		btnRemove.addKeyListener(new KeyAdapter() {

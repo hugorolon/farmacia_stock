@@ -88,7 +88,7 @@ public class ConsultaVentasDelDiaDialog extends JDialog {
 			}
 		});
 		tfSituacion.setModel(new DefaultComboBoxModel(new String[] {"", "PAGADO", "ANULADO", "PROCESADO", "VIGENTE"}));
-		tfSituacion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfSituacion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		pnlBuscador.add(tfSituacion);
 		
 		lblFormaCobro = new JLabel("     Forma Cobro     ");
@@ -100,7 +100,7 @@ public class ConsultaVentasDelDiaDialog extends JDialog {
 			}
 		});
 		tfCondicionPago.setModel(new DefaultComboBoxModel(new String[] {"", "Contado", "30 días"}));
-		tfCondicionPago.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfCondicionPago.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		pnlBuscador.add(tfCondicionPago);
 		
 		lblFecha = new JLabel("    Fecha Inicio :     ");

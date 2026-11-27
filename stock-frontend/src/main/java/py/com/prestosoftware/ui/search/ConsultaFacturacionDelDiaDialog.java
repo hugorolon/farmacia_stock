@@ -80,7 +80,7 @@ public class ConsultaFacturacionDelDiaDialog extends JDialog {
 		
 		tfSituacion = new JComboBox<String>();
 		tfSituacion.setModel(new DefaultComboBoxModel(new String[] {"VIGENTE", "PAGADO", "ANULADO", "PROCESADO"}));
-		tfSituacion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfSituacion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		pnlBuscador.add(tfSituacion);
 		
 		lblFormaCobro = new JLabel("     Forma Cobro     ");
@@ -88,7 +88,7 @@ public class ConsultaFacturacionDelDiaDialog extends JDialog {
 		
 		tfCondicionPago = new JComboBox<String>();
 		tfCondicionPago.setModel(new DefaultComboBoxModel(new String[] {"Contado", "30 días"}));
-		tfCondicionPago.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfCondicionPago.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		pnlBuscador.add(tfCondicionPago);
 		
 		lblFecha = new JLabel("    Fecha Inicio :     ");

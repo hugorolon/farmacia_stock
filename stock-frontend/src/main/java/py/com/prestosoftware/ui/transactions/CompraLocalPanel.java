@@ -227,7 +227,7 @@ public class CompraLocalPanel extends JFrame
 		setDefaultCloseOperation(0);
 
 		JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
-		tabbedPane.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tabbedPane.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tabbedPane.setBounds(12, 122, 998, 322);
 
 		JPanel pnlProducto = new JPanel();
@@ -236,31 +236,31 @@ public class CompraLocalPanel extends JFrame
 
 		JLabel lblCodigo = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.lblCodigo.text")); //$NON-NLS-1$
-		lblCodigo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCodigo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCodigo.setBounds(6, 6, 73, 18);
 		pnlProducto.add(lblCodigo);
 
 		JLabel lblDescripcion = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.lblDescripcion.text")); //$NON-NLS-1$
-		lblDescripcion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDescripcion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDescripcion.setBounds(194, 6, 242, 18);
 		pnlProducto.add(lblDescripcion);
 
 		JLabel lblSubtotal = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.lblSubtotal.text")); //$NON-NLS-1$
-		lblSubtotal.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblSubtotal.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblSubtotal.setBounds(764, 6, 130, 18);
 		pnlProducto.add(lblSubtotal);
 
 		JLabel lblPrecio = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.lblPrecio.text")); //$NON-NLS-1$
-		lblPrecio.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPrecio.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblPrecio.setBounds(667, 6, 115, 18);
 		pnlProducto.add(lblPrecio);
 
 		tfDescripcion = new JTextField();
 		tfDescripcion.setEditable(false);
-		tfDescripcion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfDescripcion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfDescripcion.setColumns(10);
 		tfDescripcion.setBounds(194, 30, 262, 30);
 		pnlProducto.add(tfDescripcion);
@@ -334,7 +334,7 @@ public class CompraLocalPanel extends JFrame
 		tfPrecioTotal = new JTextField();
 		tfPrecioTotal.setHorizontalAlignment(SwingConstants.RIGHT);
 		tfPrecioTotal.setEditable(false);
-		tfPrecioTotal.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfPrecioTotal.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfPrecioTotal.setColumns(10);
 		tfPrecioTotal.setBounds(764, 30, 97, 30);
 		pnlProducto.add(tfPrecioTotal);
@@ -368,7 +368,7 @@ public class CompraLocalPanel extends JFrame
 				Util.validateNumero(e);
 			}
 		});
-		tfPrecio.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfPrecio.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfPrecio.setColumns(10);
 		tfPrecio.setBounds(667, 30, 89, 30);
 		pnlProducto.add(tfPrecio);
@@ -406,14 +406,14 @@ public class CompraLocalPanel extends JFrame
 				Util.validateNumero(e);
 			}
 		});
-		tfProductoID.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfProductoID.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfProductoID.setBounds(6, 30, 57, 30);
 		pnlProducto.add(tfProductoID);
 		tfProductoID.setColumns(10);
 
 		btnRemove = new JButton(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.btnRemove.text")); //$NON-NLS-1$
-		btnRemove.setFont(new Font("Dialog", Font.BOLD, 16));
+		btnRemove.setFont(new Font("Segoe UI", Font.BOLD, 16));
 		btnRemove.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -442,7 +442,7 @@ public class CompraLocalPanel extends JFrame
 				return false;
 			}
 		};
-		tbProductos.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tbProductos.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		Util.ocultarColumna(tbProductos, 5);
 		Util.ocultarColumna(tbProductos, 6);
 		Util.ocultarColumna(tbProductos, 7);
@@ -463,8 +463,8 @@ public class CompraLocalPanel extends JFrame
 		tbProductos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		tbProductos.setDefaultRenderer(Object.class, new CellRendererOperaciones());
 		tbProductos.getTableHeader().setOpaque(false);
-		tbProductos.getTableHeader().setBackground(new Color(225, 251, 234));
-		tbProductos.getTableHeader().setFont(new Font("Dialog", Font.BOLD, 18));
+
+		tbProductos.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 18));
 		tbProductos.getColumnModel().getColumn(0).setHeaderRenderer(alignRendererHeaderCenter);
 		tbProductos.getColumnModel().getColumn(0).setPreferredWidth(85);
 		tbProductos.getColumnModel().getColumn(0).setCellRenderer(alignRendererLeft);
@@ -544,20 +544,20 @@ public class CompraLocalPanel extends JFrame
 				Util.validateNumero(e);
 			}
 		});
-		tfCantidad.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfCantidad.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfCantidad.setColumns(10);
 		tfCantidad.setBounds(117, 30, 73, 30);
 		pnlProducto.add(tfCantidad);
 
 		JLabel lblCantidad = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.lblCantidad.text")); //$NON-NLS-1$
-		lblCantidad.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCantidad.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCantidad.setBounds(117, 6, 76, 18);
 		pnlProducto.add(lblCantidad);
 
 		btnAdd = new JButton(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.btnAdd.text")); //$NON-NLS-1$
-		btnAdd.setFont(new Font("Dialog", Font.BOLD, 16));
+		btnAdd.setFont(new Font("Segoe UI", Font.BOLD, 16));
 		btnAdd.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -581,8 +581,8 @@ public class CompraLocalPanel extends JFrame
 		label_7 = new JLabel("*");
 		label_7.setToolTipText("Campos obligatorios");
 		label_7.setHorizontalAlignment(SwingConstants.CENTER);
-		label_7.setForeground(Color.RED);
-		label_7.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_7.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_7.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label_7.setBounds(67, 6, 14, 18);
 		pnlProducto.add(label_7);
 
@@ -592,7 +592,7 @@ public class CompraLocalPanel extends JFrame
 				showDialog(PRODUCTO_ADD_CODE);
 			}
 		});
-		btnAddProducto.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnAddProducto.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnAddProducto.setBounds(64, 30, 51, 30);
 		pnlProducto.add(btnAddProducto);
 
@@ -609,12 +609,12 @@ public class CompraLocalPanel extends JFrame
 
 		JLabel lblProveedor = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.lblProveedor.text")); //$NON-NLS-1$
-		lblProveedor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblProveedor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblProveedor.setBounds(276, 5, 76, 30);
 		pnlCliente.add(lblProveedor);
 
 		tfProveedorID = new JTextField();
-		tfProveedorID.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfProveedorID.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfProveedorID.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -651,28 +651,28 @@ public class CompraLocalPanel extends JFrame
 		tfProveedorID.setColumns(10);
 
 		tfNombre = new JTextField();
-		tfNombre.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfNombre.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfNombre.setEditable(false);
 		tfNombre.setBounds(467, 6, 381, 30);
 		pnlCliente.add(tfNombre);
 		tfNombre.setColumns(10);
 
 		tfRuc = new JTextField();
-		tfRuc.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfRuc.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfRuc.setEditable(false);
 		tfRuc.setColumns(10);
 		tfRuc.setBounds(329, 38, 128, 30);
 		pnlCliente.add(tfRuc);
 
 		tfDireccion = new JTextField();
-		tfDireccion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfDireccion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfDireccion.setEditable(false);
 		tfDireccion.setColumns(10);
 		tfDireccion.setBounds(467, 38, 381, 30);
 		pnlCliente.add(tfDireccion);
 
 		tfFactura = new JTextField();
-		tfFactura.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfFactura.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfFactura.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -709,12 +709,12 @@ public class CompraLocalPanel extends JFrame
 
 		JLabel lblFactura = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.lblFactura.text")); //$NON-NLS-1$
-		lblFactura.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblFactura.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblFactura.setBounds(145, 38, 79, 30);
 		pnlCliente.add(lblFactura);
 
 		tfFechaCompra = new JFormattedTextField(getFormatoFecha());
-		tfFechaCompra.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfFechaCompra.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfFechaCompra.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -743,7 +743,7 @@ public class CompraLocalPanel extends JFrame
 		pnlCliente.add(tfFechaCompra);
 
 		JLabel lblFCompra = new JLabel("Fecha"); //$NON-NLS-1$
-		lblFCompra.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblFCompra.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 
 		lblFCompra.setBounds(6, 38, 43, 30);
 		pnlCliente.add(lblFCompra);
@@ -753,7 +753,7 @@ public class CompraLocalPanel extends JFrame
 
 		btnGuardar = new JButton(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.btnGuardar.text")); //$NON-NLS-1$
-		btnGuardar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnGuardar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnGuardar.setMnemonic('G');
 		// btnGuardar.setBounds(169, 5, 110, 34);
 		btnGuardar.addKeyListener(new KeyAdapter() {
@@ -776,7 +776,7 @@ public class CompraLocalPanel extends JFrame
 		getContentPane().add(pnlBotonera);
 
 		btnAnular = new JButton("Anular"); //$NON-NLS-1$ //$NON-NLS-2$
-		btnAnular.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnAnular.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnAnular.setMnemonic('A');
 		btnAnular.setVisible(false);
 		btnAnular.addActionListener(new ActionListener() {
@@ -798,7 +798,7 @@ public class CompraLocalPanel extends JFrame
 		});
 		
 		btnGuardarPendiente = new JButton("Guardar Pendientes"); //$NON-NLS-1$ //$NON-NLS-2$
-		btnGuardarPendiente.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnGuardarPendiente.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		pnlBotonera.add(btnGuardarPendiente);
 		btnGuardarPendiente.addKeyListener(new KeyAdapter() {
 			@Override
@@ -816,7 +816,7 @@ public class CompraLocalPanel extends JFrame
 		pnlBotonera.add(btnAnular);
 
 		btnReimpresion = new JButton("Re Impresión"); //$NON-NLS-1$ //$NON-NLS-2$
-		btnReimpresion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnReimpresion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnReimpresion.setMnemonic('R');
 		btnReimpresion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -828,7 +828,7 @@ public class CompraLocalPanel extends JFrame
 
 		btnCancelar = new JButton(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.btnCancelar.text")); //$NON-NLS-1$
-		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCancelar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnCancelar.setMnemonic('C');
 		// btnCancelar.setBounds(520, 5, 110, 34);
 		btnCancelar.addKeyListener(new KeyAdapter() {
@@ -848,7 +848,7 @@ public class CompraLocalPanel extends JFrame
 
 		btnCerrar = new JButton(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraPanel.btnCerrar.text")); //$NON-NLS-1$
-		btnCerrar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCerrar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnCerrar.setMnemonic('E');
 		// btnCerrar.setBounds(640, 5, 110, 34);
 		btnCerrar.addActionListener(new ActionListener() {
@@ -884,12 +884,12 @@ public class CompraLocalPanel extends JFrame
 
 		lblBuscadorDeCompra = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages")
 				.getString("CompraPanel.lblBuscadorDeCompra.text"));
-		lblBuscadorDeCompra.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblBuscadorDeCompra.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblBuscadorDeCompra.setBounds(6, 4, 68, 30);
 		pnlCliente.add(lblBuscadorDeCompra);
 
 		tfCompraId = new JTextField();
-		tfCompraId.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfCompraId.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfCompraId.setBounds(52, 3, 83, 32);
 		pnlCliente.add(tfCompraId);
 		tfCompraId.addKeyListener(new KeyAdapter() {
@@ -916,13 +916,13 @@ public class CompraLocalPanel extends JFrame
 		label.setVerticalAlignment(SwingConstants.BOTTOM);
 		label.setToolTipText("Campos obligatorios");
 		label.setHorizontalAlignment(SwingConstants.CENTER);
-		label.setForeground(Color.RED);
-		label.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		label.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		label.setBounds(390, 4, 15, 30);
 		pnlCliente.add(label);
 
 		JButton btnVer = new JButton("..."); //$NON-NLS-1$
-		btnVer.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnVer.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnVer.setBounds(145, 9, 32, 23);
 		pnlCliente.add(btnVer);
 
@@ -932,17 +932,17 @@ public class CompraLocalPanel extends JFrame
 				showDialog(PROVEEDOR_ADD_CODE);
 			}
 		});
-		btnAddProveedor.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnAddProveedor.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnAddProveedor.setBounds(351, 6, 43, 30);
 		pnlCliente.add(btnAddProveedor);
 		
 		lblSituacion = new JLabel("PENDIENTE"); //$NON-NLS-1$ //$NON-NLS-2$
-		lblSituacion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblSituacion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblSituacion.setBounds(184, 5, 92, 24);
 		pnlCliente.add(lblSituacion);
 		
 		JLabel lblRucProveedor = new JLabel("RUC :"); //$NON-NLS-1$ //$NON-NLS-2$
-		lblRucProveedor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblRucProveedor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblRucProveedor.setBounds(276, 37, 55, 30);
 		pnlCliente.add(lblRucProveedor);
 		btnVer.addKeyListener(new KeyAdapter() {
@@ -960,7 +960,7 @@ public class CompraLocalPanel extends JFrame
 		});
 
 		label_5 = new JLabel("Campos Obligatorios");
-		label_5.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_5.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label_5.setBounds(32, 443, 299, 25);
 		getContentPane().add(label_5);
 
@@ -968,8 +968,8 @@ public class CompraLocalPanel extends JFrame
 		label_6.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_6.setToolTipText("Campos obligatorios");
 		label_6.setHorizontalAlignment(SwingConstants.CENTER);
-		label_6.setForeground(Color.RED);
-		label_6.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_6.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_6.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label_6.setBounds(12, 443, 14, 25);
 		getContentPane().add(label_6);
 
@@ -993,11 +993,11 @@ public class CompraLocalPanel extends JFrame
 
 		tfCondicion.setBounds(115, 507, 98, 30);
 		getContentPane().add(tfCondicion);
-		tfCondicion.setFont(new Font("Dialog", Font.PLAIN, 14));
+		tfCondicion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 
 		JLabel lblCondicin = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages")
 				.getString("CompraPanel.lblCondicin.text"));
-		lblCondicin.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCondicin.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCondicin.setBounds(10, 507, 74, 30);
 		getContentPane().add(lblCondicin);
 
@@ -1006,51 +1006,51 @@ public class CompraLocalPanel extends JFrame
 		getContentPane().add(tfCuotaCant);
 		tfCuotaCant.setHorizontalAlignment(SwingConstants.RIGHT);
 		// tfCuotaCant.setEditable(false);
-		tfCuotaCant.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfCuotaCant.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfCuotaCant.setColumns(10);
 
 		JLabel lblCantItem = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages")
 				.getString("CompraPanel.lblCantItem.text"));
-		lblCantItem.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCantItem.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCantItem.setBounds(12, 467, 72, 30);
 		getContentPane().add(lblCantItem);
 
 		tfCantItem = new JTextField();
 		tfCantItem.setBounds(115, 467, 55, 30);
 		getContentPane().add(tfCantItem);
-		tfCantItem.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfCantItem.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfCantItem.setEditable(false);
 		tfCantItem.setColumns(10);
 
 		JLabel lblSubTotal = new JLabel("Total : ");
-		lblSubTotal.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblSubTotal.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblSubTotal.setBounds(485, 507, 74, 30);
 		getContentPane().add(lblSubTotal);
 
 		JLabel lblObs = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages")
 				.getString("CompraPanel.lblObs.text"));
-		lblObs.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblObs.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblObs.setBounds(677, 508, 74, 30);
 		getContentPane().add(lblObs);
 
 		tfTotalGeneral = new JTextField();
 		tfTotalGeneral.setBounds(539, 508, 129, 30);
 		getContentPane().add(tfTotalGeneral);
-		tfTotalGeneral.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfTotalGeneral.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfTotalGeneral.setHorizontalAlignment(SwingConstants.RIGHT);
-		tfTotalGeneral.setForeground(Color.RED);
+		tfTotalGeneral.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		tfTotalGeneral.setEditable(false);
 		tfTotalGeneral.setColumns(10);
 
 		JLabel lblTotal = new JLabel("Cuota");
-		lblTotal.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblTotal.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblTotal.setBounds(376, 507, 51, 30);
 		getContentPane().add(lblTotal);
 
 		tfObs = new JTextField();
 		tfObs.setBounds(712, 508, 182, 30);
 		getContentPane().add(tfObs);
-		tfObs.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfObs.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		((AbstractDocument) tfObs.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
 		tfObs.addFocusListener(new FocusAdapter() {
 			@Override
@@ -1074,19 +1074,19 @@ public class CompraLocalPanel extends JFrame
 		label_4.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_4.setToolTipText("Campos obligatorios");
 		label_4.setHorizontalAlignment(SwingConstants.CENTER);
-		label_4.setForeground(Color.RED);
-		label_4.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_4.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_4.setFont(new Font("Segoe UI", Font.BOLD, 20));
 
 		lblVence = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages") //$NON-NLS-1$
 				.getString("CompraLocalPanel.lblVence.text"));
-		lblVence.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblVence.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblVence.setBounds(227, 507, 51, 30);
 		getContentPane().add(lblVence);
 
 		tfVence = new JTextField();
 		tfVence.setBounds(282, 508, 84, 30);
 		getContentPane().add(tfVence);
-		tfVence.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfVence.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfVence.setEditable(false);
 		tfVence.setColumns(10);
 		tfCuotaCant.addKeyListener(new KeyAdapter() {

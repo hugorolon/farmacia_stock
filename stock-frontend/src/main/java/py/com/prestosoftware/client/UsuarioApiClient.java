@@ -49,9 +49,16 @@ public class UsuarioApiClient {
     public long getRowCount() { return count(); }
     public long getRowMax() { return count(); }
     public long getRoxMax() { return count(); }
+        /** Valida usuario y clave en el backend; vacio si no coinciden o el usuario esta inactivo. */
     public java.util.Optional<UsuarioDTO> login(String usuario, String clave) {
-        UsuarioDTO[] users = restTemplate.getForObject(apiUrl + "?usuario={usuario}&clave={clave}", UsuarioDTO[].class, usuario, clave);
-        return users == null || users.length == 0 ? java.util.Optional.empty() : java.util.Optional.of(users[0]);
+        java.util.Map<String, String> body = new java.util.HashMap<>();
+        body.put("usuario", usuario);
+        body.put("clave", clave);
+        try {
+            return java.util.Optional.ofNullable(restTemplate.postForObject(apiUrl + "/login", body, UsuarioDTO.class));
+        } catch (org.springframework.web.client.HttpClientErrorException.Unauthorized e) {
+            return java.util.Optional.empty();
+        }
     }
     public java.util.List<UsuarioDTO> findByUsuario(String usuario) {
         return findAll().stream()

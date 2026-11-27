@@ -63,6 +63,7 @@ import py.com.prestosoftware.data.dtos.AperturaCierreCajaDTO;
 import py.com.prestosoftware.data.dtos.CajaDTO;
 import py.com.prestosoftware.data.dtos.CiudadDTO;
 import py.com.prestosoftware.data.dtos.ClienteDTO;
+import py.com.prestosoftware.data.dtos.CreditoClienteDTO;
 import py.com.prestosoftware.data.dtos.ClientePaisDTO;
 import py.com.prestosoftware.data.dtos.CondicionPagoDTO;
 import py.com.prestosoftware.data.dtos.ConfiguracionDTO;
@@ -111,6 +112,7 @@ import py.com.prestosoftware.ui.search.DepositoDialog;
 import py.com.prestosoftware.ui.search.DepositoInterfaz;
 import py.com.prestosoftware.ui.search.ProductoInterfaz;
 import py.com.prestosoftware.ui.search.ProductoVistaDialog;
+import py.com.prestosoftware.ui.search.UltimasComprasClienteDialog;
 import py.com.prestosoftware.ui.search.VendedorDialog;
 import py.com.prestosoftware.ui.search.VendedorInterfaz;
 import py.com.prestosoftware.ui.search.VentaInterfaz;
@@ -161,6 +163,7 @@ public class VentaPanel extends JFrame
 	private DepositoDialog depositoDialog;
 	private CondicionPagoDialog condicionDialog;
 	private ProductoVistaDialog productoDialog;
+	private UltimasComprasClienteDialog ultimasComprasDialog;
 	private ConsultaSaldoDeposito saldoDeposito;
 	private ClienteAddPanel clienteAddPanel;
 	private ConsultaVentasDelDiaDialog consultaVentasDelDiaDialog;
@@ -268,7 +271,7 @@ public class VentaPanel extends JFrame
 
 		getContentPane().setLayout(null);
 		JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
-		tabbedPane.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tabbedPane.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tabbedPane.setBounds(2, 106, 1006, 391);
 		getContentPane().add(tabbedPane);
 
@@ -277,22 +280,22 @@ public class VentaPanel extends JFrame
 		pnlProducto.setLayout(null);
 
 		JLabel lblCodigo = new JLabel("COD");
-		lblCodigo.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCodigo.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCodigo.setBounds(6, 10, 35, 30);
 		pnlProducto.add(lblCodigo);
 
 		JLabel lblDescripcion = new JLabel("DESCRIPCIÓN");
-		lblDescripcion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDescripcion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDescripcion.setBounds(166, 10, 169, 30);
 		pnlProducto.add(lblDescripcion);
 
 		JLabel lblSubtotal = new JLabel("TOTAL");
-		lblSubtotal.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblSubtotal.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblSubtotal.setBounds(750, 10, 50, 30);
 		pnlProducto.add(lblSubtotal);
 
 		JLabel lblPrecio = new JLabel("PRECIO");
-		lblPrecio.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPrecio.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblPrecio.setBounds(661, 10, 88, 30);
 		pnlProducto.add(lblPrecio);
 
@@ -332,6 +335,10 @@ public class VentaPanel extends JFrame
 		tfPrecio.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
+				if (e.getKeyCode() == KeyEvent.VK_F7) {
+					consultarUltimasCompras();
+					return;
+				}
 				if (e.getKeyCode() == KeyEvent.VK_ENTER) {
 					if (!tfPrecio.getText().isEmpty()) {
 						calculatePrecioTotal();
@@ -393,6 +400,10 @@ public class VentaPanel extends JFrame
 		tfProductoID.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
+				if (e.getKeyCode() == KeyEvent.VK_F7) {
+					consultarUltimasCompras();
+					return;
+				}
 				if (e.getKeyCode() == KeyEvent.VK_F4) {
 					showDialog(PRODUCTO_CODE);
 				} else if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
@@ -432,7 +443,7 @@ public class VentaPanel extends JFrame
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnRemove.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnRemove.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnRemove.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -461,7 +472,7 @@ public class VentaPanel extends JFrame
 				return false;
 			}
 		};
-		tbProductos.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tbProductos.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tbProductos.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 		Util.ocultarColumna(tbProductos, 5);
 		Util.ocultarColumna(tbProductos, 6);
@@ -484,8 +495,8 @@ public class VentaPanel extends JFrame
 		tbProductos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		tbProductos.setDefaultRenderer(Object.class, new CellRendererOperaciones());
 		tbProductos.getTableHeader().setOpaque(false);
-		tbProductos.getTableHeader().setBackground(new Color(225, 251, 234));
-		tbProductos.getTableHeader().setFont(new Font("Dialog", Font.BOLD, 18));
+
+		tbProductos.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 18));
 		tbProductos.getColumnModel().getColumn(0).setHeaderRenderer(alignRendererHeaderCenter);
 		tbProductos.getColumnModel().getColumn(0).setPreferredWidth(105);
 		tbProductos.getColumnModel().getColumn(0).setCellRenderer(alignRendererLeft);
@@ -538,6 +549,10 @@ public class VentaPanel extends JFrame
 		tfCantidad.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
+				if (e.getKeyCode() == KeyEvent.VK_F7) {
+					consultarUltimasCompras();
+					return;
+				}
 				if (e.getKeyCode() == KeyEvent.VK_ENTER) {
 					if (!tfCantidad.getText().isEmpty()) {
 						if (!tfProductoID.getText().isEmpty()) {
@@ -587,7 +602,7 @@ public class VentaPanel extends JFrame
 		pnlProducto.add(tfCantidad);
 
 		JLabel lblCantidad = new JLabel("CANT.");
-		lblCantidad.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCantidad.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCantidad.setBounds(114, 10, 61, 30);
 		pnlProducto.add(lblCantidad);
 
@@ -595,8 +610,8 @@ public class VentaPanel extends JFrame
 		label_5.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_5.setToolTipText("Campos obligatorios");
 		label_5.setHorizontalAlignment(SwingConstants.CENTER);
-		label_5.setForeground(Color.RED);
-		label_5.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_5.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_5.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label_5.setBounds(40, 10, 14, 30);
 		pnlProducto.add(label_5);
 
@@ -613,7 +628,7 @@ public class VentaPanel extends JFrame
 		pnlCliente.setLayout(null);
 
 		JLabel lblClienteID = new JLabel("CLIENTE:");
-		lblClienteID.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblClienteID.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblClienteID.setBounds(215, 4, 79, 30);
 		pnlCliente.add(lblClienteID);
 
@@ -622,7 +637,7 @@ public class VentaPanel extends JFrame
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnAdd.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnAdd.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnAdd.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -643,7 +658,7 @@ public class VentaPanel extends JFrame
 		pnlProducto.add(btnAdd);
 		
 		JLabel lblStock = new JLabel("STOCK");
-		lblStock.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblStock.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblStock.setBounds(845, 10, 45, 30);
 		pnlProducto.add(lblStock);
 		
@@ -660,7 +675,7 @@ public class VentaPanel extends JFrame
 		
 		lblCosto = new JLabel("");
 		lblCosto.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblCosto.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCosto.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCosto.setBounds(990, 10, 114, 30);
 		pnlProducto.add(lblCosto);
 		
@@ -670,12 +685,12 @@ public class VentaPanel extends JFrame
 				showDialog(PRODUCTO_ADD_CODE);
 			}
 		});
-		btnAddProducto.setFont(new Font("Tahoma", Font.PLAIN, 18));
+		btnAddProducto.setFont(new Font("Segoe UI", Font.PLAIN, 18));
 		btnAddProducto.setBounds(62, 39, 45, 30);
 		pnlProducto.add(btnAddProducto);
 
 		tfClienteID = new JTextField();
-		tfClienteID.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfClienteID.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfClienteID.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -713,7 +728,7 @@ public class VentaPanel extends JFrame
 		tfClienteID.setColumns(10);
 
 		tfClienteNombre = new JTextField();
-		tfClienteNombre.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfClienteNombre.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfClienteNombre.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -734,12 +749,12 @@ public class VentaPanel extends JFrame
 		tfClienteNombre.setColumns(10);
 
 		JLabel lblVendedor = new JLabel("VENDEDOR");
-		lblVendedor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblVendedor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblVendedor.setBounds(431, 44, 79, 30);
 		pnlCliente.add(lblVendedor);
 
 		tfVendedorID = new JTextField();
-		tfVendedorID.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfVendedorID.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfVendedorID.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -775,7 +790,7 @@ public class VentaPanel extends JFrame
 		tfVendedorID.setColumns(10);
 
 		tfVendedor = new JTextField();
-		tfVendedor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfVendedor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfVendedor.setEditable(false);
 		tfVendedor.setBounds(551, 45, 180, 30);
 		pnlCliente.add(tfVendedor);
@@ -783,12 +798,12 @@ public class VentaPanel extends JFrame
 		tfVendedor.setColumns(10);
 
 		JLabel lblDeposito = new JLabel("DEP.:");
-		lblDeposito.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDeposito.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDeposito.setBounds(735, 47, 40, 30);
 		pnlCliente.add(lblDeposito);
 
 		tfDepositoID = new JTextField();
-		tfDepositoID.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfDepositoID.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfDepositoID.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -819,7 +834,7 @@ public class VentaPanel extends JFrame
 		pnlCliente.add(tfDepositoID);
 
 		tfDeposito = new JTextField();
-		tfDeposito.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfDeposito.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfDeposito.setEditable(false);
 		tfDeposito.setToolTipText("Nombre del Vendedor");
 		tfDeposito.setColumns(10);
@@ -827,12 +842,12 @@ public class VentaPanel extends JFrame
 		pnlCliente.add(tfDeposito);
 
 		lblRuc = new JLabel("RUC:");
-		lblRuc.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblRuc.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblRuc.setBounds(236, 44, 40, 30);
 		pnlCliente.add(lblRuc);
 
 		tfClienteRuc = new JTextField();
-		tfClienteRuc.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfClienteRuc.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		((AbstractDocument) tfClienteRuc.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
 		tfClienteRuc.addFocusListener(new FocusAdapter() {
 			@Override
@@ -865,12 +880,12 @@ public class VentaPanel extends JFrame
 		pnlCliente.add(tfClienteRuc);
 
 		lblDireccion = new JLabel("DIR:");
-		lblDireccion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDireccion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDireccion.setBounds(751, 4, 45, 30);
 		pnlCliente.add(lblDireccion);
 
 		tfClienteDireccion = new JTextField();
-		tfClienteDireccion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfClienteDireccion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		((AbstractDocument) tfClienteDireccion.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
 		tfClienteDireccion.addFocusListener(new FocusAdapter() {
 			@Override
@@ -892,12 +907,12 @@ public class VentaPanel extends JFrame
 		pnlCliente.add(tfClienteDireccion);
 
 		lblBuscadorDeVentas = new JLabel("NOTA:");
-		lblBuscadorDeVentas.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblBuscadorDeVentas.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblBuscadorDeVentas.setBounds(0, 6, 42, 30);
 		pnlCliente.add(lblBuscadorDeVentas);
 
 		tfVentaId = new JTextField();
-		tfVentaId.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfVentaId.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfVentaId.setEditable(true);
 		tfVentaId.setBounds(52, 6, 58, 30);
 		pnlCliente.add(tfVentaId);
@@ -922,7 +937,7 @@ public class VentaPanel extends JFrame
 		tfVentaId.setColumns(10);
 
 		btnVer = new JButton("VER");
-		btnVer.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnVer.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnVer.setBounds(178, 5, 27, 30);
 		pnlCliente.add(btnVer);
 		btnVer.addKeyListener(new KeyAdapter() {
@@ -942,9 +957,9 @@ public class VentaPanel extends JFrame
 		label = new JLabel("*");
 		label.setVerticalAlignment(SwingConstants.BOTTOM);
 		label.setHorizontalAlignment(SwingConstants.CENTER);
-		label.setFont(new Font("Dialog", Font.BOLD, 20));
+		label.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label.setToolTipText("Campos obligatorios");
-		label.setForeground(Color.RED);
+		label.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		label.setBounds(340, 4, 14, 30);
 		pnlCliente.add(label);
 
@@ -952,13 +967,13 @@ public class VentaPanel extends JFrame
 		label_3.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_3.setToolTipText("Campos obligatorios");
 		label_3.setHorizontalAlignment(SwingConstants.CENTER);
-		label_3.setForeground(Color.RED);
-		label_3.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_3.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_3.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label_3.setBounds(772, 44, 14, 30);
 		pnlCliente.add(label_3);
 
 		tfDvRuc = new JTextField();
-		tfDvRuc.setFont(new Font("Tahoma", Font.ITALIC, 14));
+		tfDvRuc.setFont(new Font("Segoe UI", Font.ITALIC, 14));
 		tfDvRuc.setEnabled(false);
 		tfDvRuc.setBounds(394, 44, 27, 30);
 		pnlCliente.add(tfDvRuc);
@@ -970,23 +985,23 @@ public class VentaPanel extends JFrame
 				showDialog(CLIENTE_ADD_CODE);
 			}
 		});
-		btnAddProveedor.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnAddProveedor.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnAddProveedor.setBounds(280, 4, 58, 30);
 		pnlCliente.add(btnAddProveedor);
 
 		lblSituacion = new JLabel("Situación");
-		lblSituacion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblSituacion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblSituacion.setBounds(118, 10, 85, 20);
 		pnlCliente.add(lblSituacion);
 		
 		JLabel lblFecha = new JLabel("FECHA");
-		lblFecha.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblFecha.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblFecha.setBounds(0, 52, 55, 14);
 		pnlCliente.add(lblFecha);
 		
 		tfFechaVenta = new JFormattedTextField(getFormatoFecha());
 		tfFechaVenta.setEditable(false);
-		tfFechaVenta.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfFechaVenta.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfFechaVenta.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -1016,7 +1031,7 @@ public class VentaPanel extends JFrame
 		pnlCliente.add(tfFechaVenta);
 		
 		lblHora = new JLabel("HORA");
-		lblHora.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblHora.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblHora.setBounds(139, 52, 45, 14);
 		pnlCliente.add(lblHora);
 
@@ -1025,7 +1040,7 @@ public class VentaPanel extends JFrame
 		getContentPane().add(pnlBotonera);
 
 		btnGuardar = new JButton("Guardar");
-		btnGuardar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnGuardar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnGuardar.setMnemonic('G');
 		btnGuardar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -1046,7 +1061,7 @@ public class VentaPanel extends JFrame
 		pnlBotonera.add(btnGuardar);
 
 		btnAnular = new JButton("Anular");
-		btnAnular.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnAnular.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnAnular.setVisible(false);
 		btnAnular.setMnemonic('A');
 		btnAnular.addActionListener(new ActionListener() {
@@ -1068,7 +1083,7 @@ public class VentaPanel extends JFrame
 		});
 
 		btnReimpresion = new JButton("Re Impresión");
-		btnReimpresion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnReimpresion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnReimpresion.setMnemonic('R');
 		btnReimpresion.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -1080,7 +1095,7 @@ public class VentaPanel extends JFrame
 		pnlBotonera.add(btnAnular);
 
 		btnCancelar = new JButton("Cancelar");
-		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCancelar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnCancelar.setMnemonic('C');
 		btnCancelar.addKeyListener(new KeyAdapter() {
 			@Override
@@ -1098,7 +1113,7 @@ public class VentaPanel extends JFrame
 		pnlBotonera.add(btnCancelar);
 
 		btnCerrar = new JButton("Cerrar");
-		btnCerrar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCerrar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnCerrar.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -1122,26 +1137,26 @@ public class VentaPanel extends JFrame
 		pnlTotales.setLayout(null);
 
 		JLabel lblCantItem = new JLabel("Cant. Item:");
-		lblCantItem.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCantItem.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCantItem.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblCantItem.setBounds(0, 12, 74, 30);
 		pnlTotales.add(lblCantItem);
 
 		tfTotalItems = new JTextField();
-		tfTotalItems.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfTotalItems.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfTotalItems.setBounds(95, 12, 55, 30);
 		pnlTotales.add(tfTotalItems);
 		tfTotalItems.setEditable(false);
 		tfTotalItems.setColumns(10);
 
 		JLabel lblCondicin = new JLabel("Cond. Pag:");
-		lblCondicin.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCondicin.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCondicin.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblCondicin.setBounds(0, 46, 74, 30);
 		pnlTotales.add(lblCondicin);
 
 		tfCondicionPago = new JComboBox<String>();
-		tfCondicionPago.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfCondicionPago.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfCondicionPago.setModel(new DefaultComboBoxModel(new String[] { "Contado", "30 días" }));
 		tfCondicionPago.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -1163,19 +1178,19 @@ public class VentaPanel extends JFrame
 		pnlTotales.add(tfCondicionPago);
 
 		JLabel lblCuotaCant = new JLabel("CuotaCant:");
-		lblCuotaCant.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCuotaCant.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCuotaCant.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblCuotaCant.setBounds(399, 46, 86, 30);
 		pnlTotales.add(lblCuotaCant);
 
 		JLabel lblVence = new JLabel("Vence:");
-		lblVence.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblVence.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblVence.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblVence.setBounds(215, 45, 50, 30);
 		pnlTotales.add(lblVence);
 
 		tfCuotaCant = new JTextField();
-		tfCuotaCant.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfCuotaCant.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfCuotaCant.setText("0");
 		tfCuotaCant.addFocusListener(new FocusAdapter() {
 			@Override
@@ -1206,26 +1221,26 @@ public class VentaPanel extends JFrame
 		tfCuotaCant.setColumns(10);
 
 		tfVence = new JTextField();
-		tfVence.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfVence.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfVence.setEditable(false);
 		tfVence.setBounds(275, 45, 113, 30);
 		pnlTotales.add(tfVence);
 		tfVence.setColumns(10);
 
 		lblDesc = new JLabel("Desc.:");
-		lblDesc.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDesc.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDesc.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblDesc.setBounds(412, 12, 74, 30);
 		pnlTotales.add(lblDesc);
 
 		JLabel lblObs = new JLabel("Obs.:");
-		lblObs.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblObs.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblObs.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblObs.setBounds(603, 46, 50, 30);
 		pnlTotales.add(lblObs);
 
 		tfDescuento = new JTextField();
-		tfDescuento.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfDescuento.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfDescuento.setText("0");
 		tfDescuento.addFocusListener(new FocusAdapter() {
 			@Override
@@ -1258,7 +1273,7 @@ public class VentaPanel extends JFrame
 		tfDescuento.setColumns(10);
 
 		tfObs = new JTextField();
-		tfObs.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfObs.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		((AbstractDocument) tfObs.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
 		tfObs.addFocusListener(new FocusAdapter() {
 			@Override
@@ -1280,7 +1295,7 @@ public class VentaPanel extends JFrame
 
 
 		JLabel lblTotal = new JLabel("Total:");
-		lblTotal.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblTotal.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblTotal.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblTotal.setBounds(604, 12, 42, 30);
 		pnlTotales.add(lblTotal);
@@ -1289,8 +1304,9 @@ public class VentaPanel extends JFrame
 		tfTotal.setBounds(656, 12, 98, 30);
 		pnlTotales.add(tfTotal);
 		tfTotal.setEditable(false);
-		tfTotal.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		tfTotal.setForeground(Color.RED);
+		tfTotal.setFont(new Font("Segoe UI", Font.BOLD, 18));
+		tfTotal.setHorizontalAlignment(JTextField.RIGHT);
+		tfTotal.setForeground(py.com.prestosoftware.ui.helpers.Tema.NARANJA);
 		tfTotal.setColumns(10);
 
 		label_2 = new JLabel("*");
@@ -1299,13 +1315,13 @@ public class VentaPanel extends JFrame
 		label_2.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_2.setToolTipText("Campos obligatorios");
 		label_2.setHorizontalAlignment(SwingConstants.CENTER);
-		label_2.setForeground(Color.RED);
-		label_2.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_2.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_2.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		
 				lblCamposObligatorios = new JLabel("Campos Obligatorios");
 				lblCamposObligatorios.setBounds(791, 10, 205, 25);
 				pnlTotales.add(lblCamposObligatorios);
-				lblCamposObligatorios.setFont(new Font("Dialog", Font.BOLD, 20));
+				lblCamposObligatorios.setFont(new Font("Segoe UI", Font.BOLD, 20));
 
 		label_4 = new JLabel("*");
 		label_4.setBounds(767, 13, 14, 25);
@@ -1313,8 +1329,8 @@ public class VentaPanel extends JFrame
 		label_4.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_4.setHorizontalAlignment(SwingConstants.CENTER);
 		label_4.setToolTipText("Campos obligatorios");
-		label_4.setForeground(Color.RED);
-		label_4.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_4.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_4.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		vistaPrecioCompra();
 	}
 
@@ -1881,6 +1897,50 @@ public class VentaPanel extends JFrame
 		
 	}
 
+	/**
+	 * F7: ultimas compras del cliente. Con producto cargado, solo de ese producto; sin producto, de todos.
+	 * La fila elegida carga el producto (si no habia) y su precio.
+	 */
+	private void consultarUltimasCompras() {
+		String clienteId = tfClienteID.getText().trim();
+		String productoId = tfProductoID.getText().trim();
+		if (clienteId.isEmpty() || clienteId.equals("999999")) {
+			Notifications.showAlert("Seleccione un cliente registrado para ver sus ultimas compras.");
+			tfClienteID.requestFocus();
+			return;
+		}
+		Long cId, pId;
+		try {
+			cId = Long.valueOf(clienteId);
+			pId = productoId.isEmpty() ? null : Long.valueOf(productoId);
+		} catch (NumberFormatException ex) {
+			Notifications.showAlert("Codigo de cliente o producto invalido.");
+			return;
+		}
+		if (ultimasComprasDialog == null) {
+			ultimasComprasDialog = new UltimasComprasClienteDialog(this, ventaService);
+		}
+		UltimasComprasClienteDialog.Seleccion sel = ultimasComprasDialog.mostrar(cId, tfClienteNombre.getText(), pId,
+				pId == null ? null : tfDescripcion.getText());
+		if (sel == null || sel.productoId == null) {
+			return;
+		}
+		if (pId == null) {
+			findProducto(String.valueOf(sel.productoId)); // carga descripcion, stock y precios; foco en cantidad
+			if (!tfProductoID.getText().trim().equals(String.valueOf(sel.productoId))) {
+				return; // no se pudo cargar el producto (ya se mostro el aviso)
+			}
+		}
+		if (sel.precio != null) {
+			tfPrecio.setText(FormatearValor.doubleAString(sel.precio));
+		}
+		if (pId == null) {
+			tfCantidad.requestFocus();
+		} else {
+			tfPrecio.requestFocus();
+		}
+	}
+
 	private void showDialog(int code) {
 		switch (code) {
 		case CLIENTE_CODE:
@@ -2223,7 +2283,62 @@ public class VentaPanel extends JFrame
 		productoService.updateStock(productos);
 	}
 
-	private void save() {
+	/**
+	 * Control de limite de credito para ventas que no son al contado.
+	 * Problemas: cuotas vencidas, o deuda pendiente + esta venta por encima del limite (limite 0/vacio = sin limite).
+	 * Si la configuracion autoriza el limite de credito se avisa y se pide confirmacion; si no, se bloquea la venta.
+	 * @return true si la venta puede continuar.
+	 */
+	private boolean verificarCredito(VentaDTO venta) {
+		String condicion = tfCondicionPago.getSelectedItem().toString();
+		String clienteId = tfClienteID.getText().trim();
+		if (condicion.equalsIgnoreCase("Contado") || clienteId.isEmpty() || clienteId.equals("999999")) {
+			return true;
+		}
+		double total = venta.getTotalGeneral() == null ? 0d : venta.getTotalGeneral();
+		String nl = System.lineSeparator();
+
+		StringBuilder problemas = new StringBuilder();
+		String resumen = "";
+		try {
+			CreditoClienteDTO c = clienteService.getCredito(Long.valueOf(clienteId));
+			resumen = "Deuda pendiente: " + FormatearValor.doubleAString(c.saldo())
+					+ (c.tieneLimite() ? nl + "Limite de credito: " + FormatearValor.doubleAString(c.getLimiteCredito())
+							+ nl + "Disponible: " + FormatearValor.doubleAString(c.getLimiteCredito() - c.saldo())
+							: nl + "Limite de credito: sin limite")
+					+ nl + "Esta venta: " + FormatearValor.doubleAString(total);
+			if (c.getCuotasVencidas() > 0) {
+				problemas.append("- Tiene ").append(c.getCuotasVencidas()).append(" cuota(s) vencida(s) por ")
+						.append(FormatearValor.doubleAString(c.getSaldoVencido()))
+						.append(c.getVencimientoMasAntiguo() == null ? ""
+								: " (la mas antigua vencio el " + c.getVencimientoMasAntiguo() + ")")
+						.append(nl);
+			}
+			if (c.tieneLimite() && c.saldo() + total > c.getLimiteCredito()) {
+				problemas.append("- Supera el limite de credito en ")
+						.append(FormatearValor.doubleAString(c.saldo() + total - c.getLimiteCredito())).append(nl);
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+			problemas.append("- No se pudo verificar el credito del cliente").append(nl);
+		}
+
+		if (problemas.length() == 0) {
+			return true;
+		}
+		String mensaje = "VENTA A CREDITO - " + tfClienteNombre.getText() + nl + nl + problemas
+				+ (resumen.isEmpty() ? "" : nl + resumen + nl);
+		if (conf != null && conf.getAutorizaLimiteCredito() == 1) {
+			int r = JOptionPane.showConfirmDialog(this, mensaje + nl + "¿Desea autorizar la venta igualmente?",
+					"AVISO - LIMITE DE CREDITO", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+			return r == JOptionPane.YES_OPTION;
+		}
+		JOptionPane.showMessageDialog(this, mensaje + nl + "La venta a credito no esta autorizada. Cobre al contado"
+				+ " o solicite autorizacion.", "LIMITE DE CREDITO", JOptionPane.ERROR_MESSAGE);
+		return false;
+	}
+
+private void save() {
 		Integer respuesta = JOptionPane.showConfirmDialog(this,
 				"CONFIRMAR SI ESTA SEGURO LA CONDICIÓN DE PAGO " + tfCondicionPago.getSelectedItem().toString(),
 				"AVISO - AGROPROGRESO", JOptionPane.OK_CANCEL_OPTION);
@@ -2257,6 +2372,9 @@ public class VentaPanel extends JFrame
 						venta.setCliente(clienteNuevo);
 					}
 					
+					if (conf != null && !verificarCredito(venta)) {
+						return; // venta a credito no autorizada: se mantiene la nota para corregir
+					}
 					if (conf != null) {
 						int lanzCaja = conf.getHabilitaLanzamientoCaja();
 						try {
@@ -2274,7 +2392,7 @@ public class VentaPanel extends JFrame
 					}
 					
 
-					if (print == 0) {
+					if (print != null && print == 0) {
 						imprimirDialogo();
 						
 					}
@@ -2720,11 +2838,17 @@ public class VentaPanel extends JFrame
 				setCliente(cliente.get());
 			} else {
 				Notifications.showAlert("Cliente no registrado, al confirmar la venta estará registrado!");
-				Optional<ClientePaisDTO> clientePais = Optional.of(clientePaisApiClient.findByRuc(ciRuc));
-				if (clientePais.isPresent())
-					setClienteSET(clientePais);
-					else
-						tfClienteID.requestFocus();
+				ClientePaisDTO padron = clientePaisApiClient.findByRuc(ciRuc);
+				if (padron != null) {
+					setClienteSET(Optional.of(padron));
+					String aviso = ClientePaisApiClient.avisoEstado(padron);
+					if (aviso != null) {
+						Notifications.showAlert(aviso);
+					}
+				} else {
+					Notifications.showAlert("El RUC/CI " + ciRuc + " no figura en el padron de la DNIT. Cargue los datos del cliente.");
+					tfClienteID.requestFocus();
+				}
 			}
 		} catch (Exception e) {
 			Notifications.showAlert("Problemas en la busqueda, intente nuevamente!");
@@ -2782,8 +2906,7 @@ public class VentaPanel extends JFrame
 		tfClienteDireccion.setText("");
 		if (clientePai.get() != null) {
 			tfClienteID.setText("999999");
-			String[] razonS=clientePai.get().getRazonSocial().split(",");
-			tfClienteNombre.setText(razonS[1]+" "+razonS[0]);
+			tfClienteNombre.setText(clientePai.get().getRazonSocial());
 			tfClienteRuc.setText(clientePai.get().getCiruc());
 			tfClienteDireccion.setText("");
 			tfDvRuc.setText(clientePai.get().getDvruc());

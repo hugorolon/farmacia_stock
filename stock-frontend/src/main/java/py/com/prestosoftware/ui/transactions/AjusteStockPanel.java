@@ -1,5 +1,6 @@
 package py.com.prestosoftware.ui.transactions;
 
+import py.com.prestosoftware.ui.helpers.StockDeposito;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -332,7 +333,7 @@ public class AjusteStockPanel extends JDialog implements DepositoInterfaz, Produ
         panel.add(btnCerrar);
         
         tfObs = new JTextField();
-        tfObs.setFont(new Font("Dialog", Font.BOLD, 14));
+        tfObs.setFont(new Font("Segoe UI", Font.BOLD, 14));
         ((AbstractDocument) tfObs.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
         tfObs.setBounds(101, 439, 787, 30);
         getContentPane().add(tfObs);
@@ -417,7 +418,7 @@ public class AjusteStockPanel extends JDialog implements DepositoInterfaz, Produ
         getContentPane().add(tfCantItem);
         
         tfTotal = new JTextField();
-        tfTotal.setForeground(Color.RED);
+        tfTotal.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
         tfTotal.setFont(new Font("Arial", Font.BOLD, 16));
         tfTotal.setEditable(false);
         tfTotal.setColumns(10);
@@ -501,8 +502,8 @@ public class AjusteStockPanel extends JDialog implements DepositoInterfaz, Produ
 	    	Optional<ProductoDTO> p = productoService.findById(productoId);
 	    	
 	    	if (p.isPresent()) {
-				Double stock = p.get().getStock() != null ? p.get().getStock() : 0;
-				
+				Double stock = StockDeposito.get(p.get(), StockDeposito.id(tfDepositoId.getText()));
+
 				if (tipoAjuste.equals("SALIDA")) {
 					if (cantidad <= stock) {
 						addItemToList();
@@ -534,9 +535,9 @@ public class AjusteStockPanel extends JDialog implements DepositoInterfaz, Produ
     	Optional<ProductoDTO> p = productoService.findById(productoId);
     	
     	if (p.isPresent()) {
-			Double stock = p.get().getStock() != null ? p.get().getStock() : 0;
-			
-			if (cantidad <= stock) {
+			Double stock = StockDeposito.get(p.get(), StockDeposito.id(tfDepositoId.getText()));
+
+			if (!tipoAjuste.equals("SALIDA") || cantidad <= stock) {
 				addItemToList();
 				calculateItem();
 			} else {
@@ -681,10 +682,18 @@ public class AjusteStockPanel extends JDialog implements DepositoInterfaz, Produ
 	            ValidationError validationError = errors.get();
 	            Notifications.showFormValidationAlert(validationError.getMessage());
 	        } else {
-	        	AjusteStockDTO a = tService.save(t);
-			
+	        		        	AjusteStockDTO a;
+	        	try {
+	        		a = tService.save(t);
+	        	} catch (Exception ex) {
+	        		ex.printStackTrace();
+	        		Notifications.showAlert("No se pudo guardar el ajuste. No se modifico el stock.");
+	        		return;
+	        	}
+
 		        if (a != null) {
-		            updateStockProduct(a.getItems());
+		            updateStockProduct(a.getItems(), a.getDeposito() != null && a.getDeposito().getId() != null
+		            		? a.getDeposito().getId() : StockDeposito.id(tfDepositoId.getText()));
 	        	}
 		        
 		        Notifications.showAlert("Ajuste de Stock registrado con exito.!");
@@ -694,26 +703,21 @@ public class AjusteStockPanel extends JDialog implements DepositoInterfaz, Produ
 		}
     }
     
-    private void updateStockProduct(List<AjusteStockDetalleDTO> items) {
+    /** Mueve el stock del deposito del ajuste: ENTRADA suma, SALIDA resta la cantidad de cada item. */
+    private void updateStockProduct(List<AjusteStockDetalleDTO> items, long depositoId) {
     	List<ProductoDTO> productos = new ArrayList<>();
-    	
-    	for (ProductoDTO producto : productos) {
-    		Optional<ProductoDTO> pOptional = productoService.findById(producto.getId());
-    		
+
+    	for (AjusteStockDetalleDTO item : items) {
+    		Optional<ProductoDTO> pOptional = productoService.findById(item.getProductoId());
+
     		if (pOptional.isPresent()) {
     			ProductoDTO p = pOptional.get();
-    			Double stock = p.getStock() != null ? p.getStock():0;
-    			
-    			if (tipoAjuste.equals("ENTRADA")) {
-    				p.setStock(stock + producto.getCantidadPorCaja());
-				} else {
-					p.setStock(stock - producto.getCantidadPorCaja());
-				}
-				
+    			double cantidad = item.getCantidadNueva() != null ? item.getCantidadNueva() : 0d;
+    			StockDeposito.sumar(p, depositoId, tipoAjuste.equals("SALIDA") ? -cantidad : cantidad);
 				productos.add(p);
-    		}				
+    		}
 		}
-    	
+
     	productoService.updateStock(productos);
 	}
     
@@ -731,13 +735,18 @@ public class AjusteStockPanel extends JDialog implements DepositoInterfaz, Produ
     		return false;
 		}
 		
-    	Optional<DepositoDTO> deposito = depositoService.findById(Long.valueOf(tfDepositoId.getText()));
-    	
+    	    	Optional<DepositoDTO> deposito = depositoService.findById(Long.valueOf(tfDepositoId.getText()));
     	if (!deposito.isPresent()) {
     		Notifications.showAlert("El codigo del Deposito Origen no existe.!");
     		tfDepositoId.requestFocus();
 			return false;
 		}
+    	long dep = StockDeposito.id(tfDepositoId.getText());
+    	if (dep < 1 || dep > 5) {
+    		Notifications.showAlert("El deposito " + dep + " no maneja stock por producto (solo depositos 1 a 5).");
+    		tfDepositoId.requestFocus();
+    		return false;
+    	}
     	
     	return true;
     }
@@ -746,21 +755,13 @@ public class AjusteStockPanel extends JDialog implements DepositoInterfaz, Produ
     	for (AjusteStockDetalleDTO e : items) {
     		Optional<ProductoDTO> producto = productoService.findById(e.getProductoId());
     		
-    		if (producto.isPresent()) {
-    			//verificar la cantidad
-    			ProductoDTO p = producto.get();
-    			Double stockDep01 = p.getDepO1() != null ? p.getDepO1() : 0;
-    			Double stockDep02 = p.getDepO2() != null ? p.getDepO2() : 0;
-    			Double stockDep03 = p.getDepO3() != null ? p.getDepO3() : 0;
-    			Double stockDep04 = p.getDepO4() != null ? p.getDepO4() : 0;
-    			Double stockDep05 = p.getDepO5() != null ? p.getDepO5() : 0;
-    			
-    			Double stock = stockDep01 + stockDep02 + stockDep03 + stockDep04 + stockDep05;
-    			
-    			if (stock < e.getCantidadNueva() ) {
-    				Notifications.showAlert("La cantidad Nueva del producto: " + producto.get().getDescripcion() + 
-    						" sobrepasa el Stock Actual: " + producto.get().getStock());
-    				break;
+    		if (producto.isPresent() && tipoAjuste.equals("SALIDA")) {
+    			// una salida no puede dejar el deposito en negativo
+    			double stock = StockDeposito.get(producto.get(), StockDeposito.id(tfDepositoId.getText()));
+    			if (stock < e.getCantidadNueva()) {
+    				Notifications.showAlert("La cantidad del producto: " + producto.get().getDescripcion()
+    						+ " sobrepasa el stock del deposito: " + FormatearValor.doubleAString(stock));
+    				return false;
 				}
 			}
 		}

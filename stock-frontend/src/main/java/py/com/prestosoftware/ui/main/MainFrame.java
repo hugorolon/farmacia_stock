@@ -84,7 +84,7 @@ public class MainFrame extends JFrame {
 	private JLabel label;
 	private JLabel label_1;
 	private JLabel lblFechaSistema;
-	private JMenuItem mntmSalir;
+	private JMenu mntmSalir;
 	private JMenuItem mnuDevolucionVenta;
 	private JMenuItem mnuDevolucionCompra;
 	private JMenuItem mnuConsultaClientes;
@@ -95,6 +95,11 @@ public class MainFrame extends JFrame {
 	private JMenu mnuInfDatosProductos;
 	private JMenuItem mnuInfStockPorDeposito;
 	private JMenuItem mnuInfLotesVencimientos;
+		private JMenuItem mnuInfKardexProducto;
+		private JMenuItem mnuInfReposicion;
+		private JMenuItem mnuInfFlujoCaja;
+	private JMenuItem mnuTomaInventario;
+	private JMenuItem mnuPedidoCompra;
 	private JMenu mnuMovCuentaAPagarRecibir;
 	private JMenu mnuMovCuentaAPagar;
 	private JMenu mnuMovCuentaARecibir;
@@ -131,6 +136,7 @@ public class MainFrame extends JFrame {
 	private JMenuItem mnuEmpaque_2;
 	private JMenuItem mnuPDV;
 	private JMenuItem mnuConfig;
+	private JMenuItem mnuPadronRuc;
 	private JMenuItem mnuCondicionDePago;
 	private JMenuItem mnuFacturacion;
 	private JMenuItem mntmNewMenuItem;
@@ -140,6 +146,8 @@ public class MainFrame extends JFrame {
 	private JMenuItem mnuVentasPorDeposito;
 	private JLabel lblVersion;
 	private JLabel lblespacio;
+	private JMenu mnuRegistros;
+	private JMenu mnuAjustes;
 
 	/**
 	 * Create the frame.
@@ -149,7 +157,10 @@ public class MainFrame extends JFrame {
 		setDefaultCloseOperation(0);
 		setBounds(100, 100, 778, 393);
 		setExtendedState(JFrame.MAXIMIZED_BOTH);
-		setTitle("SOFTWARE DE GESTIÓN EMPRESARIAL");
+		setTitle("UNICOSOFT - SISTEMA DE GESTIÓN EMPRESARIAL");
+		if (py.com.prestosoftware.ui.helpers.Marca.icono() != null) {
+			setIconImage(py.com.prestosoftware.ui.helpers.Marca.icono());
+		}
 		
 		addWindowListener(new java.awt.event.WindowAdapter() {   
 			public void windowClosing(java.awt.event.WindowEvent e) {    
@@ -160,7 +171,7 @@ public class MainFrame extends JFrame {
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
 		
-		JMenu mnuRegistros = new JMenu("REGISTROS");
+		mnuRegistros = new JMenu("REGISTROS");
 		mnuRegistros.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		mnuRegistros.setMnemonic('R');
 		JMenu mnuProducto = new JMenu("PRODUCTOS");
@@ -275,7 +286,13 @@ public class MainFrame extends JFrame {
 		mnuVenta.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_V, InputEvent.ALT_MASK));
 		mnuMovimientos.add(mnuVenta);
 		mnuMovimientos.addSeparator();
-		mnuMovimientos.add(mnuCompra);
+				mnuMovimientos.add(mnuCompra);
+		mnuPedidoCompra = new JMenuItem("PEDIDOS DE COMPRA");
+		mnuPedidoCompra.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+				mnuMovimientos.add(mnuPedidoCompra);
+		mnuTomaInventario = new JMenuItem("TOMA DE INVENTARIO");
+		mnuTomaInventario.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		mnuMovimientos.add(mnuTomaInventario);
 //		mnuPDV = new JMenuItem("PDV");
 //		mnuMovimientos.add(mnuPDV);
 		mnuMovimientos.addSeparator();
@@ -284,7 +301,7 @@ public class MainFrame extends JFrame {
 		mnuPresupuesto.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_U, InputEvent.ALT_MASK));
 //		
 		mnuMovimientos.add(mnuPresupuesto);
-		mnuMovimientos.addSeparator();
+		//mnuMovimientos.addSeparator();
 		
 		//mnuMovimientos.addSeparator();
 		
@@ -307,7 +324,7 @@ public class MainFrame extends JFrame {
 		mnuMovCuentaARecibirCobroCliente.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		mnuMovCuentaARecibir.add(mnuMovCuentaARecibirCobroCliente);
 		mnuMovimientos.add(mnuMovCuentaAPagarRecibir);
-		mnuMovimientos.addSeparator();
+		//mnuMovimientos.addSeparator();
 		
 		mnuMovCaja = new JMenu("CAJAS");
 		mnuMovCaja.setFont(new Font("Segoe UI", Font.PLAIN, 14));
@@ -319,16 +336,8 @@ public class MainFrame extends JFrame {
 		mnuMovCaja.addSeparator();
 		mnuMovCaja.add(mnuMovCajaEgreso);
 		mnuMovimientos.add(mnuMovCaja);
-		mnuMovimientos.addSeparator();
-		
-//		mnuAnularBoleta = new JMenuItem("ANULAR BOLETAS");
-//		mnuAnularBoleta.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_B, InputEvent.ALT_MASK));
-//		mnuMovimientos.add(mnuAnularBoleta);
 //		mnuMovimientos.addSeparator();
-		
-//		mnuTransferencia = new JMenuItem("TRANSFERENCIA");
-//		mnuTransferencia.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_T, InputEvent.ALT_MASK));
-//		mnuMovimientos.add(mnuTransferencia);
+
 		mnuMovimientos.add(mnuDevolucion);
 		mnuDevolucionVenta = new JMenuItem("VENTAS");
 		mnuDevolucion.add(mnuDevolucionVenta);
@@ -336,7 +345,7 @@ public class MainFrame extends JFrame {
 		mnuDevolucionCompra = new JMenuItem("COMPRAS");
 		mnuDevolucion.add(mnuDevolucionCompra);
 
-		mnuMovimientos.addSeparator();
+//		mnuMovimientos.addSeparator();
 		mnuTransformacion = new JMenuItem("TRANSFORMACION DE PRODUCTOS");
 		mnuTransformacion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		mnuTransformacion.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_R, InputEvent.ALT_MASK));
@@ -348,88 +357,20 @@ public class MainFrame extends JFrame {
 		
 		
 		
-//		mnAjustes = new JMenu("AJUSTES STOCK");
-//		mnuMovimientos.add(mnAjustes);
-//		
-//		mnuAjusteEntrada = new JMenuItem("ENTRADAS");
-//		mnAjustes.add(mnuAjusteEntrada);
-//		mnAjustes.addSeparator();
-//		mnuAjusteSalida = new JMenuItem("SALIDAS");
-//		mnAjustes.add(mnuAjusteSalida);
-//		mnuMovimientos.addSeparator();
-//		
-//		mnuAjusteCuenta = new JMenu("AJUSTE CUENTA");
-//		mnuMovimientos.add(mnuAjusteCuenta);
-//		
-//		mnuDebitoCliente = new JMenuItem("DEBITO CLIENTES");
-//		mnuAjusteCuenta.add(mnuDebitoCliente);
-//		
-//		mnuCreditoCliente = new JMenuItem("CREDITO CLIENTES");
-//		mnuAjusteCuenta.add(mnuCreditoCliente);
-//		mnuAjusteCuenta.addSeparator();
-//		mnuDebitoProveedor = new JMenuItem("DEBITO PROVEEDORES");
-//		mnuAjusteCuenta.add(mnuDebitoProveedor);
-//		
-//		mnuCreditoProveedor = new JMenuItem("CREDITO PROVEEDORES");
-//		mnuAjusteCuenta.add(mnuCreditoProveedor);
-		
-//		JMenu mnuFinanciero = new JMenu("FINANCIERO");
-//		mnuFinanciero.setMnemonic('F');
-//		menuBar.add(mnuFinanciero);
-		
-//		mnuAperturaCaja = new JMenuItem("APERTURA DE CAJA");
-//		mnuAperturaCaja.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, InputEvent.ALT_MASK | InputEvent.SHIFT_MASK));
-//		
-//		mnuFinanciero.add(mnuAperturaCaja);
-//		mnuFinanciero.addSeparator();
-//		mnuCierreCaja = new JMenuItem("CIERRE DE CAJA");
-//		mnuCierreCaja.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, InputEvent.ALT_MASK | InputEvent.SHIFT_MASK));
-//		mnuFinanciero.add(mnuCierreCaja);
-//		mnuFinanciero.addSeparator();
-//		mnuLanzamiento = new JMenuItem("LANZAMIENTO DE CAJA");
-//		mnuLanzamiento.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, InputEvent.ALT_MASK | InputEvent.SHIFT_MASK));
-//		mnuFinanciero.add(mnuLanzamiento);
-//		mnuFinanciero.addSeparator();
-//		mnuCotizacion = new JMenuItem("COTIZACIONES");
-//		mnuCotizacion.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, InputEvent.ALT_MASK | InputEvent.SHIFT_MASK));
-//		mnuFinanciero.add(mnuCotizacion);
-		
-//		JMenu mnuConsultas = new JMenu("CONSULTAS");
-//		mnuConsultas.setMnemonic('C');
-//		menuBar.add(mnuConsultas);
-		
-//		mnuBoletaFiscal = new JMenuItem("BOLETA FISCAL");
-//		mnuBoletaFiscal.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F, InputEvent.ALT_GRAPH_MASK));
-//		mnuConsultas.add(mnuBoletaFiscal);
-//		mnuConsultas.addSeparator();
-//		mnuEmpaque = new JMenuItem("EMPAQUE");
-//		mnuEmpaque.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, InputEvent.ALT_GRAPH_MASK));
-//		mnuConsultas.add(mnuEmpaque);
-//		mnuConsultas.addSeparator();
-//		mnuBoleta = new JMenuItem("BOLETAS");
-//		mnuBoleta.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_B, InputEvent.ALT_GRAPH_MASK));
-//		mnuConsultas.add(mnuBoleta);
-//		mnuConsultas.addSeparator();
-//		mnuAgenda = new JMenuItem("AGENDA");
-//		mnuAgenda.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, InputEvent.ALT_GRAPH_MASK));
-//		mnuConsultas.add(mnuAgenda);
-//		mnuConsultas.addSeparator();
-//		mnuConsultaClientes = new JMenuItem("CLIENTES");
-//		mnuConsultaClientes.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F11, 0));
-//		mnuConsultas.add(mnuConsultaClientes);
-//		mnuConsultas.addSeparator();
-//		mnuConsultaProveedor = new JMenuItem("PROVEEDORES");
-//		mnuConsultaProveedor.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F12, 0));
-//		mnuConsultas.add(mnuConsultaProveedor);
-//		mnuConsultas.addSeparator();
-//		
-//		mnuSaldoStock = new JMenuItem("SALDO STOCK");
-//		mnuSaldoStock.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F4, 0));
-//		mnuConsultas.add(mnuSaldoStock);
-//		mnuConsultas.addSeparator();
-//		mnuSaldoDeposito = new JMenuItem("SALDO DEPOSITOS ");
-//		mnuSaldoDeposito.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F5, 0));
-//		mnuConsultas.add(mnuSaldoDeposito);
+		mnuAjustes = new JMenu("AJUSTES STOCK");
+		JMenu mnAjustes = mnuAjustes;
+		mnAjustes.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		mnuMovimientos.add(mnAjustes);
+
+		mnuAjusteEntrada = new JMenuItem("ENTRADAS");
+		mnuAjusteEntrada.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		mnAjustes.add(mnuAjusteEntrada);
+		mnAjustes.addSeparator();
+		mnuAjusteSalida = new JMenuItem("SALIDAS");
+		mnuAjusteSalida.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		mnAjustes.add(mnuAjusteSalida);
+		//mnuMovimientos.addSeparator();
+
 		
 		mnuRelatorios = new JMenu("INFORMES");
 		mnuRelatorios.setFont(new Font("Segoe UI", Font.PLAIN, 14));
@@ -449,6 +390,12 @@ public class MainFrame extends JFrame {
 		mnuInfLotesVencimientos = new JMenuItem("INFORME DE LOTES Y VENCIMIENTOS");
 		mnuInfLotesVencimientos.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		mnuInfDatosProductos.add(mnuInfLotesVencimientos);
+		mnuInfKardexProducto = new JMenuItem("KARDEX DE PRODUCTO");
+		mnuInfKardexProducto.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+				mnuInfDatosProductos.add(mnuInfKardexProducto);
+		mnuInfReposicion = new JMenuItem("REPOSICION - SUGERENCIA DE COMPRA");
+		mnuInfReposicion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		mnuInfDatosProductos.add(mnuInfReposicion);
 		
 		mnuInfCuentaAPagarRecibir = new JMenu("CUENTAS A PAGAR Y RECIBIR");
 		mnuInfCuentaAPagarRecibir.setFont(new Font("Segoe UI", Font.PLAIN, 14));
@@ -481,7 +428,10 @@ public class MainFrame extends JFrame {
 		mnuInfEstadoFinanciero.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		mnuInfResumenUtilidadProducto = new JMenuItem("RESUMEN DE UTILIDAD DE PRODUCTOS");
 		mnuInfResumenUtilidadProducto.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-		mnuInfEstadoFinanciero.add(mnuInfResumenUtilidadProducto);
+				mnuInfEstadoFinanciero.add(mnuInfResumenUtilidadProducto);
+		mnuInfFlujoCaja = new JMenuItem("FLUJO DE CAJA PROYECTADO");
+		mnuInfFlujoCaja.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		mnuInfEstadoFinanciero.add(mnuInfFlujoCaja);
 		mnuRelatorios.add(mnuInfEstadoFinanciero);
 		
 		mnuInfProductosComprados = new JMenu("INFORME DE PRODUCTOS COMPRADOS");
@@ -570,15 +520,21 @@ public class MainFrame extends JFrame {
 		mnuConfig.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		mnConfiguracion.add(mnuConfig);
 		mnConfiguracion.addSeparator();
-		mntmSalir = new JMenuItem("SALIR");
+		mnuPadronRuc = new JMenuItem("ACTUALIZAR PADRON RUC (DNIT)");
+		mnuPadronRuc.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+		mnConfiguracion.add(mnuPadronRuc);
+		//mnConfiguracion.addSeparator();
+		mntmSalir = new JMenu("SALIR");
 		mntmSalir.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-		mntmSalir.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_X, InputEvent.CTRL_MASK));
+		// JMenu no admite accelerator; Ctrl+X se registra en MainController
+		//mntmSalir.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_X, InputEvent.CTRL_MASK));
 		mntmSalir.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				//System.exit(0);
 			}
 		});
-		mnConfiguracion.add(mntmSalir);
+		menuBar.add(mntmSalir);
+		//mnConfiguracion.add(mntmSalir);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		contentPane.setLayout(new BorderLayout(0, 0));
@@ -589,21 +545,21 @@ public class MainFrame extends JFrame {
 		panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
 		
 		lblEmpresaNombre = new JLabel("EMPRESA NOMBRE");
-		lblEmpresaNombre.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblEmpresaNombre.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		panel.add(lblEmpresaNombre);
 		
 		label = new JLabel(" - ");
 		panel.add(label);
 		
 		lblUsuarioNombre = new JLabel("USUARIO NOMBRE");
-		lblUsuarioNombre.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblUsuarioNombre.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		panel.add(lblUsuarioNombre);
 		
 		label_1 = new JLabel(" - ");
 		panel.add(label_1);
 		
 		lblFechaSistema = new JLabel("FECHA SISTEMA");
-		lblFechaSistema.setFont(new Font("Lucida Grande", Font.BOLD, 16));
+		lblFechaSistema.setFont(new Font("Segoe UI", Font.BOLD, 16));
 		panel.add(lblFechaSistema);
 		
 		lblespacio = new JLabel("   -   ");
@@ -612,17 +568,27 @@ public class MainFrame extends JFrame {
 		lblVersion = new JLabel("Ver. 09092024");
 		panel.add(lblVersion);
 		
+		// marca Unicosoft chica en la esquina inferior derecha de la pantalla principal
+		JPanel panelMarca = new JPanel(new java.awt.GridBagLayout());
+		java.awt.GridBagConstraints gbcMarca = new java.awt.GridBagConstraints();
+		gbcMarca.weightx = 1;
+		gbcMarca.weighty = 1;
+		gbcMarca.anchor = java.awt.GridBagConstraints.SOUTHEAST;
+		gbcMarca.insets = new java.awt.Insets(0, 0, 15, 20);
+		panelMarca.add(new JLabel(py.com.prestosoftware.ui.helpers.Marca.logo(60)), gbcMarca);
+		contentPane.add(panelMarca, BorderLayout.CENTER);
+
 		panel_1 = new JPanel();
 		contentPane.add(panel_1, BorderLayout.EAST);
 		panel_1.setLayout(new GridLayout(0, 1, 10, 15));
 		
 //		btnClientes = new JButton("CLIENTES");
-//		btnClientes.setFont(new Font("Lucida Grande", Font.BOLD, 20));
+//		btnClientes.setFont(new Font("Segoe UI", Font.BOLD, 20));
 //		
 //		panel_1.add(btnClientes);
 		
 //		btnProveedores = new JButton("PROVEEDORES");
-//		btnProveedores.setFont(new Font("Lucida Grande", Font.BOLD, 20));
+//		btnProveedores.setFont(new Font("Segoe UI", Font.BOLD, 20));
 //		
 //		panel_1.add(btnProveedores);
 		
@@ -631,15 +597,15 @@ public class MainFrame extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 			}
 		});
-		btnVentas.setFont(new Font("Lucida Grande", Font.BOLD, 20));
+		btnVentas.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		
 //		btnProductos = new JButton("PRODUCTOS");
-//		btnProductos.setFont(new Font("Lucida Grande", Font.BOLD, 20));
+//		btnProductos.setFont(new Font("Segoe UI", Font.BOLD, 20));
 //		panel_1.add(btnProductos);
 		panel_1.add(btnVentas);
 		
 		btnCompras = new JButton("COMPRAS");
-		btnCompras.setFont(new Font("Lucida Grande", Font.BOLD, 20));
+		btnCompras.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		btnCompras.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
@@ -647,11 +613,11 @@ public class MainFrame extends JFrame {
 		panel_1.add(btnCompras);
 		
 //		btnPDV = new JButton("PDV");
-//		btnPDV.setFont(new Font("Lucida Grande", Font.BOLD, 20));
+//		btnPDV.setFont(new Font("Segoe UI", Font.BOLD, 20));
 //		panel_1.add(btnPDV);
 //		
 //		btnLanzamientos = new JButton("LANZAMIENTOS");
-//		btnLanzamientos.setFont(new Font("Lucida Grande", Font.BOLD, 20));
+//		btnLanzamientos.setFont(new Font("Segoe UI", Font.BOLD, 20));
 //		panel_1.add(btnLanzamientos);
 	}
 
@@ -892,6 +858,26 @@ public class MainFrame extends JFrame {
 		return mnuCreditoProveedor;
 	}
 	
+	public JMenu getMnuRegistros() {
+		return mnuRegistros;
+	}
+
+	public JMenu getMnuMovCuentaAPagarRecibir() {
+		return mnuMovCuentaAPagarRecibir;
+	}
+
+	public JMenu getMnuMovCaja() {
+		return mnuMovCaja;
+	}
+
+	public JMenu getMnuAjustes(){
+		return mnuAjustes;
+	}
+
+	public JMenu getMnConfiguracion() {
+		return mnConfiguracion;
+	}
+	
 	public void loadInfoUser() {
 		lblEmpresaNombre.setText(GlobalVars.EMPRESA);
 		lblUsuarioNombre.setText(GlobalVars.USER);
@@ -910,6 +896,10 @@ public class MainFrame extends JFrame {
 		return mnuPDV;
 	}
 	
+	public JMenuItem getMnuPadronRuc() {
+		return mnuPadronRuc;
+	}
+
 	public JMenuItem getMnuConfig() {
 		return mnuConfig;
 	}
@@ -994,6 +984,26 @@ public class MainFrame extends JFrame {
 		return mnuInfLotesVencimientos;
 	}
 
+	public JMenuItem getMnuTomaInventario() {
+		return mnuTomaInventario;
+	}
+
+	public JMenuItem getMnuInfFlujoCaja() {
+		return mnuInfFlujoCaja;
+	}
+
+	public JMenuItem getMnuInfReposicion() {
+		return mnuInfReposicion;
+	}
+
+	public JMenuItem getMnuPedidoCompra() {
+		return mnuPedidoCompra;
+	}
+
+	public JMenuItem getMnuInfKardexProducto() {
+		return mnuInfKardexProducto;
+	}
+
 	public void setMnuInfStockPorDeposito(JMenuItem mnuInfStockPorDeposito) {
 		this.mnuInfStockPorDeposito = mnuInfStockPorDeposito;
 	}
@@ -1070,11 +1080,11 @@ public class MainFrame extends JFrame {
 		this.mnuVentasPorDeposito = mnuVentasPorDeposito;
 	}
 
-	public JMenuItem getMntmSalir() {
+	public JMenu getMntmSalir() {
 		return mntmSalir;
 	}
 
-	public void setMntmSalir(JMenuItem mntmSalir) {
+	public void setMntmSalir(JMenu mntmSalir) {
 		this.mntmSalir = mntmSalir;
 	}
 	

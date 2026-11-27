@@ -148,7 +148,8 @@ public class ProductoPanel extends JDialog implements MarcaInterfaz {
 	private ProductoInterfaz interfaz;
 	private JTextField tfPrecioCompra;
 	private JLabel label_2;
-	private JTextField tfDep01;
+		private JTextField tfDep01;
+	private JTextField tfStockMinimo;
 	private JLabel lblNewLabel_1;
 	private JTextField tfOtrasReferencias;
 	private JButton btnNewMarcas;
@@ -438,6 +439,16 @@ public class ProductoPanel extends JDialog implements MarcaInterfaz {
 		tfDep01.setColumns(10);
 		tfDep01.setBounds(459, 149, 163, 25);
 		pnlDatosPersonal.add(tfDep01);
+
+		JLabel lblStockMinimo = new JLabel("Stock minimo");
+		lblStockMinimo.setBounds(16, 265, 98, 25);
+		pnlDatosPersonal.add(lblStockMinimo);
+
+		tfStockMinimo = new JTextField();
+		tfStockMinimo.setColumns(10);
+		tfStockMinimo.setToolTipText("Stock minimo deseado. Vacio o 0 = sin minimo. Lo usa el informe de reposicion.");
+		tfStockMinimo.setBounds(118, 265, 163, 25);
+		pnlDatosPersonal.add(tfStockMinimo);
 
 		JLabel lblNewLabel = new JLabel(ResourceBundle.getBundle("py.com.prestosoftware.ui.forms.messages") //$NON-NLS-1$
 				.getString("ProductoPanel.lblNewLabel.text")); //$NON-NLS-1$
@@ -1157,6 +1168,8 @@ public class ProductoPanel extends JDialog implements MarcaInterfaz {
 			tfOtrasReferencias.setText(product.getSubreferencia() == null ? "" : product.getSubreferencia());
 			tfPrecioCompra.setText(
 					product.getPrecioCosto() != null ? FormatearValor.doubleAString(product.getPrecioCosto()) : "0");
+			tfStockMinimo.setText(product.getStockMinimo() != null && product.getStockMinimo() > 0
+					? FormatearValor.doubleAString(product.getStockMinimo()) : "");
 
 			// tfPeso.setText(product.getPeso() != null ?
 			// FormatearValor.doubleAString(product.getPeso()) : "");
@@ -1232,6 +1245,8 @@ public class ProductoPanel extends JDialog implements MarcaInterfaz {
 			product.setImagenUrl(imagenUrl);
 			product.setDescripcionFiscal(tfDesFiscal.getText());
 			product.setPrecioCosto(FormatearValor.stringADouble(tfPrecioCompra.getText()));
+			product.setStockMinimo(tfStockMinimo.getText().trim().isEmpty() ? null
+					: FormatearValor.stringADouble(tfStockMinimo.getText()));
 			// product.setPrecioCostoPromedio(FormatearValor.stringADouble(tfPrecioPromedio.getText()));
 			product.setCategoria(categoriaComboBoxModel.getSelectedItem());
 			product.setGrupo(grupoComboBoxModel.getSelectedItem());
@@ -1275,7 +1290,8 @@ public class ProductoPanel extends JDialog implements MarcaInterfaz {
 
 		// tfSeccion.setText("");
 		tfOtrasReferencias.setText("");
-		tfDep01.setText("");
+				tfDep01.setText("");
+		tfStockMinimo.setText("");
 		tfPrecioCompra.setText("");
 		// tfUltimoPrecioCompra.setText("");
 		cbMarca.setSelectedIndex(0);

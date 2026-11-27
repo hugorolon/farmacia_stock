@@ -273,7 +273,7 @@ public class CreditoDebitoDialog extends JFrame implements ClienteInterfaz, Prov
 		
 		tfTotalSaldo = new JTextField();
 		tfTotalSaldo.setEditable(false);
-		tfTotalSaldo.setForeground(Color.RED);
+		tfTotalSaldo.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		tfTotalSaldo.setFont(new Font("Verdana", Font.BOLD, 14));
 		tfTotalSaldo.setHorizontalAlignment(SwingConstants.RIGHT);
 		tfTotalSaldo.setText("");
@@ -282,7 +282,7 @@ public class CreditoDebitoDialog extends JFrame implements ClienteInterfaz, Prov
 		
 		tfTotalPago = new JTextField();
 		tfTotalPago.setEditable(false);
-		tfTotalPago.setForeground(Color.GREEN);
+		tfTotalPago.setForeground(py.com.prestosoftware.ui.helpers.Tema.POSITIVO);
 		tfTotalPago.setFont(new Font("Verdana", Font.BOLD, 14));
 		tfTotalPago.setHorizontalAlignment(SwingConstants.RIGHT);
 		tfTotalPago.setText("");

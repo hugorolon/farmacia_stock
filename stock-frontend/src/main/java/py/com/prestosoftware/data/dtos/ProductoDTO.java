@@ -22,6 +22,7 @@ public class ProductoDTO {
 	private Double costoCif;
 	private Double precioCostoPromedio;
 	private Double stock;
+	private Double stockMinimo;
 	private String esPromo;
 	private String imagenUrl;
 	private GrupoDTO grupo;
@@ -538,4 +539,13 @@ public class ProductoDTO {
 		return this.descripcion;
 	}
 	
+
+	/** Stock minimo deseado; null o 0 = sin minimo. */
+	public Double getStockMinimo() {
+		return stockMinimo;
+	}
+
+	public void setStockMinimo(Double stockMinimo) {
+		this.stockMinimo = stockMinimo;
+	}
 }

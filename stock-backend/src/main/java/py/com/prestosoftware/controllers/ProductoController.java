@@ -77,6 +77,46 @@ public class ProductoController {
         return service.update(entity);
     }
 
+        /**
+     * Guarda solo los datos que edita la ficha del producto (ProductoPanel) sobre el producto guardado.
+     * El PUT/POST normal reemplaza el producto entero: la ficha no tiene todos los campos y borraba el
+     * stock de los depositos 02-05, el costo promedio, etc. Tampoco se toma el stock que muestra la ficha
+     * (es un valor leido al abrirla; tomarlo pisaria las ventas/compras hechas mientras estaba abierta).
+     */
+    @PutMapping("/{id}/ficha")
+    public Producto updateFicha(@PathVariable Long id, @RequestBody Producto ficha) {
+        Producto p = service.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado: " + id));
+        resolveAssociations(ficha);
+        p.setReferencia(ficha.getReferencia());
+        p.setSubreferencia(ficha.getSubreferencia());
+        p.setDescripcion(ficha.getDescripcion());
+        p.setDescripcionFiscal(ficha.getDescripcionFiscal());
+        p.setEsServicio(ficha.getEsServicio());
+        p.setActivo(ficha.getActivo());
+        p.setImagenUrl(ficha.getImagenUrl());
+        p.setPrecioCosto(ficha.getPrecioCosto());
+        p.setPrecioVentaA(ficha.getPrecioVentaA());
+        p.setPrecioVentaC(ficha.getPrecioVentaC());
+        p.setStockMinimo(ficha.getStockMinimo());
+        p.setCategoria(ficha.getCategoria());
+        p.setGrupo(ficha.getGrupo());
+        p.setSubgrupo(ficha.getSubgrupo());
+        p.setMarca(ficha.getMarca());
+        p.setNcm(ficha.getNcm());
+        p.setImpuesto(ficha.getImpuesto());
+        p.setUnidadMedida(ficha.getUnidadMedida());
+        p.setTamanho(ficha.getTamanho());
+        p.setColor(ficha.getColor());
+        p.setEsLote(ficha.getEsLote());
+        p.setPrincipioActivo(ficha.getPrincipioActivo());
+        p.setCodigoBarra(ficha.getCodigoBarra());
+        if (ficha.getUserUpdate() != null) {
+            p.setUserUpdate(ficha.getUserUpdate());
+        }
+        return service.update(p);
+    }
+
     private void resolveAssociations(Producto producto) {
         producto.setGrupo(resolveReference(
                 producto.getGrupo(), Grupo::getId, Grupo::getNombre, Grupo.class, "grupo", true));

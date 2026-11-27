@@ -56,10 +56,12 @@ public class LoginForm extends JFrame {
 	}
 	
 	private void initialize() {
-		this.setSize(796, 498);
-		//this.setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/src/resources/static/favicon.ico")));
-		this.setIconImage(Toolkit.getDefaultToolkit().getImage("C:\\adrian5\\stock-datajal\\stock-datajal\\src\\main\\resources\\static\\favicon.ico"));
+		if (py.com.prestosoftware.ui.helpers.Marca.icono() != null) {
+			this.setIconImage(py.com.prestosoftware.ui.helpers.Marca.icono());
+		}
 		this.setContentPane(getJContentPane());
+		this.setResizable(false);
+		this.pack();
 		this.setTitle("LOGIN - STK");
 		this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 		this.addWindowListener(new java.awt.event.WindowAdapter() {
@@ -75,13 +77,18 @@ public class LoginForm extends JFrame {
 	private JPanel getJContentPane() {
 		if (jContentPane == null) {
 			lblClave = new JLabel();
-			lblClave.setBounds(new Rectangle(24, 57, 72, 24));
+			lblClave.setBounds(new Rectangle(114, 162, 72, 24));
 			lblClave.setText("CLAVE:");
 			lblUsuario = new JLabel();
-			lblUsuario.setBounds(new Rectangle(24, 18, 72, 24));
+			lblUsuario.setBounds(new Rectangle(114, 123, 72, 24));
 			lblUsuario.setText("USUARIO:");
 			jContentPane = new JPanel();
 			jContentPane.setLayout(null);
+			jContentPane.setPreferredSize(new Dimension(480, 260));
+			// marca Unicosoft arriba del formulario
+			JLabel lblLogo = new JLabel(py.com.prestosoftware.ui.helpers.Marca.logo(80));
+			lblLogo.setBounds(new Rectangle(108, 15, 264, 80));
+			jContentPane.add(lblLogo, null);
 			jContentPane.add(getTfUsuario(), null);
 			jContentPane.add(getTfClave(), null);
 			jContentPane.add(getBAceptar(), null);
@@ -95,7 +102,7 @@ public class LoginForm extends JFrame {
 	private JTextField getTfUsuario() {
 		if (tfUsuario == null) {
 			tfUsuario = new JTextField();
-			tfUsuario.setBounds(new Rectangle(106, 15, 216, 30));
+			tfUsuario.setBounds(new Rectangle(196, 120, 216, 30));
 			((AbstractDocument) tfUsuario.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
 			tfUsuario.addKeyListener(new java.awt.event.KeyAdapter() {
 				public void keyPressed(java.awt.event.KeyEvent e) {
@@ -123,7 +130,7 @@ public class LoginForm extends JFrame {
 	private JPasswordField getTfClave() {
 		if (tfClave == null) {
 			tfClave = new JPasswordField();
-			tfClave.setBounds(new Rectangle(106, 56, 216, 30));
+			tfClave.setBounds(new Rectangle(196, 161, 216, 30));
 			((AbstractDocument) tfClave.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
 			tfClave.addKeyListener(new java.awt.event.KeyAdapter() {
 				public void keyPressed(java.awt.event.KeyEvent e) {
@@ -146,7 +153,7 @@ public class LoginForm extends JFrame {
 	private JButton getBAceptar() {
 		if (bAceptar == null) {
 			bAceptar = new JButton();
-			bAceptar.setBounds(new Rectangle(106, 97, 103, 36));
+			bAceptar.setBounds(new Rectangle(196, 202, 103, 36));
 			bAceptar.setText("Aceptar");
 			bAceptar.setMnemonic(KeyEvent.VK_A);
 			bAceptar.addActionListener(new java.awt.event.ActionListener() {
@@ -168,7 +175,7 @@ public class LoginForm extends JFrame {
 	private JButton getBCerrar() {
 		if (bCerrar == null) {
 			bCerrar = new JButton();
-			bCerrar.setBounds(new Rectangle(219, 97, 103, 36));
+			bCerrar.setBounds(new Rectangle(309, 202, 103, 36));
 			bCerrar.setText("Cerrar");
 			bCerrar.setMnemonic(KeyEvent.VK_C);
 			bCerrar.addActionListener(new java.awt.event.ActionListener() {
@@ -206,7 +213,22 @@ public class LoginForm extends JFrame {
 	
 	private void showMenu() {
 		dispose();
-		if (usuarioRolApiClient!=null&& !usuarioRolApiClient.hasRole(Long.valueOf(GlobalVars.USER_ID), "GERENTE")) {
+				// roles del usuario logueado (ADMIN cuenta como todos); se consultan una sola vez
+		Long uid = GlobalVars.USER_ID;
+		boolean gerente = usuarioRolApiClient != null && usuarioRolApiClient.hasRole(uid, "GERENTE");
+		boolean ventas = usuarioRolApiClient != null && usuarioRolApiClient.hasRole(uid, "VENTAS");
+		boolean compras = usuarioRolApiClient != null && usuarioRolApiClient.hasRole(uid, "COMPRAS");
+		boolean caja = usuarioRolApiClient != null && usuarioRolApiClient.hasRole(uid, "CAJA");
+
+		if (!gerente) {
+			mainMenuFrame.getMnuRegistros().setVisible(false);
+			mainMenuFrame.getMnuMovCaja().setVisible(false);
+			mainMenuFrame.getMnuMovCuentaAPagarRecibir().setVisible(false);
+			mainMenuFrame.getMnuAjustes().setVisible(false);
+			mainMenuFrame.getMnuRelatorios().setVisible(false);
+			mainMenuFrame.getMnConfiguracion().setVisible(false);
+			mainMenuFrame.getMnuTomaInventario().setVisible(false);
+			mainMenuFrame.getMnuTransformacion().setVisible(false);
 			mainMenuFrame.getMnuCompra().setEnabled(false);
 			mainMenuFrame.getBtnCompras().setEnabled(false);
 			mainMenuFrame.getMnuVenta().setEnabled(false);
@@ -219,15 +241,15 @@ public class LoginForm extends JFrame {
 			mainMenuFrame.getMnuRelatorios().setVisible(false);
 		}
 
-		if (usuarioRolApiClient!=null&&usuarioRolApiClient.hasRole(Long.valueOf(GlobalVars.USER_ID), "VENTAS")) {
+		if (ventas) {
 			mainMenuFrame.getMnuVenta().setEnabled(true);
 			mainMenuFrame.getBtnVentas().setEnabled(true);
 		}
-		if (usuarioRolApiClient!=null&&usuarioRolApiClient.hasRole(Long.valueOf(GlobalVars.USER_ID), "COMPRAS")) {
+				if (compras) {
 			mainMenuFrame.getMnuCompra().setEnabled(true);
 			mainMenuFrame.getBtnCompras().setEnabled(true);
 		}
-		if (usuarioRolApiClient!=null&&usuarioRolApiClient.hasRole(Long.valueOf(GlobalVars.USER_ID), "CAJA")||usuarioRolApiClient.hasRole(Long.valueOf(GlobalVars.USER_ID), "GERENTE")) {
+				if (caja || gerente) {
 			mainMenuFrame.getMnuMovCuentaARecibirCobroCliente().setEnabled(true);
 			mainMenuFrame.getMnuMovCuentaAPagarPagoProveedor().setEnabled(true);
 			mainMenuFrame.getMnuMovCajaIngreso().setVisible(true);

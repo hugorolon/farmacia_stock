@@ -523,8 +523,8 @@ public class ConfiguracionPanel extends JFrame {
 		panel_3.add(cbCajaTransfUsuario);
 		
 		lblNewLabel_4 = new JLabel("Autorizacion CUERPO NOTA:");
-		lblNewLabel_4.setFont(new Font("Dialog", Font.BOLD, 13));
-		lblNewLabel_4.setForeground(Color.RED);
+		lblNewLabel_4.setFont(new Font("Segoe UI", Font.BOLD, 13));
+		lblNewLabel_4.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		lblNewLabel_4.setBounds(377, 20, 199, 15);
 		panel_3.add(lblNewLabel_4);
 		
@@ -549,8 +549,8 @@ public class ConfiguracionPanel extends JFrame {
 		panel_3.add(chAutorizaPlazoPagoUsuario);
 		
 		lblAutorizacionPieNota = new JLabel("Autorizacion PIE DE NOTA:");
-		lblAutorizacionPieNota.setForeground(Color.RED);
-		lblAutorizacionPieNota.setFont(new Font("Dialog", Font.BOLD, 13));
+		lblAutorizacionPieNota.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		lblAutorizacionPieNota.setFont(new Font("Segoe UI", Font.BOLD, 13));
 		lblAutorizacionPieNota.setBounds(582, 18, 196, 15);
 		panel_3.add(lblAutorizacionPieNota);
 		
@@ -613,8 +613,8 @@ public class ConfiguracionPanel extends JFrame {
 		panel_4.add(cbVisualizarDepositoStockUsuario);
 		
 		lblVisualizarPrecios = new JLabel("Visualizar Precios:");
-		lblVisualizarPrecios.setForeground(Color.RED);
-		lblVisualizarPrecios.setFont(new Font("Dialog", Font.BOLD, 13));
+		lblVisualizarPrecios.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		lblVisualizarPrecios.setFont(new Font("Segoe UI", Font.BOLD, 13));
 		lblVisualizarPrecios.setBounds(12, 50, 154, 15);
 		panel_4.add(lblVisualizarPrecios);
 		
@@ -648,8 +648,8 @@ public class ConfiguracionPanel extends JFrame {
 		panel_4.add(chVisualizaTodoPreciosUsuario);
 		
 		lblVisualizarCostos = new JLabel("Visualizar Costos:");
-		lblVisualizarCostos.setForeground(Color.RED);
-		lblVisualizarCostos.setFont(new Font("Dialog", Font.BOLD, 13));
+		lblVisualizarCostos.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		lblVisualizarCostos.setFont(new Font("Segoe UI", Font.BOLD, 13));
 		lblVisualizarCostos.setBounds(165, 50, 154, 15);
 		panel_4.add(lblVisualizarCostos);
 		
@@ -663,8 +663,8 @@ public class ConfiguracionPanel extends JFrame {
 		
 		lblPdv = new JLabel("PDV");
 		lblPdv.setHorizontalAlignment(SwingConstants.CENTER);
-		lblPdv.setForeground(Color.RED);
-		lblPdv.setFont(new Font("Dialog", Font.BOLD, 13));
+		lblPdv.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		lblPdv.setFont(new Font("Segoe UI", Font.BOLD, 13));
 		lblPdv.setBounds(337, 50, 154, 15);
 		panel_4.add(lblPdv);
 		

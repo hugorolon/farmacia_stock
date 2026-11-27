@@ -186,22 +186,22 @@ public class GrupoPanel extends JPanel {
         label = new JLabel("*");
         label.setVerticalAlignment(SwingConstants.BOTTOM);
         label.setHorizontalAlignment(SwingConstants.CENTER);
-        label.setForeground(Color.RED);
-        label.setFont(new Font("Dialog", Font.BOLD, 20));
+        label.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+        label.setFont(new Font("Segoe UI", Font.BOLD, 20));
         add(label, "cell 10 0,alignx left,growy");
         
         label_1 = new JLabel("*");
         label_1.setVerticalAlignment(SwingConstants.BOTTOM);
         label_1.setHorizontalAlignment(SwingConstants.CENTER);
-        label_1.setForeground(Color.RED);
-        label_1.setFont(new Font("Dialog", Font.BOLD, 20));
+        label_1.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+        label_1.setFont(new Font("Segoe UI", Font.BOLD, 20));
         add(label_1, "cell 10 1,alignx left,growy");
         
         label_2 = new JLabel("*");
         label_2.setVerticalAlignment(SwingConstants.BOTTOM);
         label_2.setHorizontalAlignment(SwingConstants.CENTER);
-        label_2.setForeground(Color.RED);
-        label_2.setFont(new Font("Dialog", Font.BOLD, 20));
+        label_2.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+        label_2.setFont(new Font("Segoe UI", Font.BOLD, 20));
         add(label_2, "cell 0 1,alignx right,growy");
     }
     

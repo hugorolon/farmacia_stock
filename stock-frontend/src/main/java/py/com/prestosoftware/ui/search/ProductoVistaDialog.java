@@ -105,11 +105,11 @@ public class ProductoVistaDialog extends JDialog {
 		getContentPane().add(pnlBuscador);
 		
 		JLabel lblBuscador = new JLabel("Buscador");
-		lblBuscador.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblBuscador.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		pnlBuscador.add(lblBuscador);
 		
 		tfBuscador = new JTextField();
-		tfBuscador.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		tfBuscador.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		tfBuscador.addFocusListener(new FocusAdapter() {
 			@Override
 			public void focusGained(FocusEvent e) {
@@ -145,7 +145,7 @@ public class ProductoVistaDialog extends JDialog {
 		tfBuscador.setColumns(30);
 		
 		btnBuscar = new JButton("Buscar");
-		btnBuscar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnBuscar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				loadProductos(tfBuscador.getText().isEmpty() ? "" : tfBuscador.getText());
@@ -167,7 +167,7 @@ public class ProductoVistaDialog extends JDialog {
 				actualizaLista();
 			}
 		});
-		btnActualizarLista.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnActualizarLista.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		pnlBuscador.add(btnActualizarLista);
 		
 		scrollPane = new JScrollPane();
@@ -175,7 +175,7 @@ public class ProductoVistaDialog extends JDialog {
 		getContentPane().add(scrollPane);
 		
 		table = new JTable(tableModel);
-		table.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		table.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		table.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
             public void valueChanged(ListSelectionEvent event) {
@@ -252,7 +252,7 @@ public class ProductoVistaDialog extends JDialog {
 		getContentPane().add(pnlBotonera);
 		
 		btnAceptar = new JButton("Aceptar");
-		btnAceptar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnAceptar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnAceptar.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -269,7 +269,7 @@ public class ProductoVistaDialog extends JDialog {
 		pnlBotonera.add(btnAceptar);
 		
 		btnCancelar = new JButton("Cancelar");
-		btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		btnCancelar.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		btnCancelar.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -286,189 +286,189 @@ public class ProductoVistaDialog extends JDialog {
 		pnlBotonera.add(btnCancelar);
 		
 		pnlDatosComplementarios = new JPanel();
-		pnlDatosComplementarios.setBackground(Color.WHITE);
+		pnlDatosComplementarios.setBackground(py.com.prestosoftware.ui.helpers.Tema.fondoTabla());
 		pnlDatosComplementarios.setBounds(541, 45, 488, 466);
 		pnlDatosComplementarios.setBorder(new TitledBorder(null, "DATOS COMPLEMENTARIOS DEL PRODUCTO", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		getContentPane().add(pnlDatosComplementarios, "cell 1 0 1 3,grow");
 		pnlDatosComplementarios.setLayout(null);
 		
 		JLabel lblCodigoDC = new JLabel("Código");
-		lblCodigoDC.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCodigoDC.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCodigoDC.setBounds(10, 21, 45, 18);
 		pnlDatosComplementarios.add(lblCodigoDC);
 		
 		JLabel lblEAN = new JLabel("EAN");
-		lblEAN.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblEAN.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblEAN.setBounds(10, 67, 56, 13);
 		pnlDatosComplementarios.add(lblEAN);
 		
 		JLabel lblReferencia = new JLabel("Referencia");
-		lblReferencia.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblReferencia.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblReferencia.setBounds(10, 44, 79, 13);
 		pnlDatosComplementarios.add(lblReferencia);
 		
 		JLabel lblDosPuntos1 = new JLabel(":");
-		lblDosPuntos1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDosPuntos1.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDosPuntos1.setBounds(105, 21, 10, 18);
 		pnlDatosComplementarios.add(lblDosPuntos1);
 		
 		JLabel lblDosPuntos2 = new JLabel(":");
-		lblDosPuntos2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDosPuntos2.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDosPuntos2.setBounds(105, 44, 10, 13);
 		pnlDatosComplementarios.add(lblDosPuntos2);
 		
 		JLabel lblDosPuntos3 = new JLabel(":");
-		lblDosPuntos3.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDosPuntos3.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDosPuntos3.setBounds(105, 67, 10, 13);
 		pnlDatosComplementarios.add(lblDosPuntos3);
 		
 		JLabel lblNewLabel = new JLabel("---------------------------------------------------------------------------------------");
-		lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblNewLabel.setBounds(10, 91, 468, 13);
 		pnlDatosComplementarios.add(lblNewLabel);
 		
 		JLabel lblNombreDC = new JLabel("Nombre");
-		lblNombreDC.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNombreDC.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblNombreDC.setBounds(10, 104, 79, 18);
 		pnlDatosComplementarios.add(lblNombreDC);
 		
 		JLabel lblAplicacionDC = new JLabel("Aplicación");
-		lblAplicacionDC.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblAplicacionDC.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblAplicacionDC.setBounds(10, 127, 79, 18);
 		pnlDatosComplementarios.add(lblAplicacionDC);
 		
 		JLabel lblDosPuntos1_1 = new JLabel(":");
-		lblDosPuntos1_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDosPuntos1_1.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDosPuntos1_1.setBounds(105, 104, 10, 18);
 		pnlDatosComplementarios.add(lblDosPuntos1_1);
 		
 		JLabel lblDosPuntos2_1 = new JLabel(":");
-		lblDosPuntos2_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDosPuntos2_1.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDosPuntos2_1.setBounds(105, 127, 10, 18);
 		pnlDatosComplementarios.add(lblDosPuntos2_1);
 		
 		JLabel lblNewLabel_1 = new JLabel("---------------------------------------------------------------------------------------");
-		lblNewLabel_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_1.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblNewLabel_1.setBounds(10, 154, 468, 13);
 		pnlDatosComplementarios.add(lblNewLabel_1);
 		
 		JLabel lblAgrupacion = new JLabel("Agrupación");
-		lblAgrupacion.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblAgrupacion.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblAgrupacion.setBounds(10, 173, 79, 18);
 		pnlDatosComplementarios.add(lblAgrupacion);
 		
 		JLabel lblDosPuntos1_2 = new JLabel(":");
-		lblDosPuntos1_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDosPuntos1_2.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDosPuntos1_2.setBounds(105, 173, 10, 18);
 		pnlDatosComplementarios.add(lblDosPuntos1_2);
 		
 		JLabel lblFabricante = new JLabel("Fabricante");
-		lblFabricante.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblFabricante.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblFabricante.setBounds(10, 196, 79, 18);
 		pnlDatosComplementarios.add(lblFabricante);
 		
 		JLabel lblDosPuntos2_2 = new JLabel(":");
-		lblDosPuntos2_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDosPuntos2_2.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDosPuntos2_2.setBounds(105, 196, 10, 18);
 		pnlDatosComplementarios.add(lblDosPuntos2_2);
 		
 		JLabel lblMagnitud = new JLabel("Magnitud");
-		lblMagnitud.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblMagnitud.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblMagnitud.setBounds(10, 219, 79, 18);
 		pnlDatosComplementarios.add(lblMagnitud);
 		
 		JLabel lblDosPuntos3_1 = new JLabel(":");
-		lblDosPuntos3_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDosPuntos3_1.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDosPuntos3_1.setBounds(105, 219, 10, 18);
 		pnlDatosComplementarios.add(lblDosPuntos3_1);
 		
 		JLabel lblNewLabel_1_1 = new JLabel("---------------------------------------------------------------------------------------");
-		lblNewLabel_1_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_1_1.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblNewLabel_1_1.setBounds(10, 248, 468, 13);
 		pnlDatosComplementarios.add(lblNewLabel_1_1);
 		
 		JLabel lblPrecioVenta = new JLabel("Precio Venta");
-		lblPrecioVenta.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPrecioVenta.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblPrecioVenta.setBounds(10, 311, 91, 18);
 		pnlDatosComplementarios.add(lblPrecioVenta);
 		
 		JLabel lblDosPuntos3_1_1 = new JLabel(":");
-		lblDosPuntos3_1_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDosPuntos3_1_1.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDosPuntos3_1_1.setBounds(105, 311, 10, 18);
 		pnlDatosComplementarios.add(lblDosPuntos3_1_1);
 		
 		JLabel lblDosPuntos2_2_1 = new JLabel(":");
-		lblDosPuntos2_2_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDosPuntos2_2_1.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDosPuntos2_2_1.setBounds(105, 288, 10, 18);
 		pnlDatosComplementarios.add(lblDosPuntos2_2_1);
 		
 		JLabel lblPrecioCompra = new JLabel("Precio Compra");
-		lblPrecioCompra.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPrecioCompra.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblPrecioCompra.setBounds(10, 288, 91, 18);
 		pnlDatosComplementarios.add(lblPrecioCompra);
 		
 		JLabel lblStock = new JLabel("Stock");
-		lblStock.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblStock.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblStock.setBounds(10, 265, 56, 18);
 		pnlDatosComplementarios.add(lblStock);
 		
 		JLabel lblDosPuntos1_2_1 = new JLabel(":");
-		lblDosPuntos1_2_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblDosPuntos1_2_1.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblDosPuntos1_2_1.setBounds(105, 265, 10, 18);
 		pnlDatosComplementarios.add(lblDosPuntos1_2_1);
 		
 		lblCodigoValor = new JLabel("");
-		lblCodigoValor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblCodigoValor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblCodigoValor.setBounds(114, 21, 169, 18);
 		pnlDatosComplementarios.add(lblCodigoValor);
 		
 		lblReferenciaValor = new JLabel("");
-		lblReferenciaValor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblReferenciaValor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblReferenciaValor.setBounds(114, 44, 169, 13);
 		pnlDatosComplementarios.add(lblReferenciaValor);
 		
 		lblEanValor = new JLabel("");
-		lblEanValor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblEanValor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblEanValor.setBounds(114, 67, 102, 13);
 		pnlDatosComplementarios.add(lblEanValor);
 		
 		lblNombreValor = new JLabel("");
-		lblNombreValor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNombreValor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblNombreValor.setBounds(114, 104, 364, 18);
 		pnlDatosComplementarios.add(lblNombreValor);
 		
 		lblAplicacionValor = new JLabel("");
-		lblAplicacionValor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblAplicacionValor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblAplicacionValor.setBounds(114, 127, 364, 18);
 		pnlDatosComplementarios.add(lblAplicacionValor);
 		
 		lblAgrupacionValor = new JLabel("");
-		lblAgrupacionValor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblAgrupacionValor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblAgrupacionValor.setBounds(114, 173, 364, 18);
 		pnlDatosComplementarios.add(lblAgrupacionValor);
 		
 		lblFabricanteValor = new JLabel("");
-		lblFabricanteValor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblFabricanteValor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblFabricanteValor.setBounds(114, 196, 364, 18);
 		pnlDatosComplementarios.add(lblFabricanteValor);
 		
 		lblMagnitudValor = new JLabel("");
-		lblMagnitudValor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblMagnitudValor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblMagnitudValor.setBounds(114, 219, 364, 18);
 		pnlDatosComplementarios.add(lblMagnitudValor);
 		
 		lblStockValor = new JLabel("");
-		lblStockValor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblStockValor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblStockValor.setBounds(114, 265, 364, 18);
 		pnlDatosComplementarios.add(lblStockValor);
 		
 		lblPrecioCompraValor = new JLabel("");
-		lblPrecioCompraValor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPrecioCompraValor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblPrecioCompraValor.setBounds(114, 288, 364, 18);
 		pnlDatosComplementarios.add(lblPrecioCompraValor);
 		
 		lblPrecioVentaValor = new JLabel("");
-		lblPrecioVentaValor.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblPrecioVentaValor.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 		lblPrecioVentaValor.setBounds(114, 311, 364, 18);
 		pnlDatosComplementarios.add(lblPrecioVentaValor);
 		

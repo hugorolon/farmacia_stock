@@ -391,7 +391,7 @@ public class LanzamientoCaja extends JFrame implements PlanCuentaInterfaz, Clien
 
 		lblOperacionNombre = new JLabel("");
 		lblOperacionNombre.setBounds(41, 301, 97, 30);
-		lblOperacionNombre.setForeground(Color.RED);
+		lblOperacionNombre.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		pnlEntradaPago.add(lblOperacionNombre);
 
 		scrollPane = new JScrollPane();
@@ -736,7 +736,7 @@ public class LanzamientoCaja extends JFrame implements PlanCuentaInterfaz, Clien
 
 //		lblNombreMoneda = new JLabel("");
 //		lblNombreMoneda.setFont(new Font("Verdana", Font.BOLD, 14));
-//		lblNombreMoneda.setForeground(Color.RED);
+//		lblNombreMoneda.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 //		lblNombreMoneda.setBounds(12, 66, 196, 32);
 //		panel.add(lblNombreMoneda);
 
@@ -823,7 +823,7 @@ public class LanzamientoCaja extends JFrame implements PlanCuentaInterfaz, Clien
 
 		lblTipoOperacion = new JLabel("");
 		lblTipoOperacion.setBounds(6, 301, 23, 30);
-		lblTipoOperacion.setForeground(Color.RED);
+		lblTipoOperacion.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		pnlEntradaPago.add(lblTipoOperacion);
 
 		lblTipo = new JLabel("HISTORICO");
@@ -954,15 +954,15 @@ public class LanzamientoCaja extends JFrame implements PlanCuentaInterfaz, Clien
 
 		JLabel lblTotal = new JLabel("TOTAL:");
 		lblTotal.setBounds(566, 16, 91, 49);
-		lblTotal.setFont(new Font("Dialog", Font.BOLD, 20));
+		lblTotal.setFont(new Font("Segoe UI", Font.BOLD, 20));
 
 		tfTotalNota = new JTextField();
 		tfTotalNota.setBounds(676, 16, 206, 49);
 		tfTotalNota.setText("0,00");
 		tfTotalNota.setHorizontalAlignment(SwingConstants.RIGHT);
 		tfTotalNota.setEditable(false);
-		tfTotalNota.setForeground(Color.RED);
-		tfTotalNota.setFont(new Font("Dialog", Font.BOLD, 25));
+		tfTotalNota.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		tfTotalNota.setFont(new Font("Segoe UI", Font.BOLD, 25));
 		tfTotalNota.setColumns(10);
 
 		lblTotalEntrada = new JLabel("TOTAL ENTRADA");
@@ -972,7 +972,7 @@ public class LanzamientoCaja extends JFrame implements PlanCuentaInterfaz, Clien
 		tfTotalEntrada.setBounds(361, 4, 166, 30);
 		tfTotalEntrada.setText("0,00");
 		tfTotalEntrada.setHorizontalAlignment(SwingConstants.RIGHT);
-		tfTotalEntrada.setForeground(Color.RED);
+		tfTotalEntrada.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		tfTotalEntrada.setFont(new Font("Arial", Font.BOLD, 20));
 		tfTotalEntrada.setEditable(false);
 		tfTotalEntrada.setColumns(10);
@@ -984,7 +984,7 @@ public class LanzamientoCaja extends JFrame implements PlanCuentaInterfaz, Clien
 		tfTotalSalida.setBounds(361, 38, 166, 30);
 		tfTotalSalida.setText("0,00");
 		tfTotalSalida.setHorizontalAlignment(SwingConstants.RIGHT);
-		tfTotalSalida.setForeground(Color.RED);
+		tfTotalSalida.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		tfTotalSalida.setFont(new Font("Arial", Font.BOLD, 20));
 		tfTotalSalida.setEditable(false);
 		tfTotalSalida.setColumns(10);

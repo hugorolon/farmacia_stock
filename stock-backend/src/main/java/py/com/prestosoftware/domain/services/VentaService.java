@@ -282,8 +282,12 @@ public class VentaService {
 		return repository.findByCliente(new Cliente(id));
 	}
 
-	public List<ConsultaNota> retriveVentasByProductoId(Long productoId) {
-		return repository.getVentasByProductoId(productoId);
+	public List<Object[]> getUltimasComprasCliente(Long clienteId, Long productoId, int limite) {
+		return repository.getUltimasComprasCliente(clienteId, productoId, limite);
+	}
+
+	public List<Object[]> getUltimasComprasCliente(Long clienteId, int limite) {
+		return repository.getUltimasComprasCliente(clienteId, limite);
 	}
 
 	public List<Object[]> retriveVentaDetalleByIdVenta(Long ventaId) {
@@ -487,7 +491,7 @@ public class VentaService {
 		if (condicion.toString().equalsIgnoreCase("Contado")) {
 			movCaja.setObs("Pagado en caja 01 ");
 			movCaja.setSituacion("PAGADO");
-		} else if (condicion.toString().equalsIgnoreCase("30 días")) {
+		} else if (esCredito(condicion)) {
 			cant = 1;// Integer.valueOf(tfCuotaCant.getText());
 			movCaja.setObs("Crédito a cuotas :" + cant);
 			movCaja.setSituacion("PROCESADO");
@@ -561,7 +565,7 @@ public class VentaService {
 		int cantDias = 0;
 		Date fechaVencimiento = new Date();
 		Calendar cal = Calendar.getInstance();
-		if (condicion.toString().equalsIgnoreCase("30 días")) {
+		if (esCredito(condicion)) {
 			cant = Integer.valueOf(1);
 			cantDias = 30;
 		}
@@ -635,5 +639,10 @@ public class VentaService {
 
 	public Long getNroTimbrado() {
 		return repository.getMaxNroTimbrado();
+	}
+
+	/** Toda condicion que no sea "Contado" es credito (no depende de como venga escrito "30 dias"). */
+	private static boolean esCredito(String condicion) {
+		return condicion != null && !condicion.trim().equalsIgnoreCase("Contado");
 	}
 }

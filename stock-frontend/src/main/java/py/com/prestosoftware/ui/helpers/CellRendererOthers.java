@@ -40,13 +40,23 @@ public class CellRendererOthers extends DefaultTableCellRenderer {
     }
     
     public Component getTableCellRendererComponent(JTable table, Object value,boolean isSelected, boolean hasFocus, int row, int column) {
+    	if (row < 0) {
+    		// usado como renderer del encabezado de la tabla
+    		JLabel h = (JLabel) super.getTableCellRendererComponent(table, value, false, false, row, column);
+    		h.setOpaque(true);
+    		h.setBackground(Tema.AZUL);
+    		h.setForeground(java.awt.Color.WHITE);
+    		h.setFont(new java.awt.Font(Tema.FUENTE, java.awt.Font.BOLD, 13));
+    		return h;
+    	}
+    	setForeground(null);
     	if ((row % 2) == 0) {
-            super.setBackground(Color.WHITE);
+            super.setBackground(Tema.fondoTabla());
     	} else { 
-            super.setBackground(new Color(225, 251, 234));
+            super.setBackground(Tema.FILA_ALTERNA);
     	}
     	JLabel label = (JLabel)super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-        label.setFont(new java.awt.Font("Tahoma", 0, 14));
+        label.setFont(new java.awt.Font("Segoe UI", 0, 14));
         
         return label;
     }

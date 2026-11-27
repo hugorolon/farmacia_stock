@@ -1,5 +1,6 @@
 package py.com.prestosoftware.ui.transactions;
 
+import py.com.prestosoftware.ui.helpers.StockDeposito;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -458,7 +459,7 @@ public class TransferenciaPanel extends JDialog implements DepositoInterfaz, Pro
 
 		tfObs = new JTextField();
 
-		tfObs.setFont(new Font("Dialog", Font.BOLD, 14));
+		tfObs.setFont(new Font("Segoe UI", Font.BOLD, 14));
 		((AbstractDocument) tfObs.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
 		tfObs.setBounds(55, 350, 689, 30);
 		getContentPane().add(tfObs);
@@ -543,7 +544,7 @@ public class TransferenciaPanel extends JDialog implements DepositoInterfaz, Pro
 			Optional<ProductoDTO> p = productoService.findById(productoId);
 
 			if (p.isPresent()) {
-				Double stock = p.get().getStock() != null ? p.get().getStock() : 0;
+				Double stock = StockDeposito.get(p.get(), StockDeposito.id(tfOrigenId.getText()));
 
 				if (cantidad <= stock) {
 					addItemToList();
@@ -579,9 +580,9 @@ public class TransferenciaPanel extends JDialog implements DepositoInterfaz, Pro
 		Optional<ProductoDTO> p = productoService.findById(productoId);
 
 		if (p.isPresent()) {
-			Double stock = p.get().getStock() != null ? p.get().getStock() : 0;
+			Double stock = StockDeposito.get(p.get(), StockDeposito.id(tfOrigenId.getText()));
 
-			if (cantidad <= stock) {
+				if (cantidad <= stock) {
 				addItemToList();
 				calculateItem();
 			} else {
@@ -727,7 +728,8 @@ public class TransferenciaPanel extends JDialog implements DepositoInterfaz, Pro
 					TransferenciaProductoDTO v = tService.save(t);
 
 					if (v != null) {
-						updateStockProduct(v.getItems());
+						updateStockProduct(v.getItems(), StockDeposito.id(tfOrigenId.getText()),
+								StockDeposito.id(tfDestinoId.getText()));
 					}
 
 					Notifications.showAlert("Transferencia de Producto registrado con exito.!");
@@ -740,7 +742,8 @@ public class TransferenciaPanel extends JDialog implements DepositoInterfaz, Pro
 		}
 	}
 
-	private void updateStockProduct(List<TransferenciaProductoDetalleDTO> items) {
+	/** Mueve el stock: resta del deposito origen y suma al deposito destino. */
+	private void updateStockProduct(List<TransferenciaProductoDetalleDTO> items, long origen, long destino) {
 		List<ProductoDTO> productos = new ArrayList<>();
 
 		for (TransferenciaProductoDetalleDTO e : items) {
@@ -748,8 +751,9 @@ public class TransferenciaPanel extends JDialog implements DepositoInterfaz, Pro
 
 			if (pOptional.isPresent()) {
 				ProductoDTO p = pOptional.get();
-				Double newQt = p.getStock() - e.getCantidad();
-				p.setStock(newQt);
+				double cantidad = e.getCantidad() != null ? e.getCantidad() : 0d;
+				StockDeposito.sumar(p, origen, -cantidad);
+				StockDeposito.sumar(p, destino, cantidad);
 				productos.add(p);
 			}
 		}
@@ -803,13 +807,13 @@ public class TransferenciaPanel extends JDialog implements DepositoInterfaz, Pro
 			Optional<ProductoDTO> producto = productoService.findById(e.getProductoId());
 
 			if (producto.isPresent()) {
-				// verificar la cantidad
-				Double stock = producto.get().getStock();
+				// verificar la cantidad en el deposito origen
+				double stock = StockDeposito.get(producto.get(), StockDeposito.id(tfOrigenId.getText()));
 
 				if (stock < e.getCantidad()) {
 					// sinStock = true;
 					Notifications.showAlert("Insuficiente Stock para el Item: " + producto.get().getDescripcion()
-							+ ". Stock Actual: " + producto.get().getStock());
+							+ ". Stock en deposito origen: " + FormatearValor.doubleAString(stock));
 					return false;
 				}
 			}

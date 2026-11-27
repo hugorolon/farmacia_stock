@@ -392,7 +392,7 @@ public class TransformacionPanel extends JDialog implements DepositoInterfaz, Tr
 		});
 		
 		//iniico
-		btnRemove.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnRemove.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		
 		btnRemove.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -407,7 +407,7 @@ public class TransformacionPanel extends JDialog implements DepositoInterfaz, Tr
 		});
 		
 		//
-		btnAdd.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnAdd.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		
 		JButton btnNewProducto = new JButton("+");
 		btnNewProducto.addActionListener(new ActionListener() {
@@ -559,7 +559,7 @@ public class TransformacionPanel extends JDialog implements DepositoInterfaz, Tr
 		pnlCliente.add(tfNota);
 
 		btnVer = new JButton("VER");
-		btnVer.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnVer.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnVer.setBounds(90, 7, 21, 30);
 		pnlCliente.add(btnVer);
 
@@ -571,7 +571,7 @@ public class TransformacionPanel extends JDialog implements DepositoInterfaz, Tr
 		tfObs.setBounds(606, 6, 103, 30);
 		pnlCliente.add(tfObs);
 
-		tfObs.setFont(new Font("Dialog", Font.BOLD, 14));
+		tfObs.setFont(new Font("Segoe UI", Font.BOLD, 14));
 		((AbstractDocument) tfObs.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
 		tfObs.addKeyListener(new KeyAdapter() {
 			@Override

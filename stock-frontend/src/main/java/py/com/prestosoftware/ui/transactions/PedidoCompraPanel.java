@@ -27,7 +27,7 @@ import py.com.prestosoftware.ui.search.ProductoVistaDialog;
 import py.com.prestosoftware.ui.search.ProductoInterfaz;
 import py.com.prestosoftware.ui.search.ProveedorInterfaz;
 import py.com.prestosoftware.ui.shared.PanelCompraInterfaz;
-import py.com.prestosoftware.ui.table.CompraImportacionTableModel;
+
 import py.com.prestosoftware.ui.table.PedidoItemTableModel;
 import py.com.prestosoftware.util.Notifications;
 
@@ -79,13 +79,15 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
 	private JLabel label_6;
     
     private PedidoItemTableModel itemTableModel;
-    private CompraImportacionTableModel gastoTableModel;
+    
     private ConsultaProveedor proveedorDialog;
     private ProductoVistaDialog productoDialog;
     private PedidoApiClient pedidoService;
     private ProveedorApiClient proveedorService;
     private ProductoApiClient productoService;
-    private PedidoValidator pedidoValidator;
+        private PedidoValidator pedidoValidator;
+    /** id del pedido cargado (null = pedido nuevo). */
+    private Long pedidoId;
     
     public PedidoCompraPanel(PedidoItemTableModel itemTableModel, ConsultaProveedor proveedorDialog,
 		ProductoVistaDialog productoDialog, PedidoApiClient pedidoService, 
@@ -98,8 +100,9 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
     	this.productoDialog = productoDialog;
     	this.pedidoService = pedidoService;
     	this.proveedorService = proveedorService;
-    	this.productoService = productoService;
-    	
+    	    	this.productoService = productoService;
+    	this.pedidoValidator = new PedidoValidator();
+
     	setSize(920, 623);
     	setLocationRelativeTo(null);
         setResizable(false);
@@ -214,7 +217,7 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
         tfProductoID.setColumns(10);
         
         btnRemove = new JButton(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages").getString("CompraPanel.btnRemove.text")); //$NON-NLS-1$ //$NON-NLS-2$
-        btnRemove.setFont(new Font("Dialog", Font.BOLD, 18));
+        btnRemove.setFont(new Font("Segoe UI", Font.BOLD, 18));
         btnRemove.addKeyListener(new KeyAdapter() {
         	@Override
         	public void keyPressed(KeyEvent e) {
@@ -303,7 +306,7 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
         pnlProducto.add(lblCantidad);
         
         btnAdd = new JButton(ResourceBundle.getBundle("py.com.prestosoftware.ui.transactions.messages").getString("CompraPanel.btnAdd.text")); //$NON-NLS-1$ //$NON-NLS-2$
-        btnAdd.setFont(new Font("Dialog", Font.BOLD, 18));
+        btnAdd.setFont(new Font("Segoe UI", Font.BOLD, 18));
         btnAdd.addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		if (isValidItem()) {
@@ -327,8 +330,8 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
         label_7 = new JLabel("*");
         label_7.setToolTipText("Campos obligatorios");
         label_7.setHorizontalAlignment(SwingConstants.CENTER);
-        label_7.setForeground(Color.RED);
-        label_7.setFont(new Font("Dialog", Font.BOLD, 20));
+        label_7.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+        label_7.setFont(new Font("Segoe UI", Font.BOLD, 20));
         label_7.setBounds(67, 6, 14, 18);
         pnlProducto.add(label_7);
         
@@ -498,7 +501,7 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
         tfTotalFob.setHorizontalAlignment(SwingConstants.RIGHT);
         tfTotalFob.setBounds(425, 12, 163, 30);
         panel.add(tfTotalFob);
-        tfTotalFob.setForeground(Color.RED);
+        tfTotalFob.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
         tfTotalFob.setEditable(false);
         tfTotalFob.setColumns(10);
         
@@ -512,11 +515,11 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
         panel.add(tfTotalCif);
         tfTotalCif.setEditable(false);
         tfTotalCif.setFont(new Font("Arial", Font.BOLD, 16));
-        tfTotalCif.setForeground(Color.RED);
+        tfTotalCif.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
         tfTotalCif.setColumns(10);
         
         tfObs = new JTextField();
-        tfObs.setFont(new Font("Dialog", Font.BOLD, 14));
+        tfObs.setFont(new Font("Segoe UI", Font.BOLD, 14));
         ((AbstractDocument) tfObs.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
         tfObs.addFocusListener(new FocusAdapter() {
         	@Override
@@ -540,15 +543,18 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
         lblBuscadorDeCompra.setBounds(6, 4, 68, 30);
         pnlCliente.add(lblBuscadorDeCompra);
         
-        tfCompraId = new JTextField();
-        tfCompraId.setEditable(false);
+                tfCompraId = new JTextField();
+        tfCompraId.setEditable(true);
+        tfCompraId.setToolTipText("Numero de pedido: Enter para abrir un pedido existente");
         tfCompraId.setBounds(88, 3, 93, 32);
         pnlCliente.add(tfCompraId);
         tfCompraId.addKeyListener(new KeyAdapter() {
         	@Override
         	public void keyPressed(KeyEvent e) {
-        		if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-					//findPedidoById(Long.valueOf(tfCompraId.getText()));
+        		        		if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+					if (!tfCompraId.getText().trim().isEmpty()) {
+						abrirPedido(Long.valueOf(tfCompraId.getText().trim()));
+					}
 				} else if(e.getKeyCode() == KeyEvent.VK_F3) {
 					// DIALOGO -> OP/DOCUMENTO/PROVEEDOR
 				}
@@ -566,13 +572,13 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
         label.setVerticalAlignment(SwingConstants.BOTTOM);
         label.setToolTipText("Campos obligatorios");
         label.setHorizontalAlignment(SwingConstants.CENTER);
-        label.setForeground(Color.RED);
-        label.setFont(new Font("Dialog", Font.BOLD, 20));
+        label.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+        label.setFont(new Font("Segoe UI", Font.BOLD, 20));
         label.setBounds(75, 32, 14, 30);
         pnlCliente.add(label);
         
         label_5 = new JLabel("Campos Obligatorios");
-        label_5.setFont(new Font("Dialog", Font.BOLD, 20));
+        label_5.setFont(new Font("Segoe UI", Font.BOLD, 20));
         label_5.setBounds(32, 443, 299, 25);
         getContentPane().add(label_5);
         
@@ -580,8 +586,8 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
         label_6.setVerticalAlignment(SwingConstants.BOTTOM);
         label_6.setToolTipText("Campos obligatorios");
         label_6.setHorizontalAlignment(SwingConstants.CENTER);
-        label_6.setForeground(Color.RED);
-        label_6.setFont(new Font("Dialog", Font.BOLD, 20));
+        label_6.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+        label_6.setFont(new Font("Segoe UI", Font.BOLD, 20));
         label_6.setBounds(12, 443, 14, 25);
         getContentPane().add(label_6);
     }
@@ -603,7 +609,8 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
     }
     
     private PedidoDTO getPedidoCompra() {
-    	PedidoDTO p = new PedidoDTO();
+    	    	PedidoDTO p = new PedidoDTO();
+    	p.setId(pedidoId);
     	p.setComprobante("SIN COMPROBANTE");
     	p.setFecha(new Date());
     	
@@ -629,7 +636,7 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
 	            ValidationError validationError = errors.get();
 	            Notifications.showFormValidationAlert(validationError.getMessage());
 	        } else {
-	        	PedidoDTO p = pedidoService.save(pedido);
+	        		        	PedidoDTO p = pedidoId != null ? pedidoService.update(pedidoId, pedido) : pedidoService.save(pedido);
 	        	
 	        	if (p != null) {
 	        		Notifications.showAlert("Pedido registrado correctamente.!");
@@ -709,7 +716,8 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
 		}
     }
 
-    public void clearForm() {
+        public void clearForm() {
+    	pedidoId = null;
 //    	tfFactura.setText("");
 //    	tfFechaCompra.setText("");
     	tfProveedorID.setText("");
@@ -741,9 +749,7 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
     		itemTableModel.removeRow(0);
 		}
     	
-    	while (gastoTableModel.getRowCount() > 0) {
-    		gastoTableModel.removeRow(0);
-		}
+    	
     	
     	tfCompraId.requestFocus();
     }
@@ -1016,7 +1022,24 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
 //		
 //	}
 	
+		/** Abre un pedido existente para verlo o editarlo. */
+	public void abrirPedido(Long id) {
+		Optional<PedidoDTO> pedido = pedidoService.findById(id);
+		if (pedido.isPresent()) {
+			clearForm();
+			loadPedido(pedido.get());
+		} else {
+			Notifications.showAlert("No existe el pedido " + id);
+			tfCompraId.requestFocus();
+		}
+	}
+
 	private void loadPedido(PedidoDTO p) {
+		while (itemTableModel.getRowCount() > 0) {
+			itemTableModel.removeRow(0);
+		}
+		pedidoId = p.getId();
+		tfCompraId.setText(String.valueOf(p.getId()));
 		tfProveedorID.setText(String.valueOf(p.getProveedor().getId())); 
 //    	tfMonedaID.setText(String.valueOf(c.getMoneda().getId()));
 //    	tfDepositoID.setText(String.valueOf(c.getDeposito().getId()));
@@ -1034,7 +1057,8 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
 //    	findDepositoById(c.getDeposito().getId());
 //    	findMonedaById(c.getMoneda().getId());
     	
-    	itemTableModel.addEntities(p.getItems());
+    	    	itemTableModel.addEntities(p.getItems());
+    	calculateItem();
 	}
 	
 	public void newCompra() {

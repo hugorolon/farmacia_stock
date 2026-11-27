@@ -37,8 +37,8 @@ public class PedidoController {
     }
 
     @GetMapping("/{id}")
-    public Pedido findById(@PathVariable Long id) {
-        return repository.findById(id)
+        public Pedido findById(@PathVariable Long id) {
+        return repository.findWithItemsById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado: " + id));
     }
 

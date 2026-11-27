@@ -130,17 +130,17 @@ public class CuotaTransacctionPanel extends JFrame {
 		if (jContentPane == null) {
 			lbVencimiento = new JLabel();
 			lbVencimiento.setBounds(new Rectangle(188, 132, 20, 16));
-			lbVencimiento.setForeground(Color.red);
+			lbVencimiento.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 			lbVencimiento.setText("(*)");
 			lbVencimiento.setVisible(false);
 			lbLapso = new JLabel();
 			lbLapso.setBounds(new Rectangle(156, 107, 20, 16));
-			lbLapso.setForeground(Color.red);
+			lbLapso.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 			lbLapso.setText("(*)");
 			lbLapso.setVisible(false);
 			lbCuotas = new JLabel();
 			lbCuotas.setBounds(new Rectangle(130, 82, 20, 16));
-			lbCuotas.setForeground(Color.red);
+			lbCuotas.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 			lbCuotas.setText("(*)");
 			lbCuotas.setVisible(false);
 			jLabel1 = new JLabel();
@@ -148,7 +148,7 @@ public class CuotaTransacctionPanel extends JFrame {
 			jLabel1.setText("Total");
 			jLabel15 = new JLabel();
 			jLabel15.setBounds(new Rectangle(128, 104, 27, 23));
-			jLabel15.setForeground(new Color(204, 102, 0));
+			jLabel15.setForeground(Tema.ATENCION);
 			jLabel15.setText("dias");
 			jLabel15.setFont(new Font("Monotype Corsiva", Font.BOLD, 12));
 			jLabel14 = new JLabel();
@@ -321,7 +321,7 @@ public class CuotaTransacctionPanel extends JFrame {
 			tfTotalGeneral.setBounds(new Rectangle(101, 54, 85, 23));
 			tfTotalGeneral.setText("0");
 			tfTotalGeneral.setHorizontalAlignment(JTextField.RIGHT);
-			tfTotalGeneral.setForeground(new Color(204, 102, 0));
+			tfTotalGeneral.setForeground(Tema.ATENCION);
 			tfTotalGeneral.setEnabled(false);
 		}
 		return tfTotalGeneral;
@@ -364,7 +364,7 @@ public class CuotaTransacctionPanel extends JFrame {
 		if (tfFecha == null) {
 			tfFecha = new JFormattedTextField(getFormatoFecha());
 			tfFecha.setBounds(new Rectangle(101, 29, 85, 23));
-			tfFecha.setFont(new Font("Dialog", Font.PLAIN, 12));
+			tfFecha.setFont(new Font("Segoe UI", Font.PLAIN, 12));
 			tfFecha.setColumns(8);
 			tfFecha.setHorizontalAlignment(JTextField.CENTER);
 			tfFecha.setEnabled(false);
@@ -388,7 +388,7 @@ public class CuotaTransacctionPanel extends JFrame {
 		if (tfVencimiento == null) {
 			tfVencimiento = new JFormattedTextField(getFormatoVencimiento());
 			tfVencimiento.setBounds(new Rectangle(101, 129, 85, 23));
-			tfVencimiento.setFont(new Font("Dialog", Font.PLAIN, 12));
+			tfVencimiento.setFont(new Font("Segoe UI", Font.PLAIN, 12));
 			tfVencimiento.setColumns(8);
 			tfVencimiento.setHorizontalAlignment(JTextField.CENTER);
 			tfVencimiento.setEnabled(false);
@@ -572,7 +572,7 @@ public class CuotaTransacctionPanel extends JFrame {
 			tfTotalCuotas.setEditable(false);
 			tfTotalCuotas.setHorizontalAlignment(JTextField.RIGHT);
 			tfTotalCuotas.setBounds(new Rectangle(87, 448, 90, 23));
-			tfTotalCuotas.setForeground(new Color(204, 102, 0));
+			tfTotalCuotas.setForeground(Tema.ATENCION);
 		}
 		return tfTotalCuotas;
 	}

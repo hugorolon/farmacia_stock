@@ -724,7 +724,7 @@ public class DevolucionPanel extends JFrame implements CompraInterfaz, VentaInte
         ((AbstractDocument) tfObs.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
         tfObs.setBounds(75, 6, 146, 30);
         panel.add(tfObs);
-        tfObs.setFont(new Font("Lucida Grande", Font.BOLD, 14));
+        tfObs.setFont(new Font("Segoe UI", Font.BOLD, 14));
         tfObs.setColumns(10);
         
         lblTotal = new JLabel("TOTAL:");
@@ -734,7 +734,7 @@ public class DevolucionPanel extends JFrame implements CompraInterfaz, VentaInte
         tfTotalNota = new JTextField();
         tfTotalNota.setBounds(349, 38, 94, 30);
         panel.add(tfTotalNota);
-        tfTotalNota.setFont(new Font("Lucida Grande", Font.BOLD, 14));
+        tfTotalNota.setFont(new Font("Segoe UI", Font.BOLD, 14));
         tfTotalNota.setHorizontalAlignment(SwingConstants.RIGHT);
         tfTotalNota.setEditable(false);
         tfTotalNota.setColumns(10);
@@ -786,7 +786,7 @@ public class DevolucionPanel extends JFrame implements CompraInterfaz, VentaInte
         
         tfCantItem = new JTextField();
         tfCantItem.setHorizontalAlignment(SwingConstants.RIGHT);
-        tfCantItem.setFont(new Font("Lucida Grande", Font.BOLD, 14));
+        tfCantItem.setFont(new Font("Segoe UI", Font.BOLD, 14));
         tfCantItem.setEditable(false);
         tfCantItem.setColumns(10);
         tfCantItem.setBounds(349, 7, 94, 30);
@@ -794,7 +794,7 @@ public class DevolucionPanel extends JFrame implements CompraInterfaz, VentaInte
         
         tfItemDevuelto = new JTextField();
         tfItemDevuelto.setHorizontalAlignment(SwingConstants.RIGHT);
-        tfItemDevuelto.setFont(new Font("Dialog", Font.BOLD, 14));
+        tfItemDevuelto.setFont(new Font("Segoe UI", Font.BOLD, 14));
         tfItemDevuelto.setEditable(false);
         tfItemDevuelto.setBounds(573, 8, 96, 30);
         panel.add(tfItemDevuelto);
@@ -806,7 +806,7 @@ public class DevolucionPanel extends JFrame implements CompraInterfaz, VentaInte
         
         tfTotalDevolucion = new JTextField();
         tfTotalDevolucion.setHorizontalAlignment(SwingConstants.RIGHT);
-        tfTotalDevolucion.setFont(new Font("Dialog", Font.BOLD, 14));
+        tfTotalDevolucion.setFont(new Font("Segoe UI", Font.BOLD, 14));
         tfTotalDevolucion.setEditable(false);
         tfTotalDevolucion.setBounds(573, 39, 96, 30);
         panel.add(tfTotalDevolucion);
@@ -826,14 +826,14 @@ public class DevolucionPanel extends JFrame implements CompraInterfaz, VentaInte
         
         tfSaldoItem = new JTextField();
         tfSaldoItem.setHorizontalAlignment(SwingConstants.RIGHT);
-        tfSaldoItem.setFont(new Font("Dialog", Font.BOLD, 14));
+        tfSaldoItem.setFont(new Font("Segoe UI", Font.BOLD, 14));
         tfSaldoItem.setEditable(false);
         tfSaldoItem.setBounds(755, 6, 120, 30);
         panel.add(tfSaldoItem);
         tfSaldoItem.setColumns(10);
         
         tfDiferencia = new JTextField();
-        tfDiferencia.setFont(new Font("Dialog", Font.BOLD, 14));
+        tfDiferencia.setFont(new Font("Segoe UI", Font.BOLD, 14));
         tfDiferencia.setHorizontalAlignment(SwingConstants.RIGHT);
         tfDiferencia.setEditable(false);
         tfDiferencia.setBounds(755, 37, 120, 30);

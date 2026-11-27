@@ -5,7 +5,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.orm.ObjectRetrievalFailureException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -32,5 +34,23 @@ public class RestExceptionHandler {
 		body.put("message", cause.getMessage());
 		body.put("path", request.getRequestURI());
 		return ResponseEntity.badRequest().body(body);
+	}
+
+	/**
+	 * Incluye el motivo ("reason") de los ResponseStatusException en la respuesta. Spring Boot por defecto
+	 * no lo envia (server.error.include-message=never) y el cliente solo veia "400 Bad Request".
+	 */
+	@ExceptionHandler(ResponseStatusException.class)
+	public ResponseEntity<Map<String, Object>> handleResponseStatus(ResponseStatusException ex,
+			HttpServletRequest request) {
+		HttpStatusCode status = ex.getStatusCode();
+		HttpStatus known = HttpStatus.resolve(status.value());
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("timestamp", OffsetDateTime.now().toString());
+		body.put("status", status.value());
+		body.put("error", known != null ? known.getReasonPhrase() : String.valueOf(status.value()));
+		body.put("message", ex.getReason() != null ? ex.getReason() : (known != null ? known.getReasonPhrase() : ""));
+		body.put("path", request.getRequestURI());
+		return ResponseEntity.status(status).body(body);
 	}
 }

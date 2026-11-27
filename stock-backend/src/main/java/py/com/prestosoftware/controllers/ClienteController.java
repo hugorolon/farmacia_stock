@@ -1,6 +1,8 @@
 package py.com.prestosoftware.controllers;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 import jakarta.persistence.EntityManager;
 import org.springframework.beans.BeanUtils;
@@ -25,6 +27,7 @@ import py.com.prestosoftware.data.models.Departamento;
 import py.com.prestosoftware.data.models.Empresa;
 import py.com.prestosoftware.data.models.Pais;
 import py.com.prestosoftware.data.repository.ClienteRepository;
+import py.com.prestosoftware.data.repository.CuentaARecibirRepository;
 import py.com.prestosoftware.domain.services.ClienteService;
 
 @RestController
@@ -34,11 +37,42 @@ public class ClienteController {
     private final ClienteService service;
     private final ClienteRepository repository;
     private final EntityManager entityManager;
+    private final CuentaARecibirRepository cuentaARecibirRepository;
 
-    public ClienteController(ClienteService service, ClienteRepository repository, EntityManager entityManager) {
+    public ClienteController(ClienteService service, ClienteRepository repository, EntityManager entityManager,
+            CuentaARecibirRepository cuentaARecibirRepository) {
         this.service = service;
         this.repository = repository;
         this.entityManager = entityManager;
+        this.cuentaARecibirRepository = cuentaARecibirRepository;
+    }
+
+    /**
+     * Situacion de credito del cliente, calculada de las cuotas pendientes (cuentas a recibir menos cobros).
+     * limiteCredito null o 0 significa sin limite.
+     */
+    @GetMapping("/{id}/credito")
+    public Map<String, Object> getCredito(@PathVariable Long id) {
+        Cliente cliente = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado: " + id));
+        List<Object[]> rows = cuentaARecibirRepository.getResumenCreditoCliente(id);
+        Object[] r = rows.isEmpty() ? new Object[] { 0, 0, 0, null } : rows.get(0);
+        double saldo = toDouble(r[0]);
+        Double limite = cliente.getLimiteCredito();
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("clienteId", id);
+        result.put("limiteCredito", limite);
+        result.put("saldoPendiente", saldo);
+        result.put("saldoVencido", toDouble(r[1]));
+        result.put("cuotasVencidas", (int) toDouble(r[2]));
+        result.put("vencimientoMasAntiguo", r[3]);
+        result.put("disponible", limite == null || limite <= 0 ? null : limite - saldo);
+        return result;
+    }
+
+    private static double toDouble(Object o) {
+        return o == null ? 0d : ((Number) o).doubleValue();
     }
 
     @GetMapping

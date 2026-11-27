@@ -331,7 +331,7 @@ public class CobroClientePanel extends JDialog implements CobroClienteInterfaz, 
 		scrollDetalleCobroClientes.setViewportView(tbDetalleCobroCliente);
 
 		JLabel lblTotalMontoIngreso = new JLabel("TOTALES");
-		lblTotalMontoIngreso.setFont(new Font("Tahoma", Font.BOLD, 11));
+		lblTotalMontoIngreso.setFont(new Font("Segoe UI", Font.BOLD, 11));
 		lblTotalMontoIngreso.setBounds(426, 349, 91, 30);
 		panel_2.add(lblTotalMontoIngreso);
 
@@ -483,7 +483,7 @@ public class CobroClientePanel extends JDialog implements CobroClienteInterfaz, 
 		pnlCliente.add(tfNota);
 
 		btnVer = new JButton("VER");
-		btnVer.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnVer.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnVer.setBounds(90, 7, 21, 30);
 		pnlCliente.add(btnVer);
 		btnVer.addKeyListener(new KeyAdapter() {
@@ -601,8 +601,8 @@ public class CobroClientePanel extends JDialog implements CobroClienteInterfaz, 
                 if(column == 7){ //color de fondo
                     //lbl.setOpaque(true);
                 	lbl.setHorizontalAlignment(SwingConstants.RIGHT); //alina a laizquierda
-                	lbl.setForeground(Color.BLUE);  //fuente azul
-                    lbl.setBackground(Color.GRAY);
+                	lbl.setForeground(py.com.prestosoftware.ui.helpers.Tema.ENLACE);
+                    lbl.setBackground(py.com.prestosoftware.ui.helpers.Tema.AZUL);
                 }
                 return lbl;
 	        }

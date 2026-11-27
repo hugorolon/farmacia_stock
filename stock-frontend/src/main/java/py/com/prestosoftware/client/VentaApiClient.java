@@ -106,8 +106,17 @@ public class VentaApiClient {
         return restTemplate.getForObject(apiUrl + "/filter?value=" + filter, VentaDTO.class);
     }
 
-    public java.util.List<Object[]> retriveVentasByProductoId(Long productoId) {
-        Object[][] rows = restTemplate.getForObject(apiUrl + "/producto/" + productoId, Object[][].class);
+    /** Ultimas compras del producto hechas por el cliente: [id, fecha, cantidad, precio, situacion]. */
+    public java.util.List<Object[]> getUltimasComprasCliente(Long clienteId, Long productoId, int limite) {
+        Object[][] rows = restTemplate.getForObject(apiUrl + "/cliente/{c}/producto/{p}?limite={l}",
+                Object[][].class, clienteId, productoId, limite);
+        return rows == null ? Collections.emptyList() : Arrays.asList(rows);
+    }
+
+    /** Ultimas compras del cliente, todos los productos: [id, fecha, cantidad, precio, situacion, productoId, producto]. */
+    public java.util.List<Object[]> getUltimasComprasCliente(Long clienteId, int limite) {
+        Object[][] rows = restTemplate.getForObject(apiUrl + "/cliente/{c}/ultimas?limite={l}",
+                Object[][].class, clienteId, limite);
         return rows == null ? Collections.emptyList() : Arrays.asList(rows);
     }
 }

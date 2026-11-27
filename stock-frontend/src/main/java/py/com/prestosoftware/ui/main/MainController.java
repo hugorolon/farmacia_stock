@@ -1,5 +1,9 @@
 package py.com.prestosoftware.ui.main;
 
+import py.com.prestosoftware.ui.transactions.TomaInventarioPanel;
+import py.com.prestosoftware.ui.search.FlujoCajaDialog;
+import py.com.prestosoftware.ui.transactions.PedidoCompraPanel;
+import py.com.prestosoftware.ui.search.ReposicionDialog;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
@@ -80,6 +84,7 @@ import py.com.prestosoftware.ui.search.CuentaRecibirDialog;
 import py.com.prestosoftware.ui.search.DepositoDialog;
 import py.com.prestosoftware.ui.search.HistoricoCompraDialog;
 import py.com.prestosoftware.ui.search.HistoricoVentaDialog;
+import py.com.prestosoftware.ui.search.KardexProductoDialog;
 import py.com.prestosoftware.ui.search.MovimientoEgresoDialog;
 import py.com.prestosoftware.ui.search.ProductoVistaDialog;
 import py.com.prestosoftware.ui.search.VendedorDialog;
@@ -117,6 +122,8 @@ import py.com.prestosoftware.util.Notifications;
 public class MainController extends AbstractFrameController {
 
 	// Controllers
+	@Autowired
+	private py.com.prestosoftware.ui.search.PadronRucDialog padronRucDialog;
 	@Autowired
 	private EmpresaController empresaController;
 	@Autowired
@@ -244,6 +251,15 @@ public class MainController extends AbstractFrameController {
 	private InformeLotesDialog informeLotesDialog;
 	@Autowired
 	private LoteApiClient loteApiClient;
+		private KardexProductoDialog kardexProductoDialog;
+	@Autowired
+		private ReposicionDialog reposicionDialog;
+	@Autowired
+		private FlujoCajaDialog flujoCajaDialog;
+	@Autowired
+	private TomaInventarioPanel tomaInventarioPanel;
+	@Autowired
+	private PedidoCompraPanel pedidoCompraPanel;
 	@Autowired
 	private UtilidadProductoDialog utilidadProductoDialog;
 	@Autowired
@@ -416,6 +432,15 @@ public class MainController extends AbstractFrameController {
 		
 		registerOpenMenu(mainMenuFrame.getMnuInfStockPorDeposito(), (e) -> openInformeStockDeposito());
 		registerOpenMenu(mainMenuFrame.getMnuInfLotesVencimientos(), (e) -> openInformeLotes());
+				registerOpenMenu(mainMenuFrame.getMnuInfKardexProducto(), (e) -> kardexProductoDialog.abrir());
+				registerOpenMenu(mainMenuFrame.getMnuInfReposicion(), (e) -> reposicionDialog.abrir());
+				registerOpenMenu(mainMenuFrame.getMnuInfFlujoCaja(), (e) -> flujoCajaDialog.abrir());
+		registerOpenMenu(mainMenuFrame.getMnuTomaInventario(), (e) -> tomaInventarioPanel.abrir());
+		registerOpenMenu(mainMenuFrame.getMnuPedidoCompra(), (e) -> {
+			pedidoCompraPanel.clearForm();
+			pedidoCompraPanel.newCompra();
+			pedidoCompraPanel.setVisible(true);
+		});
 		registerOpenMenu(mainMenuFrame.getMnuInfCuentaARecibirVencimientoCliente(), (e) -> openVencimientoCuentaARecibir());
 		registerOpenMenu(mainMenuFrame.getMnuInfCuentaAPagarVencimientoProveedor(), (e) -> openVencimientoCuentaAPagar());
 		registerOpenMenu(mainMenuFrame.getMnuInfResumenUtilidadProducto(), (e) -> openUtilidadProducto());
@@ -427,8 +452,8 @@ public class MainController extends AbstractFrameController {
 		registerOpenMenu(mainMenuFrame.getMnuMovCuentaAPagarPagoProveedor(), (e) -> openPagarProveedor());
 		registerOpenMenu(mainMenuFrame.getMnuComprasPorDeposito(), (e) -> openHistoricoCompras());
 		registerOpenMenu(mainMenuFrame.getMnuVentasPorDeposito(), (e) -> openHistoricoVentas());
-//		registerOpenMenu(mainMenuFrame.getMnuAjusteEntrada(), (e) -> openAjusteEntrada());
-//		registerOpenMenu(mainMenuFrame.getMnuAjusteSalida(), (e) -> openAjusteSalida());
+		registerOpenMenu(mainMenuFrame.getMnuAjusteEntrada(), (e) -> openAjusteEntrada());
+		registerOpenMenu(mainMenuFrame.getMnuAjusteSalida(), (e) -> openAjusteSalida());
 //		registerOpenMenu(mainMenuFrame.getMnuDevolucionVenta(), (e) -> openDevolucionVenta());
 //		registerOpenMenu(mainMenuFrame.getMnuDevolucionCompra(), (e) -> openDevolucionCompra());
 
@@ -442,8 +467,31 @@ public class MainController extends AbstractFrameController {
 
 //		registerOpenMenu(mainMenuFrame.getMnuPDV(), (e) -> openPDV());
 		registerOpenMenu(mainMenuFrame.getMnuConfig(), (e) -> openConfigPanel());
+		registerOpenMenu(mainMenuFrame.getMnuPadronRuc(), (e) -> padronRucDialog.abrir());
 //		registerOpenMenu(mainMenuFrame.getMnuEmpaque_2(), (e) -> openEmpaque());
-		registerOpenMenu(mainMenuFrame.getMntmSalir(), (e) -> closeSystem());
+		// SALIR es un JMenu en la barra: no dispara ActionListener, y el menu se queda con el mouseReleased.
+		// Se usa mousePressed, se cierra el menu abierto y despues se valida.
+		mainMenuFrame.getMntmSalir().addMouseListener(new java.awt.event.MouseAdapter() {
+			@Override
+			public void mousePressed(java.awt.event.MouseEvent e) {
+				if (javax.swing.SwingUtilities.isLeftMouseButton(e)) {
+					javax.swing.SwingUtilities.invokeLater(() -> {
+						javax.swing.MenuSelectionManager.defaultManager().clearSelectedPath();
+						closeSystem();
+					});
+				}
+			}
+		});
+		// Ctrl+X en la ventana principal: misma validacion de pendientes que el menu SALIR
+		javax.swing.JRootPane raiz = mainMenuFrame.getRootPane();
+		raiz.getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW).put(
+				javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_X, java.awt.event.InputEvent.CTRL_DOWN_MASK), "salirSistema");
+		raiz.getActionMap().put("salirSistema", new javax.swing.AbstractAction() {
+			@Override
+			public void actionPerformed(java.awt.event.ActionEvent e) {
+				closeSystem();
+			}
+		});
 //		registerOpenMenu(mainMenuFrame.getMnuCondicionDePago(), (e) -> openCondicionPago());
 
 		openLoginForm();
@@ -505,18 +553,20 @@ public class MainController extends AbstractFrameController {
 		ajusteCuentaCreditoPanel.newAjuste();
 	}
 
-	public void openAjusteEntrada() {
-		ajusteStockPanel.setVisible(true);
-		ajusteStockPanel.newAjuste();
-		ajusteStockPanel.validatePrecioCosto("ENTRADA");
+		public void openAjusteEntrada() {
+		ajusteStockPanel.clearForm();
 		ajusteStockPanel.setTipoAjuste("ENTRADA");
+		ajusteStockPanel.validatePrecioCosto("ENTRADA");
+		ajusteStockPanel.newAjuste();
+		ajusteStockPanel.setVisible(true);
 	}
 
-	public void openAjusteSalida() {
-		ajusteStockPanel.setVisible(true);
-		ajusteStockPanel.newAjuste();
-		ajusteStockPanel.validatePrecioCosto("SALIDA");
+		public void openAjusteSalida() {
+		ajusteStockPanel.clearForm();
 		ajusteStockPanel.setTipoAjuste("SALIDA");
+		ajusteStockPanel.validatePrecioCosto("SALIDA");
+		ajusteStockPanel.newAjuste();
+		ajusteStockPanel.setVisible(true);
 	}
 
 	private void openConsultaCliente() {
@@ -760,56 +810,13 @@ public class MainController extends AbstractFrameController {
 	}
 	
 	private void closeSystem() {
-		if (!ventaPanel.isVisible())
+		// ventaPanel es null si todavia no se abrio la pantalla de ventas
+		if (ventaPanel == null || !ventaPanel.isVisible())
 			System.exit(0);
 		else
 			Notifications.showAlert("Existen ventas pendientes!");
 	}
-	/*
-	VentaItemTableModel itemTableModel, ConsultaCliente clientDialog, VendedorDialog vendedorDialog,
-	DepositoDialog depositoDialog, ProductoVistaDialog productoDialog, VentaValidator ventaValidator,
-	VentaApiClient ventaService, ClienteApiClient clienteService, ClientePaisApiClient clientePaisApiClient,
-	UsuarioApiClient vendedorService, UsuarioRolApiClient usuarioRolApiClient, DepositoApiClient depositoService,
-	ProductoApiClient productoService, CondicionPagoDialog condicionDialog, ConsultaSaldoDeposito saldoDeposito,
-	CondicionPagoApiClient condicionPagoService, ConfiguracionApiClient configService,
-	AperturaCierreCajaApiClient movCajaApiClient, CajaApiClient cajaService, MovimientoCajaApiClient pagoService,
-	ConsultaVentasDelDiaDialog consultaVentasDelDiaDialog, MovimientoIngresoApiClient movimientoIngresoApiClient,
-	MovimientoEgresoApiClient movimientoEgresoApiClient, MovimientoItemIngresoApiClient movimientoItemIngresoApiClient,
-	MovimientoItemEgresoApiClient movimientoItemEgresoApiClient,
-	ProcesoCobroVentasApiClient procesoCobroVentasService, CuentaARecibirApiClient cuentaARecibirService,
-	ItemCuentaARecibirApiClient itemCuentaARecibirApiClient, ClienteAddPanel clienteAddPanel
 	
-	private void inicializaVenta() {
-		this.itemTableModel = new VentaItemTableModel();
-		this.vendedorDialog = vendedorDialog;
-		this.depositoDialog = depositoDialog;
-		this.ventaValidator = new VentaValidator();
-		//this.ventaService = ventaService;
-		this.clienteService = new ClienteApiClient(clienteRepository);
-		
-		this.clientePaisApiClient = clientePaisApiClient;
-		this.vendedorService = vendedorService;
-		this.depositoService = depositoService;
-		this.productoService = productoService;
-		this.saldoDeposito = saldoDeposito;
-		this.condicionPagoService = condicionPagoService;
-		this.condicionDialog = condicionDialog;
-		this.configService = configService;
-		this.usuarioRolApiClient = usuarioRolApiClient;
-		this.movCajaApiClient = movCajaApiClient;
-		this.cajaService = cajaService;
-		this.pagoService = pagoService;
-		this.cuentaARecibirService = cuentaARecibirService;
-		this.consultaVentasDelDiaDialog = consultaVentasDelDiaDialog;
-		this.movimientoIngresoApiClient = movimientoIngresoApiClient;
-		this.movimientoEgresoApiClient = movimientoEgresoApiClient;
-		this.movimientoItemIngresoApiClient = movimientoItemIngresoApiClient;
-		this.movimientoItemEgresoApiClient = movimientoItemEgresoApiClient;
-		this.procesoCobroVentasService = procesoCobroVentasService;
-		this.cuentaARecibirService = cuentaARecibirService;
-		this.itemCuentaARecibirApiClient = itemCuentaARecibirApiClient;
-		this.clienteAddPanel = clienteAddPanel;
-	}*/
 
 	private void openCompraLocal() {
 		compraItemTableModel= new CompraItemTableModel();

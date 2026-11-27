@@ -248,7 +248,7 @@ public class PresupuestoPanel extends JFrame
 		tfProductoID.setColumns(10);
 
 		btnRemove = new JButton("-");
-		btnRemove.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnRemove.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnRemove.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -344,7 +344,7 @@ public class PresupuestoPanel extends JFrame
 		pnlProducto.add(lblCantidad);
 
 		btnAdd = new JButton("+");
-		btnAdd.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnAdd.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnAdd.addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -395,8 +395,8 @@ public class PresupuestoPanel extends JFrame
 		label_5.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_5.setToolTipText("Campos obligatorios");
 		label_5.setHorizontalAlignment(SwingConstants.CENTER);
-		label_5.setForeground(Color.RED);
-		label_5.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_5.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_5.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label_5.setBounds(40, 10, 14, 30);
 		pnlProducto.add(label_5);
 
@@ -636,9 +636,9 @@ public class PresupuestoPanel extends JFrame
 		label = new JLabel("*");
 		label.setVerticalAlignment(SwingConstants.BOTTOM);
 		label.setHorizontalAlignment(SwingConstants.CENTER);
-		label.setFont(new Font("Dialog", Font.BOLD, 20));
+		label.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label.setToolTipText("Campos obligatorios");
-		label.setForeground(Color.RED);
+		label.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		label.setBounds(209, 6, 14, 30);
 		pnlCliente.add(label);
 
@@ -646,8 +646,8 @@ public class PresupuestoPanel extends JFrame
 		label_1.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_1.setToolTipText("Campos obligatorios");
 		label_1.setHorizontalAlignment(SwingConstants.CENTER);
-		label_1.setForeground(Color.RED);
-		label_1.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_1.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_1.setFont(new Font("Segoe UI", Font.BOLD, 20));
 		label_1.setBounds(209, 41, 14, 30);
 		pnlCliente.add(label_1);
 
@@ -655,8 +655,8 @@ public class PresupuestoPanel extends JFrame
 //        label_3.setVerticalAlignment(SwingConstants.BOTTOM);
 //        label_3.setToolTipText("Campos obligatorios");
 //        label_3.setHorizontalAlignment(SwingConstants.CENTER);
-//        label_3.setForeground(Color.RED);
-//        label_3.setFont(new Font("Dialog", Font.BOLD, 20));
+//        label_3.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+//        label_3.setFont(new Font("Segoe UI", Font.BOLD, 20));
 //        label_3.setBounds(581, 42, 14, 30);
 //        pnlCliente.add(label_3);
 
@@ -754,7 +754,7 @@ public class PresupuestoPanel extends JFrame
 		pnlTotales.add(tfTotal);
 		tfTotal.setEditable(false);
 		tfTotal.setFont(new Font("Arial", Font.BOLD, 16));
-		tfTotal.setForeground(Color.RED);
+		tfTotal.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
 		tfTotal.setColumns(10);
 
 
@@ -764,13 +764,13 @@ public class PresupuestoPanel extends JFrame
 		label_4.setVerticalAlignment(SwingConstants.BOTTOM);
 		label_4.setHorizontalAlignment(SwingConstants.CENTER);
 		label_4.setToolTipText("Campos obligatorios");
-		label_4.setForeground(Color.RED);
-		label_4.setFont(new Font("Dialog", Font.BOLD, 20));
+		label_4.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
+		label_4.setFont(new Font("Segoe UI", Font.BOLD, 20));
 
 		lblCamposObligatorios = new JLabel("Campos Obligatorios");
 		lblCamposObligatorios.setBounds(229, 12, 299, 25);
 		pnlTotales.add(lblCamposObligatorios);
-		lblCamposObligatorios.setFont(new Font("Dialog", Font.BOLD, 20));
+		lblCamposObligatorios.setFont(new Font("Segoe UI", Font.BOLD, 20));
 //		Optional<Usuario> usuario = vendedorService.findById(GlobalVars.USER_ID);
 //		tfVendedorID.setText(usuario.get().getId().toString());
 //		tfVendedor.setText(usuario.get().getUsuario());
@@ -887,8 +887,17 @@ public class PresupuestoPanel extends JFrame
 				setCliente(cliente);
 			} else {
 				Notifications.showAlert("Cliente no registrado, al confirmar la venta estará registrado!");
-				Optional<ClientePaisDTO> clientePais = Optional.of(clientePaisApiClient.findByRuc(ciRuc));
-				setClienteSET(clientePais);
+				ClientePaisDTO padron = clientePaisApiClient.findByRuc(ciRuc);
+				if (padron != null) {
+					setClienteSET(Optional.of(padron));
+					String aviso = ClientePaisApiClient.avisoEstado(padron);
+					if (aviso != null) {
+						Notifications.showAlert(aviso);
+					}
+				} else {
+					Notifications.showAlert("El RUC/CI " + ciRuc + " no figura en el padron de la DNIT. Cargue los datos del cliente.");
+					tfClienteID.requestFocus();
+				}
 			}
 		} catch (Exception e) {
 			Notifications.showAlert("Problemas en la busqueda, intente nuevamente!");

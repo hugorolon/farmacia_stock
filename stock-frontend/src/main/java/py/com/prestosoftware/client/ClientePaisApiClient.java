@@ -15,11 +15,13 @@ public class ClientePaisApiClient {
 
     private final RestTemplate restTemplate;
     private final String apiUrl;
+    private final String padronUrl;
 
     public ClientePaisApiClient(RestTemplate restTemplate,
             @Value("${app.backend.url:http://localhost:8081}") String backendUrl) {
         this.restTemplate = restTemplate;
         this.apiUrl = backendUrl + "/api/cliente-pais";
+        this.padronUrl = backendUrl + "/api/padron-ruc";
     }
 
     public List<ClientePaisDTO> findAll() {
@@ -54,7 +56,40 @@ public class ClientePaisApiClient {
         restTemplate.delete(apiUrl + "/" + id);
     }
 
+    /**
+     * Busca el RUC/CI en el padron de la DNIT (backend /api/padron-ruc); null si no esta.
+     * Antes descargaba toda la tabla clientes_pais (mas de un millon de filas) y filtraba aca.
+     */
+    @SuppressWarnings("unchecked")
     public ClientePaisDTO findByRuc(String ruc) {
-        return findAll().stream().filter(x -> ruc.equals(x.getCiruc())).findFirst().orElse(null);
+        if (ruc == null || ruc.isBlank()) {
+            return null;
+        }
+        java.util.Map<String, Object> c;
+        try {
+            c = restTemplate.getForObject(padronUrl + "/{ruc}", java.util.Map.class, ruc.trim());
+        } catch (org.springframework.web.client.HttpClientErrorException.NotFound e) {
+            return null;
+        }
+        if (c == null) {
+            return null;
+        }
+        ClientePaisDTO dto = new ClientePaisDTO();
+        dto.setCiruc((String) c.get("ruc"));
+        dto.setDvruc((String) c.get("dv"));
+        // "NOMBRE APELLIDO" para personas; la razon social tal cual para empresas
+        dto.setRazonSocial((String) c.get("nombre"));
+        dto.setNombre((String) c.get("nombre"));
+        dto.setEstado((String) c.get("estado"));
+        return dto;
+    }
+
+    /** Aviso si el RUC no esta ACTIVO en la DNIT (null si esta activo o no se sabe). */
+    public static String avisoEstado(ClientePaisDTO c) {
+        if (c == null || c.getEstado() == null || c.getEstado().equalsIgnoreCase("ACTIVO")) {
+            return null;
+        }
+        return "Atencion: el RUC " + c.getCiruc() + "-" + c.getDvruc() + " figura como " + c.getEstado()
+                + " en la DNIT.";
     }
 }

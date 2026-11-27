@@ -76,4 +76,10 @@ public class ClienteApiClient {
     }
 
     public java.util.List<ClienteDTO> findAllOrderByName() { return findAll(); }
+
+    /** Situacion de credito del cliente: deuda pendiente, vencida y limite. */
+    public py.com.prestosoftware.data.dtos.CreditoClienteDTO getCredito(Long clienteId) {
+        return restTemplate.getForObject(apiUrl + "/{id}/credito",
+                py.com.prestosoftware.data.dtos.CreditoClienteDTO.class, clienteId);
+    }
 }

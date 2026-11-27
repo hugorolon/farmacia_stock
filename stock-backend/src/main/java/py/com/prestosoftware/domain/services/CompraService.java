@@ -113,7 +113,7 @@ public class CompraService {
 			repository.flush();
 			openMovCaja(c, condicion);
 			openMovimientoEgresoProcesoPagoCompras(c);
-			if (condicion.equalsIgnoreCase("30 días")) {
+			if (esCredito(condicion)) {
 				CuentaAPagar cuentaAPagar = new CuentaAPagar();
 				cuentaAPagar = cuentaAPagarProcesoPagoCompras(c, condicion);
 				movimientoIngresoProcesoPagoCompras(c, cuentaAPagar);
@@ -238,7 +238,7 @@ public class CompraService {
 		if (condicion.equalsIgnoreCase("contado")) {
 			movCaja.setObs("Pagado al proveedor ");
 			movCaja.setSituacion("PAGADO");
-		} else if (condicion.equalsIgnoreCase("30 días")) {
+		} else if (esCredito(condicion)) {
 			//cant = 1;// Integer.valueOf(tfCuotaCant.getText());
 			movCaja.setObs("Credito a cuotas :" + 1);
 			movCaja.setSituacion("PROCESADO");
@@ -300,7 +300,7 @@ public class CompraService {
 		int cant = 0;
 		int cantDias = 0;
 		Calendar cal = Calendar.getInstance();
-		if (condicion.equalsIgnoreCase("30 días")) {
+		if (esCredito(condicion)) {
 			cant =1;// Integer.valueOf(tfCuotaCant.getText());
 			cantDias = 30;
 			//cal.add(Calendar.DAY_OF_MONTH, Integer.valueOf(30));
@@ -375,5 +375,10 @@ public class CompraService {
 		repositoryMovimientoItemEgreso.flush();
 		repositoryProcesoPagoCompras.flush();
 		
+	}
+
+	/** Toda condicion que no sea "Contado" es credito (no depende de como venga escrito "30 dias"). */
+	private static boolean esCredito(String condicion) {
+		return condicion != null && !condicion.trim().equalsIgnoreCase("Contado");
 	}
 }

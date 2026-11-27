@@ -187,7 +187,7 @@ public class AjusteCuentaCreditoPanel extends JDialog implements ClienteInterfaz
         panel.add(btnCerrar);
         
         tfObs = new JTextField();
-        tfObs.setFont(new Font("Dialog", Font.BOLD, 14));
+        tfObs.setFont(new Font("Segoe UI", Font.BOLD, 14));
         ((AbstractDocument) tfObs.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
         tfObs.setBounds(66, 447, 617, 30);
         getContentPane().add(tfObs);
@@ -258,7 +258,7 @@ public class AjusteCuentaCreditoPanel extends JDialog implements ClienteInterfaz
         tfNombre.setColumns(10);
         
         tfTotal = new JTextField();
-        tfTotal.setForeground(Color.RED);
+        tfTotal.setForeground(py.com.prestosoftware.ui.helpers.Tema.NEGATIVO);
         tfTotal.setFont(new Font("Arial", Font.BOLD, 16));
         tfTotal.setEditable(false);
         tfTotal.setColumns(10);

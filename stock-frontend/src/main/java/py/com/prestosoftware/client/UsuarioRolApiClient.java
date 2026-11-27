@@ -54,10 +54,19 @@ public class UsuarioRolApiClient {
                 .filter(entity -> nombre == null || FrontendApiClientSupport.nombreContains(entity, nombre))
                 .collect(Collectors.toList());
     }
+        /**
+     * true si el usuario tiene ese rol (por nombre, sin distinguir mayusculas) o el rol ADMIN.
+     * Antes no comparaba el rol: cualquier usuario con algun rol pasaba como GERENTE.
+     */
     public boolean hasRole(Long usuarioId, String role) {
-        return findAll().stream().anyMatch(entity -> usuarioId != null
-                && entity.getUsuario() != null
-                && usuarioId.equals(entity.getUsuario().getId()));
+        if (usuarioId == null || role == null) {
+            return false;
+        }
+        return findAll().stream().anyMatch(entity -> entity.getUsuario() != null
+                && usuarioId.equals(entity.getUsuario().getId())
+                && entity.getRol() != null && entity.getRol().getNombre() != null
+                && (entity.getRol().getNombre().trim().equalsIgnoreCase(role.trim())
+                        || entity.getRol().getNombre().trim().equalsIgnoreCase("ADMIN")));
     }
 
     public UsuarioRolDTO save(UsuarioRolDTO entity) {

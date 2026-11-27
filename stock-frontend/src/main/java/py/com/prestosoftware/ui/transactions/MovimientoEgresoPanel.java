@@ -321,7 +321,7 @@ public class MovimientoEgresoPanel extends JDialog implements MovimientoEgresoIn
 		});
 		
 		JLabel lblTotalMontoEgreso = new JLabel("TOTAL  EGRESO");
-		lblTotalMontoEgreso.setFont(new Font("Tahoma", Font.BOLD, 11));
+		lblTotalMontoEgreso.setFont(new Font("Segoe UI", Font.BOLD, 11));
 		lblTotalMontoEgreso.setBounds(339, 146, 134, 30);
 		panel_2.add(lblTotalMontoEgreso);
 		
@@ -429,7 +429,7 @@ public class MovimientoEgresoPanel extends JDialog implements MovimientoEgresoIn
 		pnlCliente.add(tfNota);
 
 		btnVer = new JButton("VER");
-		btnVer.setFont(new Font("Dialog", Font.BOLD, 18));
+		btnVer.setFont(new Font("Segoe UI", Font.BOLD, 18));
 		btnVer.setBounds(90, 7, 21, 30);
 		pnlCliente.add(btnVer);
 		btnVer.addKeyListener(new KeyAdapter() {
@@ -454,7 +454,7 @@ public class MovimientoEgresoPanel extends JDialog implements MovimientoEgresoIn
 		tfObs.setBounds(591, 6, 118, 30);
 		pnlCliente.add(tfObs);
 
-		tfObs.setFont(new Font("Dialog", Font.BOLD, 14));
+		tfObs.setFont(new Font("Segoe UI", Font.BOLD, 14));
 		((AbstractDocument) tfObs.getDocument()).setDocumentFilter(new UppercaseDocumentFilter());
 		tfObs.addKeyListener(new KeyAdapter() {
 			@Override

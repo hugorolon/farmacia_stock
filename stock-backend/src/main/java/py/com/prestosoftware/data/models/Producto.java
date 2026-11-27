@@ -76,6 +76,9 @@ public class Producto {
 	
 	@Column(name = "stock_actual")
 	private Double stock;
+
+	@Column(name = "stock_minimo")
+	private Double stockMinimo;
 	
 	@Column(name = "es_promo")
 	private String esPromo;
@@ -706,4 +709,13 @@ public class Producto {
 		return this.descripcion;
 	}
 	
+
+	/** Stock minimo deseado; null o 0 = sin minimo. */
+	public Double getStockMinimo() {
+		return stockMinimo;
+	}
+
+	public void setStockMinimo(Double stockMinimo) {
+		this.stockMinimo = stockMinimo;
+	}
 }
