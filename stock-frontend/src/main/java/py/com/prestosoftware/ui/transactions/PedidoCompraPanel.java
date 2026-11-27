@@ -103,7 +103,7 @@ public class PedidoCompraPanel extends JFrame implements ProveedorInterfaz,
     	    	this.productoService = productoService;
     	this.pedidoValidator = new PedidoValidator();
 
-    	setSize(920, 623);
+    	setSize(920, 644);
     	setLocationRelativeTo(null);
         setResizable(false);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
